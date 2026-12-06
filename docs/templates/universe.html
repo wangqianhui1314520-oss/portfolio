@@ -6,13 +6,13 @@
   <link rel="stylesheet" href="assets/css/immersive-expedition.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/immersive-cinema.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/immersive-worlds.css?v={{ASSET_VERSION}}">
-  <link rel="stylesheet" href="assets/css/immersive-universe.css?v={{ASSET_VERSION}}">
+  <link rel="stylesheet" href="assets/css/immersive-universe.css?v={{ASSET_VERSION}}" media="print" data-immersive-style>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.161.0/build/three.module.js"}}</script>
   <link rel="stylesheet" href="assets/css/immersive-odyssey.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/immersive-bridge.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/immersive-opening.css?v={{ASSET_VERSION}}">
-  <link rel="stylesheet" href="assets/css/immersive-content.css?v={{ASSET_VERSION}}">
-  <link rel="stylesheet" href="assets/css/immersive-archive.css?v={{ASSET_VERSION}}">
+  <link rel="stylesheet" href="assets/css/immersive-content.css?v={{ASSET_VERSION}}" media="print" data-immersive-style>
+  <link rel="stylesheet" href="assets/css/immersive-archive.css?v={{ASSET_VERSION}}" media="print" data-immersive-style>
   <link rel="stylesheet" href="assets/css/immersive-orbital.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/immersive-optical.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/international-universe.css?v={{ASSET_VERSION}}">
@@ -20,23 +20,17 @@
   <link rel="stylesheet" href="assets/css/immersive-cinematic-models.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/immersive-hud.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/css/landing-polish.css?v={{ASSET_VERSION}}">
+  <link rel="stylesheet" href="assets/css/orbital-deck.css?v={{ASSET_VERSION}}">
 </head>
 <body class="expedition graphics-standby" data-step="bridge" data-opening="loading">
   <a class="global-skip" href="{{WORK}}">直接浏览作品 →</a>
   <a class="global-language" data-language-switch href="{{OTHER}}" hreflang="{{OTHER_LANG}}" lang="{{OTHER_LANG}}">{{OTHER_LABEL}}</a>
-  <div class="launch-backdrop" aria-hidden="true">
-    <div class="launch-art">
-      <svg class="launch-orbits" viewBox="0 0 700 650" fill="none"><ellipse cx="350" cy="325" rx="300" ry="255"/><ellipse cx="350" cy="325" rx="300" ry="90" transform="rotate(-32 350 325)"/><path d="M65 325h570M350 45v560"/><circle cx="350" cy="325" r="7"/></svg>
-      <img class="launch-crystal" src="assets/images/tem-crystal.webp" width="690" height="600" alt="" decoding="async" fetchpriority="low">
-      <span class="launch-art-label">IDENTITY / T—01</span>
-      <span class="launch-art-axis">PLAY · NARRATIVE · SYSTEMS</span>
-    </div>
-  </div>
+  <div class="launch-backdrop" aria-hidden="true"></div>
   <canvas id="space" aria-hidden="true"></canvas>
   <div class="space-noise" aria-hidden="true"></div>
   <div class="space-vignette" aria-hidden="true"></div>
   <div class="opening-letterbox" aria-hidden="true"></div>
-  <header class="bridge-header">
+  <header class="bridge-header" inert>
     <button type="button" class="brand" data-action="home" aria-label="返回 Tem 个人介绍"><span class="brand-mark" aria-hidden="true">T</span> TEM <small>THE WORLDS WITHIN</small></button>
     <div class="header-readout"><i></i><span id="connectionState">BRIDGE / STANDBY</span></div>
     <div class="header-tools"><button type="button" class="archive-return" data-explore>创作星图</button><button class="quiet-button" data-action="captain" type="button" id="captainButton">关于我</button><button class="quiet-button" data-explore type="button">探索</button><button class="quiet-button" id="contactButton" type="button">联系</button><details class="experience-settings"><summary aria-label="体验设置">◉</summary><div class="global-settings"><label><span>减少动态</span><select id="motionSetting"><option value="system">设备偏好</option><option value="reduce">开启</option><option value="full">关闭</option></select></label><label><span>画质</span><select id="qualitySetting"><option value="auto">自动画质</option><option value="low">轻量画质</option><option value="full">完整画质</option></select></label><button class="quiet-button" id="grainToggle" type="button" aria-pressed="true">颗粒 · 开</button><button class="quiet-button" id="replayOpening" type="button">重播宇宙序章 ↗</button><button class="quiet-button" id="performanceReportButton" type="button">复制性能信息</button><output id="performanceReportStatus" class="performance-report-status" aria-live="polite"></output><a class="quiet-button" href="{{WORK}}">直接浏览作品 →</a></div></details></div>
@@ -46,27 +40,29 @@
   <section id="openingLaunch" class="opening-launch" aria-labelledby="launchTitle">
     <div class="launch-index"><span class="launch-wordmark">TEM<span class="launch-author">王乾辉 / TEM</span></span><i></i><span class="launch-edition">THE WORLDS WITHIN / 2026</span></div>
     <span class="launch-eyebrow">A PERSONAL UNIVERSE BY TEM</span>
-    <h1 id="launchTitle">越过星海，<br>进入我的世界。</h1>
+    <h1 id="launchTitle">越过星海，<br> 进入我的世界。</h1>
     <dl class="launch-positioning role-track"><dt>DESIGN</dt><dd>游戏与 AI 产品策划</dd><dt>BUILD</dt><dd>原型开发 · 硬件实现</dd></dl>
-    <p id="launchDescription">先看看我的作品，或从一段宇宙旅程开始。<br>游戏、互动故事与创意技术，在这里相遇。</p>
+    <p id="launchDescription">这里收录我的游戏原型、AI 产品和互动故事。</p>
     <div class="launch-actions">
       <a class="launch-browse" href="{{WORK}}"><span>直接浏览作品</span><span aria-hidden="true">→</span></a>
       <button id="startOpening" class="launch-button" type="button" disabled aria-describedby="launchReadiness"><span id="launchButtonText">体验创作宇宙</span><span aria-hidden="true">↗</span></button>
     </div>
-    <div id="launchReadiness" class="launch-readiness" role="status">航道已就绪 · 等待你的启航指令</div>
-    <div class="launch-shortcuts"><a href="{{ABOUT}}">关于我 ↗</a></div>
+    <div id="launchReadiness" class="launch-readiness" role="status">准备沉浸体验中；现在就能浏览作品。</div>
+    <div class="launch-shortcuts"><a href="{{ABOUT}}">关于我 ↗</a><a href="{{BASE}}talk/coscon26.html" hreflang="zh-CN">公开演讲 ↗</a></div>
+    {{ORBITAL_DECK}}
     <div class="launch-route" aria-hidden="true"><span>EARTH ORBIT</span><i></i><span>THE WORLDS WITHIN</span></div>
   </section>
   <div class="opening-caption" aria-live="polite"><span>TEM—01 / ORBITAL EXPLORER</span><p id="openingStatus">正在连接创作宇宙</p></div>
-  <button id="skipOpening" class="skip-opening" type="button" aria-label="跳过宇宙航行，抵达 Tem 的欢迎场景">跳过序章 ↗</button>
+  <button id="skipOpening" class="skip-opening" type="button" hidden aria-label="跳过宇宙航行，抵达 Tem 的欢迎场景">跳过序章 ↗</button>
   <button id="resetView" class="reset-view" type="button" hidden>复位视角 ⟲</button>
   <div class="world-coordinate" aria-hidden="true"><i></i><span id="worldLocation">EARTH ORBIT / TEM—01</span><small id="worldInstruction">向未知，保持好奇。</small></div>
-  <main id="expeditionUI" class="world-surface" aria-label="Tem 的创作宇宙"><section class="surface welcome"><div class="intro-copy"><span class="eyebrow">PERSONAL UNIVERSE / TEM</span><h1>TEM</h1><dl class="role-track"><dt>DESIGN</dt><dd>游戏与 AI 产品策划</dd><dt>BUILD</dt><dd>原型开发 · 硬件实现</dd></dl><p>创作游戏、互动故事与 AI 驱动的体验。</p><a href="{{WORK}}">直接浏览作品 →</a><a href="{{ABOUT}}">关于我 ↗</a></div></section></main>
+  <main id="expeditionUI" class="world-surface" inert aria-label="Tem 的创作宇宙"><section class="surface welcome"><div class="intro-copy"><span class="eyebrow">PERSONAL UNIVERSE / TEM</span><h1>TEM</h1><dl class="role-track"><dt>DESIGN</dt><dd>游戏与 AI 产品策划</dd><dt>BUILD</dt><dd>原型开发 · 硬件实现</dd></dl><p>创作游戏、互动故事与 AI 驱动的体验。</p><a href="{{WORK}}">直接浏览作品 →</a><a href="{{ABOUT}}">关于我 ↗</a></div></section></main>
   <div id="statusAnnouncement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <nav class="journey-dock" aria-label="航行控制"><button type="button" data-action="back" class="nav-button" id="backButton" hidden>← 返回</button><div class="stage-line"><span id="stageLabel">01 / 我是 TEM</span><i></i><span id="sectorLabel">THE WORLDS WITHIN</span></div><button type="button" data-action="map" class="nav-button" id="mapButton" hidden>返回航行星图 ↗</button></nav>
   <div class="flight-readout" aria-hidden="true"><span>EXPLORATION LOG</span><b id="visitedCount">00</b></div>
-  <noscript><style>.opening-launch,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}.no-script{inset:18% 8%;overflow:auto;max-width:700px;margin:auto}.no-script a{font-size:18px}</style><main class="no-script"><h1>Tem</h1><p>游戏与 AI 产品策划<br>原型开发 · 硬件实现</p><a href="{{WORK}}">查看全部作品 ↗</a><a href="{{ABOUT}}">关于我 ↗</a><a href="{{POETRY}}">阅读诗集 ↗</a></main></noscript>
+  <noscript><style>.opening-launch,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}.no-script{inset:18% 8%;overflow:auto;max-width:700px;margin:auto}.no-script a{font-size:18px}</style><main class="no-script"><h1>Tem</h1><p>游戏与 AI 产品策划<br>原型开发 · 硬件实现</p><a href="{{WORK}}">查看全部作品 ↗</a><a href="{{ABOUT}}">关于我 ↗</a><a href="{{POETRY}}">阅读诗集 ↗</a><a href="{{BASE}}talk/coscon26.html" hreflang="zh-CN">公开演讲 ↗</a></main></noscript>
   <script src="assets/js/data.js?v={{ASSET_VERSION}}"></script>
+  <script type="module" src="assets/js/orbital-deck.js?v={{ASSET_VERSION}}"></script>
   <script type="module" src="assets/js/international-boot.js?v={{ASSET_VERSION}}"></script>
 </body>
 </html>

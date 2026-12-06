@@ -1,0 +1,90 @@
+/* Lightweight launch deck: no continuously animated filters, canvases, or backgrounds. */
+.opening-launch .orbital-deck {
+  --od-bg:#08121ef7;--od-panel:#0e1a29;--od-line:#2e4358;--od-text:#edf4fa;
+  --od-muted:#a5bacb;--od-active:#9bdcf5;--od-signal:#f3bc78;--od-time:340ms;
+  position:absolute;right:max(5.4vw,24px);top:50%;transform:translateY(-50%);
+  width:min(44vw,650px);padding:16px;box-sizing:border-box;
+  color:var(--od-text);background:var(--od-bg);border:1px solid var(--od-line);
+  border-radius:5px;isolation:isolate;overflow:hidden;box-shadow:0 24px 72px #02081245;
+  transition:background-color var(--od-time),border-color var(--od-time);
+}
+.orbital-deck[data-mode=gallery] {--od-bg:#efede4;--od-panel:#f8f5ec;--od-line:#bcbbae;--od-text:#202620;--od-muted:#525c55;--od-active:#873c23;--od-signal:#873c23}
+.opening-launch .orbital-deck [hidden]{display:none!important}
+.orbital-deck-head{display:flex;justify-content:space-between;align-items:center;gap:9px;padding-bottom:11px}
+.orbital-deck .orbital-kicker{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:500 10px/1.4 ui-monospace,monospace;letter-spacing:.11em;color:var(--od-muted)}
+.orbital-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--od-signal)}
+.orbital-deck .orbital-deck-head h2{margin:0;color:var(--od-text);font:650 clamp(18px,2.08vw,32px)/1.18 'Tem Interface',system-ui,sans-serif;letter-spacing:-.045em;text-shadow:none}
+.orbital-modes{display:flex;padding:2px;border:1px solid var(--od-line);border-radius:3px;flex:none}
+.orbital-deck button{font:500 12px/1.2 system-ui,sans-serif;color:var(--od-text);background:var(--od-panel);border:1px solid var(--od-line);border-radius:2px;min-height:44px;padding:0 8px;text-shadow:none;box-shadow:none;clip-path:none;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background-color 110ms,border-color 110ms}
+.orbital-deck button:hover{border-color:var(--od-active)}
+.orbital-deck :is(a,button):focus-visible{outline:2px solid var(--od-signal);outline-offset:2px}
+.orbital-modes button{min-height:44px;border-color:transparent;background:transparent;padding:0 10px}
+.orbital-deck button[aria-pressed=true]{color:var(--od-active);border-color:var(--od-active)}
+.orbital-modes button[aria-pressed=true]{background:var(--od-panel);border-color:var(--od-line)}
+.orbital-stage{display:grid;gap:9px;min-width:0}
+.orbital-map{position:relative;isolation:isolate;min-height:220px;aspect-ratio:2.25;overflow:hidden;border:1px solid var(--od-line);border-radius:3px;background:linear-gradient(90deg,#09152242,#09152265),url('../images/work-backdrop-galaxy-m.webp') center/cover #0e1a29}
+.orbital-map::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#8dbede18 1px,transparent 1px),linear-gradient(#8dbede18 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 94%)}
+.orbital-geometry{position:absolute;inset:11% 10%;pointer-events:none}
+.orbital-geometry span{position:absolute;inset:11% 1%;border-radius:50%;border:1px solid #a5def876;transform:rotate(-18deg)}
+.orbital-geometry span:nth-child(2){inset:6% 13%;transform:rotate(24deg);opacity:.62}
+.orbital-geometry span:nth-child(3){inset:20% 22%;transform:rotate(-39deg);border-style:dashed;opacity:.58}
+.orbital-mark{display:block;position:absolute;top:50%;left:50%;height:88%;width:49%;object-fit:contain;transform:translate3d(calc(-50% + var(--od-x,0px)),calc(-50% + var(--od-y,0px)),0);pointer-events:none;transition:transform 140ms ease-out}
+.orbital-map-coordinate{position:absolute;bottom:7px;left:9px;color:#adc3d2;font:500 9px/1.2 ui-monospace,monospace;letter-spacing:.06em}
+.orbital-map-coordinate b{color:#f3bc78}
+.orbital-nodes{position:absolute;inset:0;pointer-events:none}
+.orbital-nodes button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto}
+.orbital-nodes button:nth-child(1){left:20%;top:32%}
+.orbital-nodes button:nth-child(2){left:77%;top:27%}
+.orbital-nodes button:nth-child(3){left:74%;top:74%}
+.orbital-nodes small{font:500 10px/1 ui-monospace,monospace;color:var(--od-muted);margin-right:3px}
+.orbital-nodes button[aria-pressed=true]{background:#172e40;color:#def4ff;box-shadow:0 0 18px #9bdcf536}
+.orbital-card{position:relative;display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);align-items:stretch;overflow:hidden;background:var(--od-panel);border:1px solid var(--od-line);border-radius:3px;color:var(--od-text);text-decoration:none;min-height:74px}
+.orbital-card:hover{border-color:var(--od-active)}
+.orbital-cover{position:relative;isolation:isolate;overflow:hidden;width:100%;min-width:0;min-height:70px;aspect-ratio:2.65}
+.orbital-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.orbital-cover [data-orbit-number]{position:absolute;top:5px;left:5px;z-index:2;background:#101d29;color:#e3f1f6;padding:3px 5px;font:600 10px/1 ui-monospace,monospace}
+.orbital-caption{display:flex;gap:4px;align-items:center;justify-content:space-between;padding:9px 12px;min-width:0}
+.orbital-caption strong{display:block;color:var(--od-text);font:650 clamp(14px,2vw,22px)/1.2 system-ui,sans-serif;text-wrap:balance}
+.orbital-caption small{display:block;color:var(--od-muted);font:500 11px/1.3 system-ui,sans-serif;margin-bottom:5px}
+.orbital-caption>span{font:500 16px/1 system-ui,sans-serif;color:var(--od-active)}
+.orbital-deck[data-mode=gallery] .orbital-map{min-height:0;aspect-ratio:auto;background:var(--od-panel)}
+.orbital-deck[data-mode=gallery] .orbital-map::before{display:none}
+.orbital-deck[data-mode=gallery] :is(.orbital-geometry,.orbital-mark,.orbital-map-coordinate){display:none}
+.orbital-deck[data-mode=gallery] .orbital-nodes{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px}
+.orbital-deck[data-mode=gallery] .orbital-nodes button{position:static;transform:none;padding:0 3px;white-space:normal}
+.orbital-deck[data-mode=gallery] .orbital-nodes button[aria-pressed=true]{background:#e7d8c5;color:var(--od-active);box-shadow:none}
+.orbital-deck[data-mode=gallery] .orbital-card{grid-template-columns:1fr;grid-row:1}
+.orbital-deck[data-mode=gallery] .orbital-cover{aspect-ratio:2.38}
+.orbital-deck[data-mode=gallery] .orbital-cover img{object-fit:contain;background:#0d1721}
+.orbital-deck[data-mode=gallery] .orbital-caption{min-height:60px}
+.orbital-deck:has(.orbital-card:focus-visible){overflow:visible}
+body:has(.orbital-deck) .launch-art{display:none}
+@media(min-width:1001px){
+ .opening-launch:has(.orbital-deck) h1{max-width:53%;font-size:clamp(42px,4.3vw,72px)}
+ .opening-launch:has(.orbital-deck) :is(.launch-actions,#launchDescription,.launch-positioning){max-width:49%}
+ .opening-launch:has(.orbital-deck) .launch-actions :is(.launch-browse,.launch-button){min-width:172px}
+}
+@media(max-width:1000px){
+ .opening-launch:has(.orbital-deck){justify-content:flex-start}
+ .opening-launch .orbital-deck{position:relative;right:auto;top:auto;transform:none;flex:none;width:min(100%,660px);margin-top:14px}
+ .orbital-map{min-height:185px}
+}
+@media(max-width:460px){
+ .opening-launch:has(.orbital-deck) .launch-eyebrow{margin-bottom:14px}
+ .opening-launch:has(.orbital-deck) .launch-positioning{margin-top:18px!important}
+ .opening-launch:has(.orbital-deck) #launchDescription{margin-block:14px 18px}
+ .opening-launch .orbital-deck{padding:9px}
+ .orbital-map{aspect-ratio:1.65;min-height:154px}
+ .orbital-map-coordinate{font-size:8px}
+ .orbital-deck .orbital-nodes button{padding-inline:4px;font-size:11px}
+ .orbital-nodes small{margin-right:0}
+ .orbital-nodes button:nth-child(1){left:22%}
+ .orbital-card{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+ .orbital-caption{padding-inline:7px}
+}
+@media(max-height:570px) and (min-width:1001px){
+ .opening-launch .orbital-deck{top:78px;transform:none}
+ .orbital-map{min-height:140px;aspect-ratio:3}
+}
+@media(prefers-reduced-motion:reduce){.orbital-deck,.orbital-deck *{transition:none!important}}
+body[data-motion=reduce] .orbital-deck,body[data-motion=reduce] .orbital-deck *{transition:none!important}

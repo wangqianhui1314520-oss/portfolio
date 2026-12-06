@@ -4,7 +4,7 @@
 // 音频只在用户手势后解锁（浏览器自动播放策略），状态变化由
 // tem:opening-* 事件与 journey 状态机驱动。
 // ============================================================
-import { journey, subscribe } from './immersive-session.js?v=cinematic-v21.22';
+import { journey, subscribe } from './immersive-session.js?v=cinematic-v21.23';
 
 const P = 'assets/audio/';
 // 一次性音乐与音效优先使用约 1/8 体积的 AAC（.m4a），解码失败时回退到原 WAV。
@@ -45,14 +45,17 @@ const SFX_VOL = { ignition: 0.7, warp: 0.8, scan: 0.6, lock: 0.65, chime: 0.7, d
 let ctx = null, master = null, musicBus = null, sfxBus = null;
 const fetchCache = new Map();   // url -> Promise<ArrayBuffer>
 const decoded = new Map();     // url -> AudioBuffer
+const decoding = new Map();    // simultaneous callers share a decode
 let bedNode = null, bedGain = null;
 let openingNode = null, openingGain = null;
 let themeNode = null, themeGain = null;
-let lastHover = 0, sfxPrimed = false, scanTimer = null;
+let lastHover = 0, scanTimer = null, audioGesture = false, bedPending = false;
+let openingGeneration = 0, openingRequested = false;
 
 function ensureCtx() {
   if (ctx) return ctx;
   const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) throw new Error('Web Audio unavailable');
   ctx = new AC();
   master = ctx.createGain(); master.gain.value = enabled ? volume : 0;
   musicBus = ctx.createGain(); sfxBus = ctx.createGain();
@@ -72,15 +75,20 @@ function getRaw(url) {
 }
 async function getBuffer(url) {
   if (decoded.has(url)) return decoded.get(url);
-  let buf;
-  try { buf = await ctx.decodeAudioData(await getRaw(url)); }
-  catch (error) {
-    // 个别浏览器声明支持 AAC 但无法解码时，退回同名 WAV。
-    if (!url.endsWith('.m4a')) throw error;
-    buf = await ctx.decodeAudioData(await getRaw(url.replace(/\.m4a$/, '.wav')));
+  if (!decoding.has(url)) {
+    decoding.set(url, (async () => {
+      let buf;
+      try { buf = await ctx.decodeAudioData((await getRaw(url)).slice(0)); }
+      catch (error) {
+        // 个别浏览器声明支持 AAC 但无法解码时，退回同名 WAV。
+        if (!url.endsWith('.m4a')) throw error;
+        buf = await ctx.decodeAudioData((await getRaw(url.replace(/\.m4a$/, '.wav'))).slice(0));
+      }
+      decoded.set(url, buf);
+      return buf;
+    })().finally(() => decoding.delete(url)));
   }
-  decoded.set(url, buf);
-  return buf;
+  return decoding.get(url);
 }
 function makeSource(buffer, { loop = false, rate = 1, detune = 0 } = {}) {
   const s = ctx.createBufferSource();
@@ -96,11 +104,12 @@ function ramp(g, v, t = 0.4) {
 
 // ---------- 交互音效 ----------
 async function playSfx(name, { vol = 0.7, rate = 1 } = {}) {
-  if (!enabled) return;
+  if (!enabled || !audioGesture) return;
   try {
     await unlock();
     const url = SFX[name]; if (!url) return;
     const buf = await getBuffer(url);
+    if (!enabled) return;
     const s = makeSource(buf, { rate }), g = ctx.createGain();
     g.gain.value = 0; s.connect(g); g.connect(sfxBus);
     const now = ctx.currentTime;
@@ -109,22 +118,26 @@ async function playSfx(name, { vol = 0.7, rate = 1 } = {}) {
     s.start(); s.stop(now + buf.duration + 0.6);
   } catch {}
 }
-function primeSfx() {
-  if (sfxPrimed) return; sfxPrimed = true;
-  Object.values(SFX).forEach(u => getBuffer(u).catch(() => {}));
-}
-
 // ---------- 主世界 Bed（循环） ----------
+function arrivedWithGraphics() {
+  const {opening, graphics} = document.body.dataset;
+  return opening === 'complete' && (graphics === 'ready' || graphics === 'fallback');
+}
 async function startBed() {
-  if (!enabled) return;
-  await unlock();
+  if (!enabled || !audioGesture || !arrivedWithGraphics()) return;
   if (bedNode) { ramp(bedGain, BED_VOL, 1.2); return; }
-  const buf = await getBuffer(URLS.bed);
-  bedGain = ctx.createGain(); bedGain.gain.value = 0;
-  bedNode = makeSource(buf, { loop: true });
-  bedNode.connect(bedGain); bedGain.connect(musicBus);
-  bedNode.start(); ramp(bedGain, BED_VOL, 2.0);
-  bedNode.onended = () => { bedNode = null; bedGain = null; };
+  if (bedPending) return;
+  bedPending = true;
+  try {
+    await unlock();
+    const buf = await getBuffer(URLS.bed);
+    if (!enabled || !arrivedWithGraphics()) return;
+    bedGain = ctx.createGain(); bedGain.gain.value = 0;
+    const node = bedNode = makeSource(buf, { loop: true });
+    node.connect(bedGain); bedGain.connect(musicBus);
+    node.start(); ramp(bedGain, BED_VOL, 2.0);
+    node.onended = () => { if (bedNode === node) { bedNode = null; bedGain = null; } };
+  } finally { bedPending = false; }
 }
 function stopBed(fast = false) {
   if (!bedNode || !bedGain) return;
@@ -136,22 +149,28 @@ function stopBed(fast = false) {
 }
 
 // ---------- 序章音乐 ----------
-async function startOpening() {
-  // reduced-motion / direct-entry 可能已在 await 前完成序章，避免打断 Bed
-  if (document.body.dataset.opening === 'complete') return;
+async function startOpening(generation) {
+  // Wait for the actual visible flight, not the shader download. Starting the
+  // score before the scene used to play the climax during a loading screen.
+  if (!enabled || !audioGesture || !openingRequested || document.body.dataset.opening !== 'playing') return;
+  openingRequested = false;
+  const began = performance.now();
   await unlock();
   stopBed(true); stopTheme(true);
   const buf = await getBuffer(URLS.opening);
-  if (document.body.dataset.opening === 'complete') return;
+  if (!enabled || generation !== openingGeneration || document.body.dataset.opening !== 'playing') return;
+  const offset = (performance.now()-began)/1000;
+  if (offset >= buf.duration-.05) return;
   openingGain = ctx.createGain(); openingGain.gain.value = 0;
-  openingNode = makeSource(buf);
-  openingNode.connect(openingGain); openingGain.connect(musicBus);
+  const node = openingNode = makeSource(buf);
+  node.connect(openingGain); openingGain.connect(musicBus);
   const now = ctx.currentTime;
   openingGain.gain.linearRampToValueAtTime(OPENING_VOL, now + 0.4);
-  openingNode.start();
-  openingNode.onended = () => { openingNode = null; openingGain = null; };
+  node.start(now, offset);
+  node.onended = () => { if (openingNode === node) { openingNode = null; openingGain = null; } };
 }
 function stopOpening(fast = false) {
+  openingRequested = false; openingGeneration++;
   if (!openingNode || !openingGain) return;
   const node = openingNode, g = openingGain; openingNode = null; openingGain = null;
   const now = ctx.currentTime;
@@ -162,7 +181,7 @@ function stopOpening(fast = false) {
 
 // ---------- 结尾主题 ----------
 async function startTheme() {
-  if (!enabled) return;
+  if (!enabled || !audioGesture) return;
   await unlock();
   if (themeNode) { ramp(themeGain, THEME_VOL, 0.6); return; }
   if (bedGain) ramp(bedGain, BED_VOL * 0.35, 0.6);
@@ -184,17 +203,38 @@ function stopTheme(fast = false) {
 }
 
 // ---------- 手势解锁（捕获，最先执行） ----------
-function onGesture() { unlock().then(primeSfx).catch(() => {}); }
+function onGesture(event) {
+  if (!enabled || !event.isTrusted || (event.type === 'keydown' && !['Enter',' ','Escape'].includes(event.key))) return;
+  const launch = document.getElementById('openingLaunch');
+  const activation = event.target.closest?.('#startOpening,#skipOpening,#replayOpening');
+  // Project cards, language switches and keyboard focus on the lightweight
+  // landing page must not wake Web Audio or prefetch a bundle of sound effects.
+  if (launch && !launch.hidden && !activation && event.key !== 'Escape') return;
+  audioGesture = true;
+  unlock().catch(() => {});
+  startBed().catch(() => {});
+}
 addEventListener('pointerdown', onGesture, { capture: true, passive: true });
 addEventListener('keydown', onGesture, { capture: true, passive: true });
 
-// 页面加载即预取序章音频（无需 ctx），点击启航时大概率已就绪
-getRaw(URLS.opening).catch(() => {});
-
 // ---------- 序章事件 ----------
-addEventListener('tem:opening-start', () => { startOpening(); });
+addEventListener('tem:opening-start', () => {
+  if (!enabled || !audioGesture) return;
+  const generation = ++openingGeneration; openingRequested = true;
+  queueMicrotask(() => {
+    if (!openingRequested) return;
+    if (document.body.dataset.opening === 'loading') getRaw(URLS.opening).catch(() => {});
+    startOpening(generation).catch(() => {});
+  });
+});
+for (const event of ['tem:scene-ready','tem:scene-failed']) {
+  addEventListener(event, () => queueMicrotask(() => {
+    if (event === 'tem:scene-ready') startOpening(openingGeneration).catch(() => {});
+    startBed().catch(() => {});
+  }));
+}
 addEventListener('tem:opening-skip', () => { stopOpening(true); });
-addEventListener('tem:opening-complete', () => { stopOpening(false); startBed(); });
+addEventListener('tem:opening-complete', () => { stopOpening(false); startBed().catch(() => {}); });
 
 // ---------- 状态机音效 ----------
 // The lock cue waits for the HUD ring to close (tem:hud-lock) instead of the step change.
@@ -235,9 +275,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button,a');
   if (!b) return;
   if (HANDLED.has(b.dataset.action)) return;       // 交给状态机专门音效
-  if (b.id === 'contactButton') { startTheme(); return; }
+  if (b.id === 'contactButton') { startTheme().catch(() => {}); return; }
   if (b.classList.contains('contact-close')) { stopTheme(true); playSfx('back', { vol: SFX_VOL.back }); return; }
-  if (b.id === 'replayOpening') return;           // 走 opening-start
+  if (['startOpening','skipOpening','replayOpening'].includes(b.id)) return; // 走序章生命周期
   playSfx('click', { vol: SFX_VOL.click });
 });
 const contactDialog = document.getElementById('contactDialog');
@@ -251,8 +291,11 @@ export function setSound(on) {
   enabled = !!on;
   store.set('tem-sound', enabled ? 'on' : 'off');
   if (enabled) {
-    unlock(); applyMaster();
-    if (document.body.dataset.opening === 'complete' && !bedNode && !openingNode) startBed();
+    if (navigator.userActivation?.isActive) audioGesture = true;
+    if (audioGesture) {
+      unlock().then(applyMaster).catch(() => {});
+      startBed().catch(() => {});
+    }
   } else applyMaster();
 }
 export function setSoundVolume(v) {

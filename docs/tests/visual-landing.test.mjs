@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('lightweight entrance uses the existing crystal image with no new model request',()=>{
+test('lightweight entrance uses an orbital poster, not a second WebGL scene',()=>{
  const html=read('templates/universe.html'),css=read('assets/css/landing-polish.css');
+ const deck=read('templates/orbital-deck.html');
  assert.match(html,/landing-polish\.css\?v=\{\{ASSET_VERSION\}\}/);
- assert.match(html,/<img class="launch-crystal"[^>]*tem-crystal\.webp[^>]*alt=""/);
- assert.match(html,/class="launch-orbits"/);
+ assert.match(deck,/<img class="orbital-mark"[^>]*tem-orbital-identity\.webp[^>]*loading="lazy"/);
+ assert.match(deck,/class="orbital-geometry"/);
+ assert.doesNotMatch(html,/<img class="launch-crystal"/);
+ assert.doesNotMatch(deck,/\.glb|<canvas/);
  assert.match(html,/class="launch-author"/);
  assert.doesNotMatch(html,/<video[^>]*autoplay/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)[^\n]*animation:none/);

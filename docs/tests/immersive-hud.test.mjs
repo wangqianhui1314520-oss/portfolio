@@ -135,7 +135,9 @@ test('narration sits on clear glass; blur is reserved for the cinematic tier',()
  const glass=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(match=>match[2].includes('radial-gradient(120% 75%'))[1];
  for(const surface of ['.arrival-glass-panel','.archive-glass-panel','.atlas-control','.approach-copy','.project-detail','.discovery-copy','.atlas-heading','.transit-copy','.opening-caption'])assert.ok(glass.includes(surface),surface);
  for(const match of css.matchAll(/([^{}]+)\{[^{}]*backdrop-filter:blur/g))assert.ok(match[1].includes("[data-graphics-tier='cinematic']"),'blur outside the cinematic tier: '+match[1].trim().slice(0,80));
- assert.equal((read('assets/js/immersive-cosmos.js').match(/document\.body\.dataset\.graphicsTier=/g)||[]).length,2,'the tier reaches CSS on start and on every change');
+ const renderer=read('assets/js/immersive-cosmos.js');
+ assert.equal((renderer.match(/document\.body\.dataset\.graphicsTier=(?:graphics|next)\.tier/g)||[]).length,2,'the active tier reaches CSS on start and on every change');
+ assert.match(renderer,/canvas\.dataset\.graphicsTier='static';document\.body\.dataset\.graphicsTier='light'/,'static fallback cannot retain cinematic blur');
  const manifest=JSON.parse(read('assets/vendor/ibm-plex-mono-5.3.0/manifest.json'));
  for(const file of manifest.files){
   const bytes=readFileSync(new URL('assets/vendor/ibm-plex-mono-5.3.0/'+file.file,root));

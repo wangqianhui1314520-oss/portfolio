@@ -1,7 +1,7 @@
-import {getMotionPreference} from './runtime-settings.js?v=cinematic-v21.22';
-import { journey, navigate } from './immersive-session.js?v=cinematic-v21.22';
-import { OPENING_DURATION,openingTimeline } from './immersive-opening-timeline.js?v=cinematic-v21.22';
-import { createOpeningPlayback } from './immersive-opening-playback.js?v=cinematic-v21.22';
+import {getMotionPreference} from './runtime-settings.js?v=cinematic-v21.23';
+import { journey, navigate } from './immersive-session.js?v=cinematic-v21.23';
+import { OPENING_DURATION,openingTimeline } from './immersive-opening-timeline.js?v=cinematic-v21.23';
+import { createOpeningPlayback } from './immersive-opening-playback.js?v=cinematic-v21.23';
 
 // The voyage ends at a held welcome. Only a visitor's choice opens an archive or flight.
 const playback=createOpeningPlayback(OPENING_DURATION);

@@ -8,7 +8,7 @@ export function createPlanarReflection({renderer,scene,camera,canvas,planeY=-5.3
  mirror.rotation.x=-Math.PI/2;mirror.position.y=planeY;mirror.updateMatrixWorld(true);
  const textureMatrix=new THREE.Matrix4(),inverse=new THREE.Matrix4().copy(mirror.matrixWorld).invert();
  const uniforms={uTemMirror:{value:mirror.getRenderTarget().texture},uTemMirrorMatrix:{value:textureMatrix},uTemMirrorSize:{value:new THREE.Vector2(size,Math.round(size*.625))},uTemMirrorStrength:{value:.36}};
- const surfaces=new Set(),thinGlass=new WeakMap(),thinMaterials=new Set();let dirty=true,lastCapture=-Infinity,captures=0,hasPose=false;
+ const surfaces=new Set(),thinGlass=new WeakMap(),thinMaterials=new Set();let dirty=true,lastCapture=-Infinity,captures=0,hasPose=false,targetSize=size;
  const capturedPosition=new THREE.Vector3(),capturedRotation=new THREE.Quaternion(),capturedProjection=new THREE.Matrix4();
  const cameraWorld=new THREE.Vector3(),cameraRotation=new THREE.Quaternion(),savedViewport=new THREE.Vector4();
  function materialForCapture(original){
@@ -59,14 +59,18 @@ export function createPlanarReflection({renderer,scene,camera,canvas,planeY=-5.3
   material.customProgramCacheKey=()=>key+'|tem-planar-reflection-baked-surface';material.needsUpdate=true;dirty=true;
  }
  function visible(mesh){for(let node=mesh;node;node=node.parent)if(!node.visible)return false;return true;}
- function update(time,frame,motion){
+ function update(time,frame,motion,{reflectionSize:nextSize=targetSize,reflectionMovingHz:movingHz=innerWidth<701?8:20,reflectionStillHz:stillHz=innerWidth<701?4:8}={}){
   if(!surfaces.size||![...surfaces].some(visible))return;
+  if(nextSize!==targetSize){
+   targetSize=nextSize;const height=Math.round(targetSize*.625);
+   mirror.getRenderTarget().setSize(targetSize,height);uniforms.uTemMirrorSize.value.set(targetSize,height);dirty=true;
+  }
   camera.getWorldPosition(cameraWorld);camera.getWorldQuaternion(cameraRotation);
   // Pointer parallax, manual orbit, lens changes and travel all move the real
   // camera even when the chapter rail is still. Compare against the last capture.
   const poseChanged=!hasPose||cameraWorld.distanceToSquared(capturedPosition)>.000225||cameraRotation.angleTo(capturedRotation)>.001;
   const lensChanged=!hasPose||camera.projectionMatrix.elements.some((value,index)=>Math.abs(value-capturedProjection.elements[index])>.00001);
-  const moving=frame.archiveMoving||frame.opening||poseChanged||lensChanged,interval=innerWidth<701?(moving?1/8:1/4):moving?1/20:1/8;
+  const moving=frame.archiveMoving||frame.opening||poseChanged||lensChanged,rate=moving?movingHz:stillHz,interval=1/rate;
   // A deliberate discrete camera/quality change gets one correct still when
   // motion is reduced; reading holds and pointer input do not advance its clock.
   if(!dirty&&(!motion&&!poseChanged&&!lensChanged||motion&&time-lastCapture<interval-.0001))return;
@@ -101,8 +105,8 @@ export function createPlanarReflection({renderer,scene,camera,canvas,planeY=-5.3
    renderer.setRenderTarget(previousTarget);renderer.setViewport(savedViewport);
    for(const [eye,original] of eyes)eye.value.copy(original);for(const [steps,original] of volumeSteps)steps.value=original;for(const [mesh,material] of swaps)mesh.material=material;for(const [mesh,wasVisible] of hidden)mesh.visible=wasVisible;
   }
-  canvas.dataset.floorReflection='world-planar-'+size;canvas.dataset.reflectionCaptures=String(captures);canvas.dataset.reflectionPhase=time.toFixed(2);
-  canvas.dataset.reflectionRate=String(Math.round(1/interval));canvas.dataset.reflectionMotion=motion?(moving?'camera-or-scene':'cached-still'):'discrete-still';canvas.dataset.reflectionShadow='deferred-to-main-scene';
+  canvas.dataset.floorReflection='world-planar-'+targetSize;canvas.dataset.reflectionCaptures=String(captures);canvas.dataset.reflectionPhase=time.toFixed(2);
+  canvas.dataset.reflectionRate=String(rate);canvas.dataset.reflectionMotion=motion?(moving?'camera-or-scene':'cached-still'):'discrete-still';canvas.dataset.reflectionShadow='deferred-to-main-scene';
  }
  return {bindSurface,update,materialForCapture,get target(){return mirror.getRenderTarget();},invalidate(){dirty=true;},dispose(){mirror.getRenderTarget().dispose();mirror.geometry.dispose();mirror.material.dispose();thinMaterials.forEach(material=>material.dispose());thinMaterials.clear();surfaces.clear();},uniforms};
 }

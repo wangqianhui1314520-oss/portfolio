@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { stellarSunDirection } from './immersive-world-layout.js?v=cinematic-v21.22';
+import { stellarSunDirection } from './immersive-world-layout.js?v=cinematic-v21.23';
 
 let environment;
 export function opticalEnvironment(){

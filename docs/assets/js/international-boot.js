@@ -1,6 +1,6 @@
 import {currentLocale, localizedData} from './locale-data.js';
 import {localizeDOM} from './i18n.js';
-import {initializeSettings} from './runtime-settings.js?v=cinematic-v21.22';
+import {initializeSettings} from './runtime-settings.js?v=cinematic-v21.23';
 import {viewFromURL, restoreView, viewSearch} from './international-navigation.js';
 
 const locale=currentLocale();
@@ -8,7 +8,7 @@ window.PORTFOLIO_BASE_DATA=window.PORTFOLIO_DATA;
 window.PORTFOLIO_DATA=localizedData(window.PORTFOLIO_DATA,locale);
 window.TEM_BASE_PATH=new URL(document.baseURI).pathname;
 // Audio creates the shared journey session, which must capture localized works.
-const {isSoundOn,getSoundVolume,setSound,setSoundVolume}=await import('./immersive-audio.js?v=cinematic-v21.22');
+const {isSoundOn,getSoundVolume,setSound,setSoundVolume}=await import('./immersive-audio.js?v=cinematic-v21.23');
 initializeSettings();localizeDOM();
 const soundSelect=document.getElementById('soundSetting'),volumeRange=document.getElementById('volumeSetting');
 if(soundSelect){soundSelect.value=isSoundOn()?'on':'off';soundSelect.addEventListener('change',()=>setSound(soundSelect.value==='on'));}
@@ -16,9 +16,10 @@ if(volumeRange){volumeRange.value=String(getSoundVolume());volumeRange.addEventL
 let graphics;
 function requestGraphics() {
   if(graphics)return graphics;
+  document.querySelectorAll('link[data-immersive-style]').forEach(link=>{link.media='all';});
   document.body.dataset.graphics='loading';
   dispatchEvent(new Event('tem:graphics-request'));
-  graphics=import('./immersive-engine.js?v=cinematic-v21.22');
+  graphics=import('./immersive-engine.js?v=cinematic-v21.23');
   return graphics;
 }
 // Controller events include keyboard shortcuts and replay, not just button clicks.
@@ -26,7 +27,7 @@ addEventListener('tem:opening-start',requestGraphics);
 addEventListener('tem:opening-skip',requestGraphics);
 addEventListener('tem:scene-ready',()=>{document.body.classList.remove('graphics-standby','scene-fallback');document.body.dataset.graphics='ready';});
 addEventListener('tem:scene-failed',()=>{document.body.classList.remove('graphics-standby');document.body.classList.add('scene-fallback');document.body.dataset.graphics='fallback';});
-const exploration=await import('./immersive-exploration.js?v=cinematic-v21.22');
+const exploration=await import('./immersive-exploration.js?v=cinematic-v21.23');
 // Reuse the exact session used by the scene's UI, even when its cache version changes.
 const {journey,navigate,subscribe}=exploration;
 const progressKey='tem-journey-progress';

@@ -1,0 +1,29 @@
+    <section class="orbital-deck" data-orbit-deck data-mode="orbit" aria-labelledby="orbitalDeckTitle">
+      <div class="orbital-deck-head">
+        <div><p class="orbital-kicker"><i></i> TEM–01 / WORKS</p><h2 id="orbitalDeckTitle" data-orbit-heading>{{ORBIT_HEADING}}</h2></div>
+        <div class="orbital-modes" role="group" aria-label="{{ORBIT_MODES}}" data-orbit-controls hidden>
+          <button type="button" data-orbit-mode="orbit" aria-pressed="true">{{ORBIT_MODE}}</button>
+          <button type="button" data-orbit-mode="gallery" aria-pressed="false">{{ORBIT_GALLERY}}</button>
+        </div>
+      </div>
+      <div class="orbital-stage">
+        <div class="orbital-map" data-orbit-map>
+          <div class="orbital-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img class="orbital-mark" src="assets/images/tem-orbital-identity.webp" alt="" width="690" height="600" decoding="async" loading="lazy" fetchpriority="low">
+          <div class="orbital-nodes" role="group" aria-label="{{ORBIT_WORKS}}" data-orbit-controls hidden>
+            <button type="button" data-orbit-project="yuanmo" aria-pressed="true"><small>01</small> {{ORBIT_YUANMO}}</button>
+            <button type="button" data-orbit-project="anyao" aria-pressed="false"><small>02</small> {{ORBIT_ANYAO}}</button>
+            <button type="button" data-orbit-project="dafeiyu" aria-pressed="false"><small>03</small> {{ORBIT_DAFEIYU}}</button>
+          </div>
+          <span class="orbital-map-coordinate" aria-hidden="true">T–01 <b>✦</b> ORBITAL ARRAY</span>
+        </div>
+        <a class="orbital-card" data-orbit-link href="{{WORK}}yuanmo/">
+          <div class="orbital-cover">
+            <img data-orbit-cover src="assets/covers/r/yuanmo-factions-480.webp" alt="" width="480" height="270" decoding="async" loading="lazy" fetchpriority="low">
+            <span data-orbit-number aria-hidden="true">01</span>
+          </div>
+          <div class="orbital-caption"><div><small data-orbit-category>{{ORBIT_GAMES}}</small><strong data-orbit-title>{{ORBIT_YUANMO}}</strong></div><span aria-hidden="true">↗</span></div>
+        </a>
+      </div>
+      <span class="sr-only" role="status" data-orbit-status></span>
+    </section>

@@ -1,31 +1,31 @@
-import {getMotionPreference,getQuality} from './runtime-settings.js?v=cinematic-v21.22';
+import {getMotionPreference,getQuality} from './runtime-settings.js?v=cinematic-v21.23';
 import * as THREE from 'three';
 import { EffectComposer } from '../vendor/three-0.161.0/examples/jsm/postprocessing/EffectComposer.js';
-import {SceneTargetPass} from './immersive-scene-layers.js?v=cinematic-v21.22';
+import {SceneTargetPass} from './immersive-scene-layers.js?v=cinematic-v21.23';
 import { UnrealBloomPass } from '../vendor/three-0.161.0/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from '../vendor/three-0.161.0/examples/jsm/postprocessing/OutputPass.js';
-import { createOrbitalWorld } from './immersive-planet.js?v=cinematic-v21.22';
-import { createShipCockpit } from './immersive-cockpit.js?v=cinematic-v21.22';
-import { createNavigation } from './immersive-navigation.js?v=cinematic-v21.22';
-import { createFilmLook } from './immersive-film.js?v=cinematic-v21.22';
-import { createDeepSpaceAtmosphere } from './immersive-atmosphere.js?v=cinematic-v21.22';
-import { createOpeningVoyage } from './immersive-voyage-optical.js?v=cinematic-v21.22';
-import { createCreatorArchive } from './immersive-archive-optical.js?v=cinematic-v21.22';
-import {createCelestialSky} from './immersive-optical.js?v=cinematic-v21.22';
-import {createFrameBudget,createFrameClock,createFrameTelemetry,createRenderPacer,renderPixelRatio,graphicsProfile} from './immersive-frame-budget.js?v=cinematic-v21.22';
-import {createPointerField} from './immersive-pointer-field.js?v=cinematic-v21.22';
-import {createStarportOptics} from './immersive-starport-optics.js?v=cinematic-v21.22';
-import {createObservatoryWorld} from './immersive-observatory-world.js?v=cinematic-v21.22';
-import {createCinematicEnvironment,cinematicLighting} from './immersive-lightstage.js?v=cinematic-v21.22';
-import {createPlanarReflection} from './immersive-planar-reflection.js?v=cinematic-v21.22';
-import {createStarSea} from './immersive-star-sea.js?v=cinematic-v21.22';
-import {createShaderDiagnostics} from './immersive-shader-diagnostics.js?v=cinematic-v21.22';
-import {createObservatoryV19} from './immersive-observatory-v19.js?v=cinematic-v21.22';
-import {createGpuTiming,readGraphicsEvidence} from './immersive-gpu-timing.js?v=cinematic-v21.22';
-import {createRenderProfile} from './immersive-render-profile.js?v=cinematic-v21.22';
-import {archiveFraming} from './immersive-archive-path.js?v=cinematic-v21.22';
-import {createLightRig} from './immersive-light-rig.js?v=cinematic-v21.22';
-import {waitForStartupAssets,prepareStartupShaders,fullscreenPassMaterials,prepareFullscreenShaders,createShaderWarmup,setLateAssetCompiler} from './immersive-shader-preparation.js?v=cinematic-v21.22';
+import { createOrbitalWorld } from './immersive-planet.js?v=cinematic-v21.23';
+import { createShipCockpit } from './immersive-cockpit.js?v=cinematic-v21.23';
+import { createNavigation } from './immersive-navigation.js?v=cinematic-v21.23';
+import { createFilmLook } from './immersive-film.js?v=cinematic-v21.23';
+import { createDeepSpaceAtmosphere } from './immersive-atmosphere.js?v=cinematic-v21.23';
+import { createOpeningVoyage } from './immersive-voyage-optical.js?v=cinematic-v21.23';
+import { createCreatorArchive } from './immersive-archive-optical.js?v=cinematic-v21.23';
+import {createCelestialSky} from './immersive-optical.js?v=cinematic-v21.23';
+import {createFrameBudget,createFrameClock,createFrameTelemetry,createRenderPacer,rasterBudget,graphicsProfile,useStaticGraphicsFallback} from './immersive-frame-budget.js?v=cinematic-v21.23';
+import {createPointerField} from './immersive-pointer-field.js?v=cinematic-v21.23';
+import {createStarportOptics} from './immersive-starport-optics.js?v=cinematic-v21.23';
+import {createObservatoryWorld} from './immersive-observatory-world.js?v=cinematic-v21.23';
+import {createCinematicEnvironment,cinematicLighting} from './immersive-lightstage.js?v=cinematic-v21.23';
+import {createPlanarReflection} from './immersive-planar-reflection.js?v=cinematic-v21.23';
+import {createStarSea} from './immersive-star-sea.js?v=cinematic-v21.23';
+import {createShaderDiagnostics} from './immersive-shader-diagnostics.js?v=cinematic-v21.23';
+import {createObservatoryV19} from './immersive-observatory-v19.js?v=cinematic-v21.23';
+import {createGpuTiming,readGraphicsEvidence} from './immersive-gpu-timing.js?v=cinematic-v21.23';
+import {createRenderProfile} from './immersive-render-profile.js?v=cinematic-v21.23';
+import {archiveFraming} from './immersive-archive-path.js?v=cinematic-v21.23';
+import {createLightRig} from './immersive-light-rig.js?v=cinematic-v21.23';
+import {waitForStartupAssets,prepareStartupShaders,fullscreenPassMaterials,prepareFullscreenShaders,createShaderWarmup,setLateAssetCompiler} from './immersive-shader-preparation.js?v=cinematic-v21.23';
 
 const canvas = document.getElementById('space');
 const motionPreference = getMotionPreference();
@@ -42,10 +42,28 @@ async function initialize() {
   // A multisampled, alpha-composited default framebuffer only added a full
   // resolve and page blend per frame (13–22% of GPU time on an Iris Xe).
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, powerPreference: 'high-performance' });
+  const publishGraphicsEvidence=()=>{const evidence=readGraphicsEvidence(renderer.getContext());canvas.dataset.graphicsRenderer=evidence.renderer;canvas.dataset.graphicsVendor=evidence.vendor;canvas.dataset.graphicsAcceleration=evidence.acceleration;return evidence;};
+  const startupGraphics=publishGraphicsEvidence();
+  if(useStaticGraphicsFallback({acceleration:startupGraphics.acceleration,preference:getQuality()})){
+    // Retain the real navigation UI, but do not allocate scenes, fetch the
+    // big models or compile the HDR pipeline at software-rasterizer speed.
+    renderer.dispose();
+    canvas.dataset.scene='fallback';canvas.dataset.fallbackReason='software-renderer';canvas.dataset.startupPhase='static-software-fallback';
+    canvas.dataset.graphicsTier='static';document.body.dataset.graphicsTier='light';canvas.style.opacity='0';
+    document.body.classList.add('scene-fallback');
+    dispatchEvent(new CustomEvent('tem:scene-failed',{detail:{reason:'software-renderer'}}));
+    const allowExplicitFull=()=>{
+      if(getQuality()!=='full')return;
+      removeEventListener('tem:quality-preference',allowExplicitFull);
+      delete canvas.dataset.fallbackReason;delete canvas.dataset.scene;
+      canvas.style.opacity='1';document.body.dataset.graphics='loading';document.body.classList.remove('scene-fallback');
+      initialize().catch(reportSceneFailure);
+    };
+    addEventListener('tem:quality-preference',allowExplicitFull);
+    return;
+  }
   const shaderDiagnostics=createShaderDiagnostics(renderer.getContext(),{enabled:new URLSearchParams(location.search).get('profile')==='shader'});
   if(new URLSearchParams(location.search).get('profile')==='shader')canvas.temShaderDiagnostics=shaderDiagnostics;
-  const publishGraphicsEvidence=()=>{const evidence=readGraphicsEvidence(renderer.getContext());canvas.dataset.graphicsRenderer=evidence.renderer;canvas.dataset.graphicsVendor=evidence.vendor;canvas.dataset.graphicsAcceleration=evidence.acceleration;};
-  publishGraphicsEvidence();
   renderer.setClearColor(0x01030a, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -76,6 +94,7 @@ async function initialize() {
   let tierDropSource=()=>0;
   const graphicsTier=()=>graphicsProfile({renderer:readGraphicsEvidence(renderer.getContext()).renderer,compact:compact(),preference:getQuality(),maxSamples:renderer.capabilities.maxSamples||0,drop:tierDropSource()});
   let graphics=graphicsTier();
+  let bloomScale=rasterBudget({width:innerWidth,height:innerHeight,compact:compact(),tier:graphics.tier}).bloomScale;
   sceneTarget.samples=graphics.samples;renderer.transmissionResolutionScale=graphics.transmissionScale;renderer.transmissionSamples=graphics.transmissionSamples;
   canvas.dataset.graphicsTier=document.body.dataset.graphicsTier=graphics.tier;canvas.dataset.transmissionScale=String(graphics.transmissionScale);
   canvas.dataset.arrivalCoverage='multisample-'+sceneTarget.samples;
@@ -86,6 +105,11 @@ async function initialize() {
   const composer = new EffectComposer(renderer,postTarget);
   canvas.dataset.sceneSamples=String(sceneTarget.samples);canvas.dataset.particleSamples=String(sceneTarget.samples);canvas.dataset.postprocessSamples='0';
   const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .36, .40, 1.10);
+  const resizeBloom=bloom.setSize.bind(bloom);
+  // Size the blur targets once at their actual scale. Resizing them first to
+  // scene pixels and then immediately down again disposed them twice.
+  bloom.setSize=(w,h)=>resizeBloom(Math.max(32,Math.round(w*bloomScale)),Math.max(32,Math.round(h*bloomScale)));
+  bloom.enabled=bloomScale>0;
   composer.addPass(new SceneTargetPass({scene,camera,target:sceneTarget})); composer.addPass(bloom); composer.addPass(new OutputPass());
 
   const time = { value: 0 }, flight = { value: 0 }, velocity = { value: 0 }, pixelHeight = { value: innerHeight };
@@ -249,20 +273,33 @@ async function initialize() {
   const budget=createFrameBudget({compact:compact()});tierDropSource=()=>budget.tierDrop;
   const clock=createFrameClock(),telemetry=createFrameTelemetry(),pacer=createRenderPacer({fps:60});let quality=getQuality()==='low'?.65:getQuality()==='full'?1:budget.quality,contextLost=false,pendingQuality=null,pendingQualityAt=0;
   let readinessDeadline=Infinity,pipelineReady=false,appliedTierDrop=0;
-  let frame=0,elapsed=0,animation=0,announced=false,shadowStamp=-100,lastShadowStep='',lastShadowSector,shadowInteractionUntil=0,cpuSum=0,cpuFrames=0,lastPulse=-1;
+  let frame=0,elapsed=0,animation=0,announced=false,shadowStamp=-100,lastShadowStep='',lastShadowSector,shadowInteractionUntil=0,cpuSum=0,cpuFrames=0,lastPulse=-1,lastRaster='',lastViewport='',resizeQueued=0,raster;
   canvas.dataset.renderPolicy='refresh-aligned-max-75hz';canvas.dataset.motionClock='wall-time-navigation-bounded-simulation';
   function resize(){
-    document.body.style.setProperty('--tem-screen-type-scale',archiveFraming(compact(),innerWidth/innerHeight).typeScale.toFixed(5));
-    const dpr=renderPixelRatio({width:innerWidth,height:innerHeight,dpr:devicePixelRatio||1,quality,compact:compact()});
-    renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight);
-    composer.setPixelRatio(dpr);composer.setSize(innerWidth,innerHeight);
-    bloom.setSize(Math.round(innerWidth*dpr*.36),Math.round(innerHeight*dpr*.36));
-    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();pixelHeight.value=innerHeight*dpr;
-    const shadowSize=compact()?768:quality>.78?1536:1024;
+    const width=innerWidth,height=innerHeight,viewport=width+'x'+height;
+    raster=rasterBudget({width,height,dpr:devicePixelRatio||1,quality,compact:compact(),tier:graphics.tier});
+    const {pixelRatio,bloomScale:nextBloom,width:physicalWidth,height:physicalHeight,shadowSize}=raster;
+    const nextRaster=viewport+'@'+pixelRatio,previousBloom=bloomScale;
+    bloomScale=nextBloom;bloom.enabled=bloomScale>0;
+    // The canvas has CSS dimensions. EffectComposer was created at DPR 1 and
+    // receives physical pixels directly; there is no intermediate DPR resize.
+    if(nextRaster!==lastRaster){
+      renderer.setDrawingBufferSize(width,height,pixelRatio);composer.setSize(physicalWidth,physicalHeight);
+      pixelHeight.value=physicalHeight;lastRaster=nextRaster;
+    }else if(previousBloom!==bloomScale)bloom.setSize(physicalWidth,physicalHeight);
+    if(viewport!==lastViewport){
+      document.body.style.setProperty('--tem-screen-type-scale',archiveFraming(compact(),width/height).typeScale.toFixed(5));
+      camera.aspect=width/height;camera.updateProjectionMatrix();lastViewport=viewport;
+    }
     if(key.shadow.mapSize.x!==shadowSize){key.shadow.mapSize.set(shadowSize,shadowSize);key.shadow.map?.dispose();key.shadow.map=null;renderer.shadowMap.needsUpdate=true;}
     canvas.dataset.keyShadowSize=String(shadowSize);
+    canvas.dataset.rasterSize=physicalWidth+'x'+physicalHeight;
+    canvas.dataset.radianceMode=raster.liveRadiance?'rate-limited-live':'baked-light-tier';
   }
-  addEventListener('resize',resize,{passive:true});
+  addEventListener('resize',()=>{
+    if(resizeQueued)return;
+    resizeQueued=requestAnimationFrame(()=>{resizeQueued=0;resize();});
+  },{passive:true});
   addEventListener('pointermove',e=>{pointer.tx=e.clientX/innerWidth-.5;pointer.ty=e.clientY/innerHeight-.5;pointer.active=true;},{passive:true});
   addEventListener('pointerout',e=>{if(!e.relatedTarget){pointer.tx=0;pointer.ty=0;pointer.active=false;}});
   addEventListener('pointerdown',e=>{if(motionPreference.matches||e.target.closest('a,button,.signal-card,.modal'))return;rippleStart.value=elapsed;rippleOrigin.value.copy(pointerWorld.value);},{passive:true});
@@ -281,7 +318,6 @@ async function initialize() {
     shadowInteractionUntil=performance.now()+900;renderer.shadowMap.needsUpdate=true;
   });
   addEventListener('tem:scene-depth-change',()=>{atmosphere.invalidate();reflection.invalidate();renderer.shadowMap.needsUpdate=true;});
-  bloom.enabled=getQuality()!=='low';
   // A tier change reallocates the multisampled targets once with the new
   // sample count on their next draw; sample count is not a shader define.
   function applyGraphicsTier(next){
@@ -294,7 +330,7 @@ async function initialize() {
     graphics=next;canvas.dataset.graphicsTier=document.body.dataset.graphicsTier=next.tier;canvas.dataset.transmissionScale=String(next.transmissionScale);
   }
   addEventListener('tem:quality-preference',()=>{
-    quality=getQuality()==='low'?.65:getQuality()==='full'?1:budget.quality;pendingQuality=null;bloom.enabled=getQuality()!=='low'&&quality>.58;
+    quality=getQuality()==='low'?.65:getQuality()==='full'?1:budget.quality;pendingQuality=null;
     applyGraphicsTier(graphicsTier());resize();atmosphere.invalidate();
   });
   // Resizing resets the opaque drawing buffer; show the scene clear colour, not
@@ -318,7 +354,7 @@ async function initialize() {
     if(restoreRadiance&&lightstage){
       lightstage.invalidate();lightstage.update({time:elapsed,motion:false,force:true,quality});
       scene.environment=lightstage.texture;restoreRadiance=false;
-    }else if(radianceReady&&!navigationFrame.archiveMoving&&!navigationFrame.opening&&lightstage.update({time:elapsed,motion:Boolean(motion),quality}))scene.environment=lightstage.texture;
+    }else if(raster.liveRadiance&&radianceReady&&!navigationFrame.archiveMoving&&!navigationFrame.opening&&lightstage.update({time:elapsed,motion:Boolean(motion),quality}))scene.environment=lightstage.texture;
     const mapLighting=['map','boot'].includes(navigationFrame.step);
     key.intensity=mapLighting?1.45:1.65;rim.intensity=mapLighting?.42:.38;
     const sunrise=dreamObservatory.replacementAmount;
@@ -364,7 +400,7 @@ async function initialize() {
     if(lastShadowStep!==navigationFrame.step||lastShadowSector!==navigationFrame.sector||motion&&ms-shadowStamp>shadowInterval){renderer.shadowMap.needsUpdate=true;shadowStamp=ms;lastShadowStep=navigationFrame.step;lastShadowSector=navigationFrame.sector;}
     starportOptics.update(navigationFrame,dt,motion);
     renderer.info.reset();renderProfile.begin(frame);
-    captureReflection(elapsed,navigationFrame,motion);composer.render();
+    captureReflection(elapsed,navigationFrame,motion,raster);composer.render();
     if(frame===0)canvas.dataset.startupFirstDrawMs=(performance.now()-startupStarted).toFixed(1);
     // An intro waiting for graphics must not start its clock before the first
     // successful draw has finished compiling and submitting the live world.
@@ -383,7 +419,7 @@ async function initialize() {
     // Avoid reallocating the scene, depth, bloom and volume targets in the middle
     // of a good travelling shot. A genuinely slow shot can still recover promptly.
     if(pendingQuality!==null&&(!shadowMoving||observation?.fps<35||ms-pendingQualityAt>1600)){
-      quality=pendingQuality;pendingQuality=null;if(budget.tierDrop!==appliedTierDrop){appliedTierDrop=budget.tierDrop;applyGraphicsTier(graphicsTier());}bloom.enabled=getQuality()!=='low'&&quality>.58;resize();
+      quality=pendingQuality;pendingQuality=null;if(budget.tierDrop!==appliedTierDrop){appliedTierDrop=budget.tierDrop;applyGraphicsTier(graphicsTier());}resize();
     }
     if(frame++%90===0||observation||evidence){
       canvas.dataset.scene='spatial-odyssey';canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.renderFrame=String(frame);
@@ -435,8 +471,9 @@ async function initialize() {
   if(!contextLost&&!document.hidden)animation=requestAnimationFrame(render);
 }
 
-initialize().catch(error => {
+function reportSceneFailure(error){
   document.body.classList.remove('webgl-ready');canvas.style.display='none';canvas.dataset.scene='fallback';
   document.body.classList.add('scene-fallback');activeNavigation?.fallback();
   dispatchEvent(new Event('tem:scene-failed'));console.error('Cosmos scene could not start:',error);
-});
+}
+initialize().catch(reportSceneFailure);

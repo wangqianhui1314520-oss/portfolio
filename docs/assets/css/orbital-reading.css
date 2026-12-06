@@ -1,0 +1,21 @@
+/* Carry the launch deck's instrument details into the reading routes without repainting the page. */
+.ribbon-page .ribbon-header,.case-page .site-header{
+  border-block-end:1px solid color-mix(in srgb,currentColor 19%,transparent);
+}
+.ribbon-page .ribbon-intro h1::before,.case-page .case-intro h1::before{
+  content:"";display:block;width:44px;height:6px;margin-block-end:13px;
+  border-top:2px solid currentColor;border-right:1px solid currentColor;opacity:.63;
+}
+.ribbon-page .browse-card-media,.case-page .case-evidence-hero :is(.case-media,.case-hero-figure){
+  outline:1px solid color-mix(in srgb,currentColor 18%,transparent);outline-offset:-1px;
+}
+.ribbon-page .browse-card:focus-visible,.case-page .case-index a:focus-visible{
+  outline:2px solid currentColor;outline-offset:4px;
+}
+.ribbon-page .browse-heading,.case-page .case-index{
+  border-block-start:1px solid color-mix(in srgb,currentColor 20%,transparent);
+  padding-block-start:12px;
+}
+@media print{
+  .case-page .case-intro h1::before{display:none}
+}

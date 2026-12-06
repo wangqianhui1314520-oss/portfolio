@@ -161,7 +161,7 @@ test('every generated page has reciprocal language metadata and existing local d
    const aboutViewer=about.match(/<figure\b[^>]*\bdata-tem-viewer\b[^>]*>[\s\S]*?<\/figure>/)?.[0];
    assert.ok(aboutViewer,'About shows the crystal identity.');
    assert.match(aboutViewer,/\bdata-tem-wheel="page"/,'A page that scrolls keeps the wheel for scrolling.');
-   assert.match(aboutViewer,/<img class="about-crystal-still" src="\/portfolio\/assets\/images\/tem-crystal\.webp\?v=[0-9a-f]{10}" alt=""/,'The still picture stands in until the model loads.');
+   assert.match(aboutViewer,/<img class="about-crystal-still" src="\/portfolio\/assets\/images\/tem-orbital-identity\.webp\?v=[0-9a-f]{10}" alt=""/,'The still picture stands in until the model loads.');
    assert.match(aboutViewer,/<canvas\b[^>]*\btabindex="0"[^>]*\baria-label="[^"]+"/);
    assert.ok(about.includes('<script type="importmap">')&&about.indexOf('<script type="importmap">')<about.indexOf('<script type="module"'),'The viewer resolves Three through an import map declared before its module.');
    assert.doesNotMatch(about,/identity-mark/,'The flat letter is gone.');

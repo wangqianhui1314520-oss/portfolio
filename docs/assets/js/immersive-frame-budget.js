@@ -78,6 +78,39 @@ export function renderPixelRatio({width,height,dpr=1,quality=1,compact=false}){
  return Math.min(native,Math.sqrt(pixelCap/Math.max(1,width*height)))*quality;
 }
 
+// Integrated and light GPUs begin within a fill-rate budget; neither pays
+// the cinematic blur-chain cost before adaptive telemetry has settled.
+export function rasterBudget({width,height,dpr=1,quality=1,compact=false,tier='cinematic'}){
+ const light=tier==='light',balanced=tier==='balanced';
+ const pixelRatio=light
+  ?Math.min(1,dpr,Math.sqrt((compact?420000:720000)/Math.max(1,width*height)))*quality
+  :balanced?Math.min(.9,dpr,Math.sqrt((compact?540000:850000)/Math.max(1,width*height)))*quality
+   :renderPixelRatio({width,height,dpr,quality,compact});
+ return {
+  pixelRatio,
+  width:Math.max(1,Math.floor(width*pixelRatio)),
+  height:Math.max(1,Math.floor(height*pixelRatio)),
+  bloomScale:light||balanced||quality<=.58?0:.36,
+  shadowSize:light?512:balanced?768:compact?768:quality>.78?1536:1024,
+  reflectionSize:light?(compact?224:320):balanced?(compact?280:420):compact?360:640,
+  reflectionMovingHz:reflectionRate({moving:true,compact,light,balanced}),
+  reflectionStillHz:reflectionRate({compact,light,balanced}),
+  liveRadiance:!light&&!balanced
+ };
+}
+
+export function reflectionRate({moving=false,compact=false,light=false,balanced=false}={}){
+ if(light)return compact?(moving?6:3):(moving?8:4);
+ if(balanced)return compact?(moving?7:4):(moving?10:5);
+ return compact?(moving?8:4):(moving?20:8);
+}
+
+// A positive software-renderer report is actionable. An unmasked or unknown
+// name on its own is not evidence, so don't snub real integrated/mobile GPUs.
+export function useStaticGraphicsFallback({preference='auto',acceleration='not-confirmed'}={}){
+ return acceleration==='software-reported'&&preference!=='full';
+}
+
 // Evidence is separate from adaptive quality. Very slow visible frames still
 // count here; ignoring >500ms stalls made an overloaded scene publish no FPS.
 export function createFrameTelemetry({windowMs=1600}={}){
