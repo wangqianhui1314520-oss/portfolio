@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import {loadTemAsset,prepareReveal} from './immersive-blender-assets.js?v=cinematic-v21.23';
-import {bindCrystalVolume} from './immersive-crystal-volume.js?v=cinematic-v21.23';
-import {surfaceLightProfile} from './immersive-surface-look.js?v=cinematic-v21.23';
-import {bindSolarReceiver} from './immersive-solar-receiver.js?v=cinematic-v21.23';
+import {loadTemAsset,prepareReveal} from './immersive-blender-assets.js?v=cinematic-v21.24';
+import {bindCrystalVolume} from './immersive-crystal-volume.js?v=cinematic-v21.24';
+import {surfaceLightProfile} from './immersive-surface-look.js?v=cinematic-v21.24';
+import {bindSolarReceiver} from './immersive-solar-receiver.js?v=cinematic-v21.24';
 
 const semanticNames=['CABIN_V19','T_IDENTITY_V19','EXTERIOR_V19','SURFACE_FRAME_V19'];
 const mapKeys=['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap','bumpMap','clearcoatMap','clearcoatNormalMap','clearcoatRoughnessMap','transmissionMap','thicknessMap','specularIntensityMap','specularColorMap','iridescenceMap','iridescenceThicknessMap'];
@@ -11,7 +11,7 @@ const finiteTriple=value=>Array.isArray(value)&&value.length===3&&value.every(Nu
 
 // The GLB is authored in browser world coordinates. It is never recentered,
 // scaled to a box, or rotated onto the old procedural observatory's origin.
-export function createObservatoryV19({scene,camera,canvas,compact=()=>innerWidth<701,reflection,externalCloud=false,densityAtlas,sunDirection}){
+export function createObservatoryV19({scene,camera,canvas,compact=()=>innerWidth<701,modelDetail,reflection,externalCloud=false,densityAtlas,sunDirection}){
  const root=new THREE.Group();root.name='Tem.observatory.v19.authored';root.visible=false;scene.add(root);
  const reveal={value:0},identityReveal={value:0},cloudTime={value:0},crystalExcitation={value:.48},semanticRoots={},floorMeshes=[],cloudMeshes=[],privateMaterials=new Set();
  const isCompact=()=>typeof compact==='function'?Boolean(compact()):Boolean(compact);
@@ -174,7 +174,7 @@ export function createObservatoryV19({scene,camera,canvas,compact=()=>innerWidth
   });
  }
 
- const loading=loadTemAsset({name:isCompact()?'observatoryV19Lod':'observatoryV19',canvas,onLoad:asset=>{
+ const loading=loadTemAsset({name:(modelDetail??(isCompact()?'lod':'full'))==='lod'?'observatoryV19Lod':'observatoryV19',canvas,onLoad:asset=>{
   if(disposed){disposePrivate(asset.root);return;}
   for(const name of semanticNames){const node=asset.find(name);if(!node){disposePrivate(asset.root);throw new Error(`V19 observatory is missing ${name}.`);}semanticRoots[name]=node;}
   // Materials cannot share reveal uniforms across independently retreating

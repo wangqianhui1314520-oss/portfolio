@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import {loadTemAsset} from './immersive-blender-assets.js?v=cinematic-v21.23';
-import {normalizeStellarLayout} from './immersive-world-layout.js?v=cinematic-v21.23';
-import {createProceduralPlanetMaterial,createProceduralPlanetClouds} from './immersive-procedural-planet.js?v=cinematic-v21.23';
+import {loadTemAsset} from './immersive-blender-assets.js?v=cinematic-v21.24';
+import {normalizeStellarLayout} from './immersive-world-layout.js?v=cinematic-v21.24';
+import {createProceduralPlanetMaterial,createProceduralPlanetClouds} from './immersive-procedural-planet.js?v=cinematic-v21.24';
 
 // The geometry and layout are exported from the same editable Blender scene.
 // Dynamic bands remain real world meshes, so both the main view and floor's
 // virtual camera see the same current, rather than a composited image overlay.
-export function createStarSea({scene,canvas,time,interaction,compact=()=>false,onLayout,onReady,onPlanet}={}){
+export function createStarSea({scene,canvas,time,interaction,compact=()=>false,modelDetail,onLayout,onReady,onPlanet}={}){
  const root=new THREE.Group();root.name='Tem.Blender.living-star-sea';scene.add(root);
  const effects=new THREE.Group();effects.name='Tem.star-sea.world-energy';root.add(effects);
  const isCompact=()=>typeof compact==='function'?Boolean(compact()):Boolean(compact);
@@ -70,7 +70,7 @@ export function createStarSea({scene,canvas,time,interaction,compact=()=>false,o
    const response=await fetch(url);if(!response.ok)throw new Error('Star-sea layout '+response.status);
    const metadata=await response.json();layout=normalizeStellarLayout(metadata);onLayout?.(metadata);
    buildFlow(layout);
-   asset=await loadTemAsset({name:isCompact()?'starSeaLod':'starSea',canvas,onLoad:model=>{
+   asset=await loadTemAsset({name:(modelDetail??(isCompact()?'lod':'full'))==='lod'?'starSeaLod':'starSea',canvas,onLoad:model=>{
     if(disposed)return;
     for(const spec of metadata.planets||[]){
      const planet=model.find(spec.id);if(!planet?.isMesh)continue;

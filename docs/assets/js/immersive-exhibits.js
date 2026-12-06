@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { journey } from './immersive-session.js?v=cinematic-v21.23';
-import { sectors } from './immersive-journey.js?v=cinematic-v21.23';
+import { journey } from './immersive-session.js?v=cinematic-v21.24';
+import { sectors } from './immersive-journey.js?v=cinematic-v21.24';
 
 export function createExhibits({hardware,ui,camera}) {
   const group=new THREE.Group();hardware.add(group);

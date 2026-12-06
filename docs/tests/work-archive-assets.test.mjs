@@ -96,7 +96,7 @@ test('responsive covers exist, shrink their JPEG, and top out at the source widt
 test('published reading pages reference the current files', () => {
   for (const page of ['zh/work/index.html', 'en/work/index.html', 'zh/about/index.html', 'en/work/anyao/index.html']) {
     const html = read(page);
-    for (const file of ['assets/css/fonts.css', 'assets/css/international-site.css', 'assets/js/international-static.js']) {
+    for (const file of ['assets/css/fonts.css', 'assets/css/international-site.css', 'assets/js/international-static-fast.js']) {
       const version = html.match(new RegExp(file.replace(/[.]/g, '\\.') + '\\?v=([0-9a-f]{10})'))?.[1];
       assert.equal(version, createHash('sha256').update(readFileSync(resolve(root, file))).digest('hex').slice(0, 10), page + ' must be rebuilt after ' + file + ' changes');
     }

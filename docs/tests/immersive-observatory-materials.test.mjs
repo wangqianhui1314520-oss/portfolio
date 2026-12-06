@@ -57,6 +57,18 @@ function loadFixture(compact=false,options={}){
  return {controller,fixture,urls,listeners,scene,camera};
 }
 
+test('explicit geometry detail is independent of desktop/mobile viewport layout',async()=>{
+ for(const [compact,modelDetail,file] of [[false,'lod','tem-refined-observatory-v21-lod.glb'],[true,'full','tem-refined-observatory-v21.glb']]){
+  const {controller,fixture,urls}=loadFixture(compact,{modelDetail});
+  try{
+   await controller.loading;
+   assert.ok(controller.ready,controller.state().error);
+   assert.equal(urls.length,1);
+   assert.ok(new URL(urls[0]).pathname.endsWith(file),urls[0]);
+  }finally{controller.dispose();fixture.dispose();}
+ }
+});
+
 test('observatory loading preserves authored optical paths and isolates the internal coating',async()=>{
  for(const compact of [false,true]){
   const {controller,fixture,urls,listeners}=loadFixture(compact);

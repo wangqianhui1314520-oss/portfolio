@@ -17,7 +17,7 @@ const original=loadData(),english=localizedData(original,'en');
 test('published home entries and the legacy entry use the current asset cache revision',()=>{
  for(const path of ['index.html','zh/index.html','en/index.html','immersive.html']){
   const html=readFileSync(resolve(root,path),'utf8'),versions=[...html.matchAll(/\?v=(cinematic-v[\d.]+)/g)].map(match=>match[1]);
-  assert.ok(versions.length>=16,path);assert.deepEqual([...new Set(versions)],[assetVersion],path);assert.doesNotMatch(html,/\{\{ASSET_VERSION\}\}/);
+  assert.ok(versions.length>=4,path);assert.deepEqual([...new Set(versions)],[assetVersion],path);assert.doesNotMatch(html,/\{\{ASSET_VERSION\}\}/);
  }
 });
 test('the English personal headline retains spaces when its sentence spans flow inline',()=>{

@@ -144,9 +144,11 @@ test('narration sits on clear glass; blur is reserved for the cinematic tier',()
   assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256,file.file);
   if(file.file.endsWith('.woff2'))assert.ok(css.includes('../vendor/ibm-plex-mono-5.3.0/'+file.file),file.file+' is the face in use');
  }
+ const launcher=read('assets/css/tem-launch-v21-24.css');
+ const models=launcher.indexOf('/* immersive-cinematic-models.css */'),layer=launcher.indexOf('/* immersive-hud.css */');
+ assert.ok(models>0&&layer>models,'the bundle preserves the HUD cascade after the scene sheets');
  for(const page of ['templates/universe.html','index.html','zh/index.html','en/index.html','immersive.html']){
-  const html=read(page),models=html.indexOf('immersive-cinematic-models.css'),layer=html.indexOf('immersive-hud.css');
-  assert.ok(models>0&&layer>models,page+' links the HUD sheet after the scene sheets');
+  assert.match(read(page),/tem-launch-v21-24\.css[^>]*data-immersive-style-bundle/,page);
  }
 });
 

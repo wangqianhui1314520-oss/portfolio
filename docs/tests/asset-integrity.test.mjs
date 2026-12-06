@@ -20,7 +20,9 @@ test('the main site entry and every asset it references exists', () => {
     .filter(url => !/^(?:https?:|mailto:|tel:|#)/.test(url))
     .map(stripQuery)
     .filter(url => url && url !== '/' && !url.endsWith('/'));
-  assert.ok(local.length >= 15, 'The main site should declare its stylesheets and boot module.');
+  for(const asset of ['assets/css/tem-launch-v21-24.css','assets/js/data.js','assets/js/international-boot.js','assets/js/orbital-deck.js']) {
+    assert.ok(local.includes(asset), 'missing critical entry: ' + asset);
+  }
   for (const asset of local) assert.ok(exists(asset), 'missing main-site asset: ' + asset);
 });
 
@@ -58,7 +60,9 @@ test('every local import inside the immersive module graph resolves', () => {
 test('every local stylesheet imported by the main site resolves, including nested assets', () => {
   const entry = read('index.html');
   const sheets = [...entry.matchAll(/href="([^"]+?\.css[^"]*)"/g)].map(match => stripQuery(match[1]));
-  assert.ok(sheets.length >= 13, 'Expected the full main-site stylesheet stack.');
+  assert.deepEqual(sheets,['assets/css/tem-launch-v21-24.css'],'The full stylesheet stack uses one fetch.');
+  const bundle=read(sheets[0]);
+  assert.equal([...bundle.matchAll(/@media print and \(min-width: 0px\)/g)].length,3,'Three scene-only groups activate after consent.');
   for (const sheet of sheets) {
     assert.ok(exists(sheet), 'missing stylesheet: ' + sheet);
     for (const match of read(sheet).matchAll(/url\((['"]?)([^)'"]+)\1\)/g)) {

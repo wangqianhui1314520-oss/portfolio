@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('lightweight entrance uses an orbital poster, not a second WebGL scene',()=>{
  const html=read('templates/universe.html'),css=read('assets/css/landing-polish.css');
  const deck=read('templates/orbital-deck.html');
- assert.match(html,/landing-polish\.css\?v=\{\{ASSET_VERSION\}\}/);
+ assert.match(html,/tem-launch-v21-24\.css\?v=\{\{ASSET_VERSION\}\}/);
  assert.match(deck,/<img class="orbital-mark"[^>]*tem-orbital-identity\.webp[^>]*loading="lazy"/);
  assert.match(deck,/class="orbital-geometry"/);
  assert.doesNotMatch(html,/<img class="launch-crystal"/);
