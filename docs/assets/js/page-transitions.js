@@ -18,6 +18,15 @@ export function pageRoute(value, base) {
 
 export function transitionRoute(fromValue, toValue, base) {
   const from = pageRoute(fromValue, base), to = pageRoute(toValue, base);
+  const isLaunch = path => {
+    if (!path) return false;
+    try {
+      const u = new URL(path, base);
+      return u.origin === new URL(base).origin && /^\/(?:(?:en|zh)\/|immersive\.html)?$/.test(u.pathname);
+    } catch {return false;}
+  };
+  if (to?.kind === 'case' && isLaunch(fromValue)) return {kind:'open', project:to.id};
+  if (from?.kind === 'case' && isLaunch(toValue)) return {kind:'return', project:from.id};
   if (!from || !to) return null;
   if (from.locale !== to.locale) return {kind: 'language', project: ''};
   if (from.kind === 'archive' && to.kind === 'case') return {kind: 'open', project: to.id};
@@ -125,6 +134,7 @@ export function initializePageTransitions() {
     const transition = event.viewTransition;
     if (!transition) return;
     const route = transitionRoute(fromURL, toURL, location.href);
+    transition.ready?.catch?.(()=>{});
     if (motion.matches || !route) {transition.skipTransition(); return;}
     document.documentElement.dataset.pageTransition = route.kind;
     const current = page();
@@ -165,7 +175,7 @@ export function initializePageTransitions() {
 
   addEventListener('pageswap', event => {
     const destination = event.activation?.entry?.url || clickedDestination;
-    if (!destination) {event.viewTransition?.skipTransition(); return;}
+    if (!destination) {event.viewTransition?.ready?.catch?.(()=>{});event.viewTransition?.skipTransition();return;}
     rememberDestination(destination);
     write(hopKey, {from: location.href, to: destination, at: Date.now()});
     prepareTransition(event, location.href, destination, false);

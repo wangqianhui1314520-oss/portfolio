@@ -3,3 +3,12 @@ docs/assets/vendor/** text eol=lf
 docs/assets/fonts/*.json text eol=lf
 docs/assets/fonts/*.txt text eol=lf
 docs/assets/fonts/*.woff2 binary
+# Keep generated fingerprints identical on Windows and the Linux Pages host.
+docs/assets/css/*.css text eol=lf
+docs/assets/js/*.js text eol=lf
+docs/templates/*.html text eol=lf
+docs/scripts/*.mjs text eol=lf
+*.blend binary
+*.glb binary
+*.webp binary
+*.sh text eol=lf

@@ -1,0 +1,98 @@
+[
+  {
+    "file": "anyao-mid.glb",
+    "bytes": 336452,
+    "primitives": 31,
+    "triangles": 6352,
+    "materials": 8,
+    "clips": 8
+  },
+  {
+    "file": "yuanmo-mid.glb",
+    "bytes": 491404,
+    "primitives": 14,
+    "triangles": 8946,
+    "materials": 9,
+    "clips": 2
+  },
+  {
+    "file": "dafeiyu-mid.glb",
+    "bytes": 391756,
+    "primitives": 14,
+    "triangles": 6922,
+    "materials": 11,
+    "clips": 2
+  },
+  {
+    "file": "observatory-mid.glb",
+    "bytes": 423656,
+    "primitives": 16,
+    "triangles": 8300,
+    "materials": 8,
+    "clips": 2
+  },
+  {
+    "file": "anyao-low.glb",
+    "bytes": 276424,
+    "primitives": 31,
+    "triangles": 5056,
+    "materials": 8,
+    "clips": 8
+  },
+  {
+    "file": "yuanmo-low.glb",
+    "bytes": 416688,
+    "primitives": 13,
+    "triangles": 7778,
+    "materials": 9,
+    "clips": 2
+  },
+  {
+    "file": "dafeiyu-low.glb",
+    "bytes": 215496,
+    "primitives": 14,
+    "triangles": 3710,
+    "materials": 11,
+    "clips": 2
+  },
+  {
+    "file": "observatory-low.glb",
+    "bytes": 301572,
+    "primitives": 16,
+    "triangles": 5716,
+    "materials": 8,
+    "clips": 2
+  },
+  {
+    "file": "anyao-high.glb",
+    "bytes": 453404,
+    "primitives": 31,
+    "triangles": 8880,
+    "materials": 8,
+    "clips": 8
+  },
+  {
+    "file": "yuanmo-high.glb",
+    "bytes": 534992,
+    "primitives": 14,
+    "triangles": 9810,
+    "materials": 9,
+    "clips": 2
+  },
+  {
+    "file": "dafeiyu-high.glb",
+    "bytes": 641252,
+    "primitives": 14,
+    "triangles": 11278,
+    "materials": 11,
+    "clips": 2
+  },
+  {
+    "file": "observatory-high.glb",
+    "bytes": 569632,
+    "primitives": 16,
+    "triangles": 11396,
+    "materials": 8,
+    "clips": 2
+  }
+]

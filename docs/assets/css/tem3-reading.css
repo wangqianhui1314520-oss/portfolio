@@ -1,0 +1,31 @@
+/* The archive is a dark foyer, project pages retain each work's own material. */
+@media screen {
+  body.ribbon-page.portfolio-page:not([data-view=ribbon]){
+    --bg:#080c13;--ink:#f1f4fa;--muted:#bcc6d3;--quiet:#b2bece;--line:#dfeeff2d;--accent:#ffca92;
+    --or-signal-ink:#ffbb7b;color:var(--ink);background:radial-gradient(70% 65vh at 76% 0,#10243c,#080c13);
+  }
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) .ribbon-header{background:#080d15f5;color:var(--ink);border-bottom:1px solid var(--line)}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) .ribbon-side{background:linear-gradient(115deg,#080e19 25%,#111e2ff5 88%);border:none;border-radius:18px;overflow:hidden}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) .ribbon-side:before{background:radial-gradient(ellipse at 74% 45%,#256ba34d,transparent 52%),radial-gradient(ellipse at 45% 95%,#5e345731,transparent 50%)}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) .ribbon-side:after{opacity:.18}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) .browse-media{border-radius:14px;box-shadow:0 16px 54px #01050b75}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) :is(.browse-cta,.browse-title,.browse-facts,.browse-heading,.ribbon-footer,.ribbon-wordmark,.ribbon-header a){color:var(--ink)}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) :is(.ribbon-toolbar,.ribbon-views,.ribbon-filters){color:var(--ink);background:var(--bg)}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) :is(.ribbon-views,.ribbon-filters) button{color:var(--muted)}
+  body.portfolio-page.ribbon-page:not([data-view=ribbon]) :is(.ribbon-views,.ribbon-filters) button[aria-pressed=true]{color:#13141a;background:#ffcc99}
+  body.reading-page:is(.case-page,.about-page) h1{letter-spacing:-.036em;line-height:1.15;text-wrap:balance}
+  body.reading-page .case-evidence-frame,body.reading-page .case-evidence-frame img{border-radius:14px}
+  body.reading-page[data-project=yuanmo]{--or-signal:#ffbf7a;--or-progress:#ffbd74}
+  body.reading-page[data-project=anyao]{--or-signal:#207561;--or-progress:#207561}
+  body.reading-page[data-project=dafeiyu]{--or-signal:#8bceff;--or-progress:#8bceff}
+  body.reading-page.about-page main>.page-intro{padding-block:clamp(64px,9vw,144px)}
+  body.reading-page.about-page main>.page-intro:after{background:radial-gradient(ellipse at 79% 48%,#19427154,transparent 57%),radial-gradient(ellipse at 40% 70%,#562a3a33,transparent 38%)}
+  body.reading-page.about-page .timeline-item{transition:translate .38s cubic-bezier(.2,.8,.25,1)}
+  body.reading-page.about-page .timeline-item:hover{translate:6px}
+  :is(.case-hero-actions,.site-nav,.ribbon-header) a{transition:color .2s,background-color .2s,translate .3s}
+  :is(.case-hero-actions,.site-nav,.ribbon-header) a:hover{translate:0 -2px}
+  body.reading-page .t3-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--or-signal,inherit);text-underline-offset:6px}
+  @media(prefers-reduced-motion:reduce){
+    body.reading-page .timeline-item,:is(.case-hero-actions,.site-nav,.ribbon-header) a{transition:none!important;translate:none!important}
+  }
+}

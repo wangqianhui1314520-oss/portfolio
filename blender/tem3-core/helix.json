@@ -1,0 +1,62 @@
+[
+  {
+    "name": "helix-low.glb",
+    "sha256": "a4d00fb0d026dbf102c15b31ee08b79a9ef34707ff2ca901c4dc1c70e12a67f8",
+    "bytes": 253928,
+    "triangles": 5256,
+    "primitives": 10,
+    "animations": 2,
+    "materials": [
+      "FluxIce",
+      "Opal",
+      "Platinum",
+      "Sapphire",
+      "Tanzanite",
+      "FluxOrchid"
+    ],
+    "roots": [
+      "StrandA",
+      "StrandB"
+    ]
+  },
+  {
+    "name": "helix-mid.glb",
+    "sha256": "eee682f6854becc93a1c906a45d081419e58cc782a9a10d0df70d1e65db13ec3",
+    "bytes": 507000,
+    "triangles": 10788,
+    "primitives": 10,
+    "animations": 2,
+    "materials": [
+      "FluxIce",
+      "Opal",
+      "Platinum",
+      "Sapphire",
+      "Tanzanite",
+      "FluxOrchid"
+    ],
+    "roots": [
+      "StrandA",
+      "StrandB"
+    ]
+  },
+  {
+    "name": "helix-high.glb",
+    "sha256": "06655ed43f2aae631b02bbf6f369f4b22958afb7956cc56e2209a9bd43bd4929",
+    "bytes": 784704,
+    "triangles": 16272,
+    "primitives": 10,
+    "animations": 2,
+    "materials": [
+      "FluxIce",
+      "Opal",
+      "Platinum",
+      "Sapphire",
+      "Tanzanite",
+      "FluxOrchid"
+    ],
+    "roots": [
+      "StrandA",
+      "StrandB"
+    ]
+  }
+]

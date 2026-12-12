@@ -1,0 +1,85 @@
+{
+  "browser": "158.0.8127.110",
+  "checks": [
+    {
+      "lang": "zh",
+      "size": [
+        1440,
+        900
+      ],
+      "name": "anyao",
+      "modelRequests": [
+        "anyao-high.glb"
+      ],
+      "focusRestored": true,
+      "layout": 1440
+    },
+    {
+      "lang": "zh",
+      "size": [
+        1440,
+        900
+      ],
+      "name": "yuanmo",
+      "modelRequests": [
+        "yuanmo-high.glb"
+      ],
+      "focusRestored": true,
+      "layout": 1440
+    },
+    {
+      "lang": "zh",
+      "size": [
+        1440,
+        900
+      ],
+      "name": "dafeiyu",
+      "modelRequests": [
+        "dafeiyu-high.glb"
+      ],
+      "focusRestored": true,
+      "layout": 1440
+    },
+    {
+      "lang": "en",
+      "size": [
+        375,
+        812
+      ],
+      "name": "anyao",
+      "modelRequests": [
+        "anyao-low.glb"
+      ],
+      "focusRestored": true,
+      "layout": 375
+    },
+    {
+      "lang": "en",
+      "size": [
+        375,
+        812
+      ],
+      "name": "yuanmo",
+      "modelRequests": [
+        "yuanmo-low.glb"
+      ],
+      "focusRestored": true,
+      "layout": 375
+    },
+    {
+      "lang": "en",
+      "size": [
+        375,
+        812
+      ],
+      "name": "dafeiyu",
+      "modelRequests": [
+        "dafeiyu-low.glb"
+      ],
+      "focusRestored": true,
+      "layout": 375
+    }
+  ],
+  "fallbackWidth": 1098,
+  "errors": []
+}

@@ -38,7 +38,9 @@ test('cancelled transitions reject stale completions and repeat visits do not do
 });
 test('source media, résumé and local destinations exist',()=>{
  for(const work of works)for(const path of [work.cover,work.video,work.videoPoster,...(work.images||[]).map(i=>i.src),work.play?.url]){if(!path||/^[a-z]+:/i.test(path))continue;assert.ok(existsSync(new URL(`../${path}`,import.meta.url)),path);}
- assert.ok(existsSync(new URL('../docs/source/王乾辉简历.pdf',import.meta.url)));
+ // Keep private source records outside the public Pages tree in a linked checkout.
+ const resume=process.env.TEM_PRIVATE_RESUME || new URL('../docs/source/王乾辉简历.pdf',import.meta.url);
+ assert.ok(existsSync(resume),'Set TEM_PRIVATE_RESUME to the local source PDF when using a linked checkout.');
 });
 test('classification follows each work medium and certificates remain in the biography',()=>{
  const expected={forge:['ming','yuanmo','growth','rebirth','kun','zhihu','whale-heist'],lumen:['epoch'],echo:['novel','poetry'],nexus:['dafeiyu','esp32-learn','eufy-petlink','anyao']};

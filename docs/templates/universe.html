@@ -3,9 +3,12 @@
 <head>
   {{META}}
   <base href="{{BASE}}">
-  <link rel="preload" as="image" href="assets/images/aurora-gate.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v={{ASSET_VERSION}}&amp;design={{SKIN_HASH}}" data-immersive-style-bundle>
+  <link rel="preload" as="image" href="assets/models/tem3/core.webp" imagesrcset="assets/models/tem3/core-mobile.webp 518w, assets/models/tem3/core.webp 960w" imagesizes="(max-width:740px) 83vw, 48vw" fetchpriority="high">
+  <style data-critical>{{HELIX_CSS}}</style>
+  <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v={{ASSET_VERSION}}&amp;design={{SKIN_HASH}}" media="print" data-immersive-style-bundle onload="this.onload=null;this.media='all'">
+  <noscript><style>body{overflow:auto}.no-script{padding:3rem 8%;color:#fff}.no-script a{color:#ffcb97;display:block;margin:1em 0}</style></noscript>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.161.0/build/three.module.js"}}</script>
+  {{HELIX_HEAD}}
 </head>
 <body class="expedition graphics-standby" data-step="bridge" data-opening="loading">
   <a class="global-skip" href="{{WORK}}">直接浏览作品 →</a>
@@ -31,6 +34,7 @@
         </a>
         <nav class="au-main-nav" id="auSections" aria-label="主导航">
           <a href="{{HOME}}" aria-current="page">首页</a>
+          <button type="button" id="t3-mode">[[全景|Panoramas]]</button>
           <a href="{{WORK}}">作品集</a>
           <a href="{{ABOUT}}">关于我</a>
           <a href="{{BASE}}talk/coscon26.html" hreflang="zh-CN"><span>公开演讲</span><span aria-hidden="true">↗</span></a>
@@ -44,15 +48,17 @@
         </div>
       </div>
     </header>
-    <section class="au-hero" aria-labelledby="launchTitle" data-scene="gate">
+    {{HELIX}}
+    <div id="t3-classic" hidden>
+    <section class="au-hero" aria-labelledby="classicTitle" data-scene="gate">
       <div class="au-world" aria-hidden="true">
-        <img class="au-landscape is-live" src="assets/images/aurora-gate.webp" width="1924" height="818" alt="" fetchpriority="high">
+        <img class="au-landscape is-live" src="assets/images/aurora-gate.webp" width="1924" height="818" alt="" loading="lazy">
         <div class="au-stardust"></div><i class="au-fall"></i><i class="au-fall second"></i>
       </div>
       <div class="au-wrap au-front">
         <div class="au-copy">
           <div class="au-eyebrow"><i></i>CREATIVE PORTFOLIO <span>/</span> 2026</div>
-          <h1 id="launchTitle"><span class="launch-author">王乾辉</span><em>Tem</em></h1>
+          <h1 id="classicTitle"><span class="launch-author">王乾辉</span><em>Tem</em></h1>
           <div class="au-role">游戏与 AI 产品策划</div>
           <p id="launchDescription">设计游戏机制，把 AI 与硬件做成可体验的原型。</p>
           <div class="au-actions">
@@ -73,6 +79,7 @@
       </div>
     </section>
     {{ORBITAL_DECK}}
+    </div>
     <footer class="au-wrap au-end">
       <div class="au-end-route"><span class="au-end-label"><i></i> TEM / CONTACT</span><h2>一起创造点什么。</h2></div>
       <div><a href="mailto:{{MAIL}}" class="au-mail">{{MAIL}} <span aria-hidden="true">↗</span></a><button data-copy type="button" aria-label="复制邮箱" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg></button><span data-copy-status role="status"></span></div>

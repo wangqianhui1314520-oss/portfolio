@@ -1,0 +1,298 @@
+[
+  {
+    "file": "core.blend",
+    "bytes": 443570,
+    "sha256": "e0f9d79b5a9142446baf0c057e6bc0afe683b927b174b5f9aac91f698f392dce",
+    "objects": 28,
+    "actions": 3,
+    "images": [
+      {
+        "file": "core.webp",
+        "bytes": 164878,
+        "sha256": "904c06938cc87ac21a6b5a14ccfd1f38c575b19622777efd9d87bbe0036dc6f9",
+        "size": [
+          960,
+          960
+        ]
+      },
+      {
+        "file": "core-quarter.webp",
+        "bytes": 76558,
+        "sha256": "fab67a7a371f0b2b9f1849c3c2347156f98f158a28d8f5c22c2d118778eadea0",
+        "size": [
+          604,
+          604
+        ]
+      },
+      {
+        "file": "core-back.webp",
+        "bytes": 76308,
+        "sha256": "c25f3eb2c062a1c162dc15b6c0611ac6c4aa4cb52df6fa5f98aac8a2cb5dec93",
+        "size": [
+          604,
+          604
+        ]
+      }
+    ]
+  },
+  {
+    "file": "core-low.glb",
+    "bytes": 256520,
+    "sha256": "e11019245227966360c2e82a35b28856f52a47f73ee34f386977a6cf58d97abe",
+    "triangles": 6856,
+    "materials": 7,
+    "primitives": 17,
+    "clips": 3,
+    "roots": [
+      "RotorA",
+      "RotorB",
+      "Sigil"
+    ],
+    "extentsXYZ": [
+      4.56,
+      4.537,
+      2.206
+    ]
+  },
+  {
+    "file": "core-mid.glb",
+    "bytes": 536820,
+    "sha256": "43e1c40bbfaf45802e92b9b85141a46e6b863ba22cb59781e2cd7d852093dac5",
+    "triangles": 14944,
+    "materials": 7,
+    "primitives": 17,
+    "clips": 3,
+    "roots": [
+      "RotorA",
+      "RotorB",
+      "Sigil"
+    ],
+    "extentsXYZ": [
+      4.56,
+      4.547,
+      2.203
+    ]
+  },
+  {
+    "file": "core-high.glb",
+    "bytes": 756660,
+    "sha256": "45235b0c578e693b851fe09986d3625dcfa20019232cee75d3f67892c02cabe1",
+    "triangles": 21652,
+    "materials": 7,
+    "primitives": 17,
+    "clips": 3,
+    "roots": [
+      "RotorA",
+      "RotorB",
+      "Sigil"
+    ],
+    "extentsXYZ": [
+      4.559,
+      4.549,
+      2.557
+    ]
+  },
+  {
+    "file": "badge.glb",
+    "bytes": 256860,
+    "sha256": "5232730597f38f6334c1df4aacc0556db8b0da7045c2537e6ba82ae7edf18493",
+    "triangles": 6856,
+    "materials": 7,
+    "primitives": 17,
+    "clips": 3,
+    "roots": [
+      "T_IDENTITY_V19"
+    ],
+    "extentsXYZ": [
+      4.56,
+      4.537,
+      2.206
+    ]
+  },
+  {
+    "file": "helix.blend",
+    "bytes": 561923,
+    "sha256": "5ae206c78e76f59160f99e28da1988843724351321240e3ac8b2d6568acae9af",
+    "objects": 20,
+    "actions": 2,
+    "images": [
+      {
+        "file": "helix.webp",
+        "bytes": 114338,
+        "sha256": "6f474c5547c0d6657eb67bda508b9b56ed87c3e85b0ae45a16cf60d68445a17d",
+        "size": [
+          512,
+          1200
+        ]
+      },
+      {
+        "file": "helix-quarter.webp",
+        "bytes": 58316,
+        "sha256": "e2b5718fceec88dc3a6e3482cd2e540f6b8bb652a73a2c58f14c95b9f63b6b1d",
+        "size": [
+          322,
+          756
+        ]
+      },
+      {
+        "file": "helix-back.webp",
+        "bytes": 59754,
+        "sha256": "a523aef61f385fcaceeb50a35c8040a7aa2cf2e76eb96c0fffd366094653f5b2",
+        "size": [
+          322,
+          756
+        ]
+      }
+    ]
+  },
+  {
+    "file": "helix-low.glb",
+    "bytes": 253928,
+    "sha256": "a4d00fb0d026dbf102c15b31ee08b79a9ef34707ff2ca901c4dc1c70e12a67f8",
+    "triangles": 5256,
+    "materials": 6,
+    "primitives": 10,
+    "clips": 2,
+    "roots": [
+      "StrandA",
+      "StrandB"
+    ],
+    "extentsXYZ": [
+      1.796,
+      6.116,
+      1.948
+    ]
+  },
+  {
+    "file": "helix-mid.glb",
+    "bytes": 507000,
+    "sha256": "eee682f6854becc93a1c906a45d081419e58cc782a9a10d0df70d1e65db13ec3",
+    "triangles": 10788,
+    "materials": 6,
+    "primitives": 10,
+    "clips": 2,
+    "roots": [
+      "StrandA",
+      "StrandB"
+    ],
+    "extentsXYZ": [
+      1.918,
+      6.231,
+      2.084
+    ]
+  },
+  {
+    "file": "helix-high.glb",
+    "bytes": 784704,
+    "sha256": "06655ed43f2aae631b02bbf6f369f4b22958afb7956cc56e2209a9bd43bd4929",
+    "triangles": 16272,
+    "materials": 6,
+    "primitives": 10,
+    "clips": 2,
+    "roots": [
+      "StrandA",
+      "StrandB"
+    ],
+    "extentsXYZ": [
+      1.954,
+      6.331,
+      2.127
+    ]
+  },
+  {
+    "file": "lab.blend",
+    "bytes": 1401646,
+    "sha256": "ea9c267d16c853067e092ed07614b4486a97eb3c7d59ab1df963f2a57b126040",
+    "objects": 28,
+    "actions": 3,
+    "images": [
+      {
+        "file": "lab.webp",
+        "bytes": 175400,
+        "sha256": "e178c9834536ee3a2c1dbbbc6d9185cfd7c3ed3eb40b4136e0d350841c2526cc",
+        "size": [
+          960,
+          960
+        ]
+      },
+      {
+        "file": "lab-quarter.webp",
+        "bytes": 90156,
+        "sha256": "69b8f607a7c5a6fa60dccea3bb40e3f29a9bad001901c24e782808fa45181904",
+        "size": [
+          604,
+          604
+        ]
+      },
+      {
+        "file": "lab-back.webp",
+        "bytes": 83212,
+        "sha256": "3f544c2445782c72ecea1253005483f35bef957a60deda6553069d098e047223",
+        "size": [
+          604,
+          604
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lab-low.glb",
+    "bytes": 363928,
+    "sha256": "0c4ea8b37ac96f08dee15a79ad6595be7ec2b123609ac371c43c8c987c47dbaa",
+    "triangles": 8876,
+    "materials": 4,
+    "primitives": 16,
+    "clips": 3,
+    "roots": [
+      "Cryostat",
+      "Nucleus",
+      "RotorA",
+      "RotorB"
+    ],
+    "extentsXYZ": [
+      4.199,
+      3.95,
+      4.187
+    ]
+  },
+  {
+    "file": "lab-mid.glb",
+    "bytes": 625096,
+    "sha256": "b16fa6fe1e1b123804ea4bc39fea923b9935d605775318d30376d00e4e813911",
+    "triangles": 16000,
+    "materials": 4,
+    "primitives": 16,
+    "clips": 3,
+    "roots": [
+      "Cryostat",
+      "Nucleus",
+      "RotorA",
+      "RotorB"
+    ],
+    "extentsXYZ": [
+      4.199,
+      3.95,
+      4.199
+    ]
+  },
+  {
+    "file": "lab-high.glb",
+    "bytes": 1447336,
+    "sha256": "280fca6b52fccdfbbb0f003741bd0b9ec1fbcf96efeffbf7792c5a216dc49f2d",
+    "triangles": 39484,
+    "materials": 4,
+    "primitives": 16,
+    "clips": 3,
+    "roots": [
+      "Cryostat",
+      "Nucleus",
+      "RotorA",
+      "RotorB"
+    ],
+    "extentsXYZ": [
+      4.277,
+      3.95,
+      4.277
+    ]
+  }
+]

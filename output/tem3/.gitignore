@@ -1,0 +1,6 @@
+*
+!.gitignore
+!record.py
+!qa/
+!qa/*.py
+!qa/.gitignore

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "lab-low.glb",
+    "sha256": "0c4ea8b37ac96f08dee15a79ad6595be7ec2b123609ac371c43c8c987c47dbaa",
+    "bytes": 363928,
+    "triangles": 8876,
+    "primitives": 16,
+    "animations": 3,
+    "materials": [
+      "FluxRose",
+      "Garnet",
+      "Graphite",
+      "Titanium"
+    ],
+    "roots": [
+      "Cryostat",
+      "Nucleus",
+      "RotorA",
+      "RotorB"
+    ]
+  },
+  {
+    "name": "lab-mid.glb",
+    "sha256": "b16fa6fe1e1b123804ea4bc39fea923b9935d605775318d30376d00e4e813911",
+    "bytes": 625096,
+    "triangles": 16000,
+    "primitives": 16,
+    "animations": 3,
+    "materials": [
+      "FluxRose",
+      "Garnet",
+      "Graphite",
+      "Titanium"
+    ],
+    "roots": [
+      "Cryostat",
+      "Nucleus",
+      "RotorA",
+      "RotorB"
+    ]
+  },
+  {
+    "name": "lab-high.glb",
+    "sha256": "280fca6b52fccdfbbb0f003741bd0b9ec1fbcf96efeffbf7792c5a216dc49f2d",
+    "bytes": 1447336,
+    "triangles": 39484,
+    "primitives": 16,
+    "animations": 3,
+    "materials": [
+      "FluxRose",
+      "Garnet",
+      "Graphite",
+      "Titanium"
+    ],
+    "roots": [
+      "Cryostat",
+      "Nucleus",
+      "RotorA",
+      "RotorB"
+    ]
+  }
+]

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
-    "build": "node scripts/build-international.mjs",
+    "build": "node scripts/build-launch-css.mjs && node scripts/build-international.mjs",
     "audit": "node scripts/audit-assets.mjs",
     "blender:info": "node scripts/blender-mcp/client.mjs get_blender_info"
   }

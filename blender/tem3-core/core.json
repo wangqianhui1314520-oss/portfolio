@@ -1,0 +1,68 @@
+[
+  {
+    "name": "core-low.glb",
+    "sha256": "e11019245227966360c2e82a35b28856f52a47f73ee34f386977a6cf58d97abe",
+    "bytes": 256520,
+    "triangles": 6856,
+    "primitives": 17,
+    "animations": 3,
+    "materials": [
+      "Champagne",
+      "FluxIce",
+      "FluxSolar",
+      "Graphite",
+      "Titanium",
+      "Platinum",
+      "Sapphire"
+    ],
+    "roots": [
+      "RotorA",
+      "RotorB",
+      "Sigil"
+    ]
+  },
+  {
+    "name": "core-mid.glb",
+    "sha256": "43e1c40bbfaf45802e92b9b85141a46e6b863ba22cb59781e2cd7d852093dac5",
+    "bytes": 536820,
+    "triangles": 14944,
+    "primitives": 17,
+    "animations": 3,
+    "materials": [
+      "Champagne",
+      "FluxIce",
+      "FluxSolar",
+      "Graphite",
+      "Titanium",
+      "Platinum",
+      "Sapphire"
+    ],
+    "roots": [
+      "RotorA",
+      "RotorB",
+      "Sigil"
+    ]
+  },
+  {
+    "name": "core-high.glb",
+    "sha256": "45235b0c578e693b851fe09986d3625dcfa20019232cee75d3f67892c02cabe1",
+    "bytes": 756660,
+    "triangles": 21652,
+    "primitives": 17,
+    "animations": 3,
+    "materials": [
+      "Champagne",
+      "FluxIce",
+      "FluxSolar",
+      "Graphite",
+      "Titanium",
+      "Platinum",
+      "Sapphire"
+    ],
+    "roots": [
+      "RotorA",
+      "RotorB",
+      "Sigil"
+    ]
+  }
+]

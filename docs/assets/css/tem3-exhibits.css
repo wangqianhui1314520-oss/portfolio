@@ -1,0 +1,47 @@
+.case-hero-actions .tem3-model-launch {
+  display:inline-flex;align-items:center;justify-content:space-between;gap:16px;
+  border:1px solid var(--line,currentColor);border-radius:999px;padding:12px 23px;
+  min-height:50px;color:var(--ink,inherit);background:transparent;font:inherit;
+  font-size:14px;font-weight:500;cursor:pointer;
+}
+.case-hero-actions .tem3-model-launch:hover{border-color:currentColor}
+.case-hero-actions .tem3-model-launch span{font-size:20px}
+html:has(.tem3-model[open]){overflow:hidden}
+dialog.tem3-model{
+  width:min(1100px,96vw);height:min(810px,94dvh);max-height:96dvh;max-width:96vw;
+  box-sizing:border-box;margin:auto;padding:0;border:1px solid #ffffff25;border-radius:22px;
+  background:radial-gradient(ellipse at 50% 44%,var(--ex-haze),transparent 66%),#060b15;
+  color:#f4f7ff;font:15px/1.5 'Tem Interface',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain
+}
+.tem3-model::backdrop{background:#04060cde}
+dialog.tem3-model[open]{display:grid;grid-template-rows:auto minmax(136px,1fr) auto}
+.tem3-model .ex-head,.tem3-model .ex-controls,.tem3-model .ex-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tem3-model .ex-head{justify-content:space-between;flex-wrap:nowrap;padding:clamp(16px,3vw,36px) clamp(16px,4vw,44px) 0}
+.tem3-model .ex-head strong{display:block;font-size:clamp(20px,3.5vw,35px);letter-spacing:-.04em;font-weight:550;line-height:1.2}
+.tem3-model small{display:block;color:var(--ex-color);font:11px/1.6 Consolas,monospace;letter-spacing:.17em;margin-bottom:4px}
+.tem3-model .ex-caption{margin:14px 0 0;color:#bbc6d3;font-size:13px;line-height:1.65}
+.tem3-model .ex-controls{justify-content:center}
+.tem3-model .ex-foot{text-align:center;padding:0 clamp(14px,3vw,32px) clamp(18px,3vw,32px)}
+.tem3-model .ex-canvas{position:relative;align-self:stretch;width:100%;min-height:0;overflow:hidden}
+.tem3-model .ex-canvas canvas,.tem3-model .ex-canvas img{position:absolute;inset:0;height:100%;width:100%;display:block;object-fit:contain}
+.tem3-model .ex-canvas canvas{touch-action:none;cursor:grab}
+.tem3-model .ex-canvas canvas:active{cursor:grabbing}
+.tem3-model .ex-canvas canvas:focus-visible{outline:1px solid var(--ex-color);outline-offset:-4px}
+.tem3-model .ex-load{position:absolute;inset:auto 0 10px;pointer-events:none;color:var(--ex-color);font-size:13px;text-align:center}
+.tem3-model button {
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  min-width:44px;padding:0 19px;border:1px solid #ffffff3d;border-radius:999px;
+  background:#0b111c;color:#e7f2ff;font-family:inherit;font-weight:500;font-size:14px;line-height:1.2;white-space:nowrap;
+  transition:color .2s,background .2s,border-color .2s;
+}
+.tem3-model button.ex-close{font-size:26px;font-weight:300;padding:0;align-self:flex-start}
+.tem3-model button:disabled{opacity:.4;cursor:wait}
+.tem3-model button:hover,.tem3-model button:focus-visible{border-color:var(--ex-color)}
+.tem3-model button[aria-pressed=true]{color:#071222;background:var(--ex-color);border-color:transparent}
+@media(max-width:600px){
+  dialog.tem3-model{max-width:none;max-height:none;width:100vw;height:100dvh;border-radius:0;border:0}
+  .tem3-model .ex-controls{gap:7px}
+  .tem3-model .ex-controls button{padding:0 13px;font-size:13px}
+  .tem3-model .ex-foot{padding-bottom:max(env(safe-area-inset-bottom),24px)}
+}
+@media print{.tem3-model,.case-hero-actions .tem3-model-launch{display:none!important}}
