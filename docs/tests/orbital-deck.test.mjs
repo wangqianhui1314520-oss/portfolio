@@ -15,13 +15,36 @@ test('all four launch routes build the bilingual deck with a native case link an
     assert.doesNotMatch(html,/\{\{ORBIT_[A-Z_]+\}\}/);
   }
 });
-test('launch shell keeps Three.js out of the deck and loads only one project poster up front',()=>{
+test('the launch gallery exposes three lazy project posters and no independent 3D scene',()=>{
   const template=read('templates/orbital-deck.html');
   const js=read('assets/js/orbital-deck.js');
-  assert.equal([...template.matchAll(/src="assets\/covers\//g)].length,1);
+  const posters=[...template.matchAll(/<img src="(assets\/covers\/[^"]+)"[^>]*>/g)];
+  assert.equal(posters.length,3);
+  assert.equal(new Set(posters.map(match=>match[1])).size,3);
+  for(const [tag,src] of posters) {
+    assert.match(tag,/loading="lazy"/);
+    assert.ok(statSync(resolve(root,src)).size<80000,src);
+  }
   assert.doesNotMatch(js,/from\s+['"]three|immersive-engine|setInterval/);
   for(const asset of ['assets/models/tem-orbital-identity.glb','assets/images/tem-orbital-identity.webp','assets/covers/r/yuanmo-factions-480.webp','assets/covers/r/anyao-cover-480.webp','assets/covers/r/dafeiyu-dashboard-480.webp']){
     assert.ok(existsSync(resolve(root,asset)),asset);
     assert.ok(statSync(resolve(root,asset)).size < 350_000,asset);
+  }
+});
+test('panoramas are local, opt-in after the initial panorama and use versioned assets',()=>{
+  const html=read('index.html');
+  assert.match(html,/rel="preload" as="image" href="assets\/images\/aurora-gate.webp"/);
+  assert.doesNotMatch(html,/aurora-(tide|ember)\.webp/);
+  for(const file of ['gate','tide','ember']){
+    const image=readFileSync(resolve(root,'assets/images/aurora-'+file+'.webp'));
+    assert.equal(image.toString('ascii',8,12),'WEBP');
+    assert.ok(image.length < 220000);
+  }
+  assert.equal((html.match(/data-feature-id="/g)||[]).length,3);
+  assert.doesNotMatch(html,/\{\{[A-Z_]+\}\}/);
+  for(const page of ['zh/work/','zh/work/yuanmo/','zh/about/','en/about/','en/work/anyao/']) {
+    const markup=read(page+'index.html');
+    assert.equal(markup.match(/aurora-reading\.js/g)?.length,1,page);
+    assert.equal(markup.match(/orbital-reading\.css/g)?.length,1,page);
   }
 });

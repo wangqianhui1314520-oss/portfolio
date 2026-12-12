@@ -4,18 +4,19 @@
 <link rel="author" href="https://wqh-tempest.cn/wang-qianhui.html">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e18"><title>Wang Qianhui (Tem) — Game &amp; AI Product Designer</title><meta name="description" content="Wang Qianhui (Tem), game and AI product designer. Explore gameplay systems, interactive stories, and agent projects, with design decisions, personal contributions, and project evidence."><link rel="canonical" href="https://wqh-tempest.cn/en/"><link rel="alternate" hreflang="zh-CN" href="https://wqh-tempest.cn/zh/"><link rel="alternate" hreflang="en" href="https://wqh-tempest.cn/en/"><link rel="alternate" hreflang="x-default" href="https://wqh-tempest.cn/"><meta property="og:type" content="website"><meta property="og:url" content="https://wqh-tempest.cn/en/"><meta property="og:title" content="Wang Qianhui (Tem) — Game &amp; AI Product Designer"><meta property="og:description" content="Wang Qianhui (Tem), game and AI product designer. Explore gameplay systems, interactive stories, and agent projects, with design decisions, personal contributions, and project evidence."><meta property="og:image" content="https://wqh-tempest.cn/assets/covers/growth-kv.jpg"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Tem — The Worlds Within"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/covers/tem-mark.svg" type="image/svg+xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Wang Qianhui","alternateName":["Tem","Wang Qianhui","王乾辉"],"jobTitle":"Game & AI Product Designer · Creative Technology","url":"https://wqh-tempest.cn/en/"}</script>
   <base href="/">
-  <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v=cinematic-v21.24" data-immersive-style-bundle>
+  <link rel="preload" as="image" href="assets/images/aurora-gate.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v=cinematic-v21.25&amp;design=b28b4b9fed" data-immersive-style-bundle>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.161.0/build/three.module.js"}}</script>
 </head>
 <body class="expedition graphics-standby" data-step="bridge" data-opening="loading">
   <a class="global-skip" href="/en/work/">Browse my work →</a>
-  <a class="global-language" data-language-switch href="/zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
+  <a class="global-language flight-language" data-language-switch href="/zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
   <div class="launch-backdrop" aria-hidden="true"></div>
   <canvas id="space" aria-hidden="true"></canvas>
   <div class="space-noise" aria-hidden="true"></div>
   <div class="space-vignette" aria-hidden="true"></div>
   <div class="opening-letterbox" aria-hidden="true"></div>
-  <header class="bridge-header">
+  <header class="bridge-header" inert>
     <button type="button" class="brand" data-action="home" aria-label="Return to Tem"><span class="brand-mark" aria-hidden="true">T</span> TEM <small>THE WORLDS WITHIN</small></button>
     <div class="header-readout"><i></i><span id="connectionState">BRIDGE / STANDBY</span></div>
     <div class="header-tools"><button type="button" class="archive-return" data-explore>Creative Atlas</button><button class="quiet-button" data-action="captain" type="button" id="captainButton">About</button><button class="quiet-button" data-explore type="button">Explore</button><button class="quiet-button" id="contactButton" type="button">Contact</button><details class="experience-settings"><summary aria-label="Experience settings">◉</summary><div class="global-settings"><label><span>Reduce motion</span><select id="motionSetting"><option value="system">Device preference</option><option value="reduce">On</option><option value="full">Off</option></select></label><label><span>Quality</span><select id="qualitySetting"><option value="auto">Adaptive quality</option><option value="low">Lightweight quality</option><option value="full">Full quality</option></select></label><button class="quiet-button" id="grainToggle" type="button" aria-pressed="true">Film grain · On</button><button class="quiet-button" id="replayOpening" type="button">Replay intro ↗</button><button class="quiet-button" id="performanceReportButton" type="button">Copy performance info</button><output id="performanceReportStatus" class="performance-report-status" aria-live="polite"></output><a class="quiet-button" href="/en/work/">Browse my work →</a></div></details></div>
@@ -23,60 +24,122 @@
   <dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactTitle"><button class="contact-close" type="button" aria-label="Close contact details">×</button><span class="eyebrow">OPEN A CHANNEL / TEM—01</span><h2 id="contactTitle">A new world begins<br>with a conversation.</h2><p>Talk about a project, collaborate, or simply say hello.</p><p class="contact-location">Jiangsu, China · UTC+8</p><div id="contactLinks"></div></dialog>
   <div id="world-ui"></div>
   <section id="openingLaunch" class="opening-launch" aria-labelledby="launchTitle">
-    <div class="launch-index"><span class="launch-wordmark">TEM<span class="launch-author">WANG QIANHUI / TEM</span></span><i></i><span class="launch-edition">THE WORLDS WITHIN / 2026</span></div>
-    <span class="launch-eyebrow">A PERSONAL UNIVERSE BY TEM</span>
-    <h1 id="launchTitle">Beyond the stars.<br>Into my world.</h1>
-    <dl class="launch-positioning role-track"><dt>DESIGN</dt><dd>Game & AI Product Designer</dd><dt>BUILD</dt><dd>Prototyping · Hardware</dd></dl>
-    <p id="launchDescription">Explore my work, or begin a journey through my universe.<br>Games, interactive stories, and creative technology meet here.</p>
-    <div class="launch-actions">
-      <a class="launch-browse" href="/en/work/"><span>Browse my work</span><span aria-hidden="true">→</span></a>
-      <button id="startOpening" class="launch-button" type="button" disabled aria-describedby="launchReadiness"><span id="launchButtonText">Enter my universe</span><span aria-hidden="true">↗</span></button>
-    </div>
-    <div id="launchReadiness" class="launch-readiness" role="status">Ready whenever you are.</div>
-    <div class="launch-shortcuts"><a href="/en/about/">About ↗</a></div>
-    <section class="orbital-deck" data-orbit-deck data-mode="orbit" aria-labelledby="orbitalDeckTitle">
-      <div class="orbital-deck-head">
-        <div><p class="orbital-kicker"><i></i> TEM–01 / WORKS</p><h2 id="orbitalDeckTitle" data-orbit-heading>Creative Star Chart</h2></div>
-        <div class="orbital-modes" role="group" aria-label="View mode" data-orbit-controls hidden>
-          <button type="button" data-orbit-mode="orbit" aria-pressed="true">Orbit</button>
-          <button type="button" data-orbit-mode="gallery" aria-pressed="false">Gallery</button>
+    <header class="au-nav">
+      <div class="au-wrap au-bar">
+        <a class="au-brand" href="/en/" aria-label="Tem homepage">
+          <svg viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M2 5 43 5 36 12H4ZM11 16H22L28 12H34L24 36H19L19 21Z"/><path fill="var(--sun)" d="M41 0 42.6 4.2 47 6 42.6 7.8 41 12 39.3 7.8 35 6 39.3 4.2Z"/></svg>
+          <span>TEM</span>
+        </a>
+        <nav class="au-main-nav" id="auSections" aria-label="Main navigation">
+          <a href="/en/" aria-current="page">Home</a>
+          <a href="/en/work/">Work</a>
+          <a href="/en/about/">About</a>
+          <a href="/talk/coscon26.html" hreflang="zh-CN"><span>Talks</span><span aria-hidden="true">↗</span></a>
+          <a href="/en/about/#contact" class="au-mobile-contact">Contact</a>
+        </nav>
+        <div class="au-tools">
+          <button class="au-sound" type="button" aria-pressed="false" aria-label="Ambient sound" data-ambient hidden><i></i><i></i><i></i><i></i><i></i></button>
+          <a class="global-language" data-language-switch href="/zh/" hreflang="zh-CN" lang="zh-CN" aria-label="中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>中文</a>
+          <a class="au-contact" href="/en/about/#contact"><span>Contact</span><span aria-hidden="true">↗</span></a>
+          <button type="button" class="au-menu" aria-controls="auSections" aria-expanded="false" aria-label="Navigation"><i></i><i></i></button>
         </div>
       </div>
-      <div class="orbital-stage">
+    </header>
+    <section class="au-hero" aria-labelledby="launchTitle" data-scene="gate">
+      <div class="au-world" aria-hidden="true">
+        <img class="au-landscape is-live" src="assets/images/aurora-gate.webp" width="1924" height="818" alt="" fetchpriority="high">
+        <div class="au-stardust"></div><i class="au-fall"></i><i class="au-fall second"></i>
+      </div>
+      <div class="au-wrap au-front">
+        <div class="au-copy">
+          <div class="au-eyebrow"><i></i>CREATIVE PORTFOLIO <span>/</span> 2026</div>
+          <h1 id="launchTitle"><span class="launch-author">Wang Qianhui</span><em>Tem</em></h1>
+          <div class="au-role">Game & AI Product Designer</div>
+          <p id="launchDescription">I design game systems and build working prototypes with AI and hardware.</p>
+          <div class="au-actions">
+            <a class="launch-browse" href="/en/work/"><span>Browse work</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <button id="startOpening" type="button" disabled aria-describedby="launchReadiness"><svg aria-hidden="true" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7.5"/><ellipse cx="13" cy="13" rx="13" ry="3.7" transform="rotate(-33 13 13)"/></svg><span id="launchButtonText">Enter my universe</span></button>
+          </div>
+          <div id="launchReadiness" class="au-sr" role="status">Preparing the interactive experience. You can already browse the projects.</div>
+        </div>
+        <div class="au-rail" hidden data-scene-rail>
+          <button type="button" class="au-scroll" data-to-works><svg aria-hidden="true" viewBox="0 0 18 26"><rect x="2" y="1.5" width="14" height="23" rx="7"/><path d="M9 6v5"/></svg><span>Explore</span></button>
+          <div class="au-scenery" role="group" aria-label="Choose a scene">
+            <div class="au-place"><span class="au-place-name" data-place aria-live="polite">First Light</span><i></i><span class="au-count"><b data-frame>01</b> / 03</span></div>
+            <button type="button" data-panorama-play aria-pressed="false" aria-label="Play panoramas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12"/></svg></button>
+            <button type="button" data-scene-step="-1" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M11 5l-7 7 7 7"/></svg></button>
+            <button type="button" data-scene-step="1" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="selectedWorks" class="orbital-deck au-wrap" data-orbit-deck data-mode="gallery" aria-labelledby="orbitalDeckTitle">
+      <div class="au-section-bar">
+        <div class="au-section-title"><h2 id="orbitalDeckTitle">Selected work</h2><span aria-hidden="true">SELECTED WORKS</span></div>
+        <div class="au-view-tools">
+          <div class="orbital-modes" role="group" aria-label="View mode" data-orbit-controls hidden>
+            <button type="button" data-orbit-mode="gallery" aria-pressed="true">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span>Gallery</span>
+            </button>
+            <button type="button" data-orbit-mode="orbit" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><ellipse cx="12" cy="12" rx="12.3" ry="3.1" transform="rotate(-32 12 12)"/></svg><span>Orbit</span>
+            </button>
+          </div>
+          <a class="au-all" href="/en/work/"><span>All work</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="au-cards">
+        <a class="au-project p-yuanmo" data-feature-id="yuanmo" href="/en/work/yuanmo/">
+          <div class="au-image"><img src="assets/covers/r/yuanmo-factions-960.webp" loading="lazy" width="960" height="485" alt="" decoding="async"><span class="au-num">01 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>Contenders of the Late Yuan</h3><span>Strategy game</span></div>
+          <p>Game systems · Multi-faction strategy</p>
+        </a>
+        <a class="au-project p-anyao" data-feature-id="anyao" href="/en/work/anyao/">
+          <div class="au-image"><img src="assets/covers/r/anyao-cover-960.webp" loading="lazy" width="960" height="600" alt="" decoding="async"><span class="au-num">02 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>AnYao</h3><span>Open hardware</span></div>
+          <p>Smart pillbox · Hardware design and engineering</p>
+        </a>
+        <a class="au-project p-dafeiyu" data-feature-id="dafeiyu" href="/en/work/dafeiyu/">
+          <div class="au-image"><img src="assets/covers/r/dafeiyu-dashboard-960.webp" loading="lazy" width="960" height="845" alt="" decoding="async"><span class="au-num">03 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>DaFeiYu</h3><span>Local AI</span></div>
+          <p>Product design · AI companionship and memory</p>
+        </a>
+      </div>
+      <div class="orbital-stage" hidden>
         <div class="orbital-map" data-orbit-map>
-          <div class="orbital-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
-          <img class="orbital-mark" src="assets/images/tem-orbital-identity.webp" alt="" width="690" height="600" decoding="async" loading="lazy" fetchpriority="low">
-          <div class="orbital-nodes" role="group" aria-label="Selected work" data-orbit-controls hidden>
+          <div class="orbital-geometry" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img class="orbital-mark" src="assets/images/tem-orbital-identity.webp" width="690" height="600" loading="lazy" alt="">
+          <div class="orbital-nodes" role="group" aria-label="Selected work">
             <button type="button" data-orbit-project="yuanmo" aria-pressed="true"><small>01</small> Contenders of the Late Yuan</button>
             <button type="button" data-orbit-project="anyao" aria-pressed="false"><small>02</small> AnYao</button>
             <button type="button" data-orbit-project="dafeiyu" aria-pressed="false"><small>03</small> DaFeiYu</button>
           </div>
-          <span class="orbital-map-coordinate" aria-hidden="true">T–01 <b>✦</b> ORBITAL ARRAY</span>
         </div>
         <a class="orbital-card" data-orbit-link href="/en/work/yuanmo/">
-          <div class="orbital-cover">
-            <img data-orbit-cover src="assets/covers/r/yuanmo-factions-480.webp" alt="" width="480" height="270" decoding="async" loading="lazy" fetchpriority="low">
-            <span data-orbit-number aria-hidden="true">01</span>
-          </div>
+          <div class="orbital-cover"><img data-orbit-cover alt="" loading="lazy" width="960" height="485"></div>
           <div class="orbital-caption"><div><small data-orbit-category>Games &amp; interaction</small><strong data-orbit-title>Contenders of the Late Yuan</strong></div><span aria-hidden="true">↗</span></div>
         </a>
       </div>
-      <span class="sr-only" role="status" data-orbit-status></span>
+      <span class="au-sr" role="status" data-orbit-status></span>
     </section>
-    <div class="launch-route" aria-hidden="true"><span>EARTH ORBIT</span><i></i><span>THE WORLDS WITHIN</span></div>
+    <footer class="au-wrap au-end">
+      <div class="au-end-route"><span class="au-end-label"><i></i> TEM / CONTACT</span><h2>Let’s build something.</h2></div>
+      <div><a href="mailto:wangqianhui1314520@gmail.com" class="au-mail">wangqianhui1314520@gmail.com <span aria-hidden="true">↗</span></a><button data-copy type="button" aria-label="Copy email address" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg></button><span data-copy-status role="status"></span></div>
+      <div class="au-end-bottom"><span>© 2026 TEM <i></i> WANG QIANHUI</span><a href="/en/about/#experience">Experience & awards ↗</a><button type="button" data-top hidden>Back to top ↑</button></div>
+    </footer>
   </section>
   <div class="opening-caption" aria-live="polite"><span>TEM—01 / ORBITAL EXPLORER</span><p id="openingStatus">Connecting to the creative universe</p></div>
-  <button id="skipOpening" class="skip-opening" type="button" aria-label="Skip the journey and meet Tem">Skip intro ↗</button>
+  <button id="skipOpening" class="skip-opening" type="button" hidden aria-label="Skip the journey and meet Tem">Skip intro ↗</button>
   <button id="resetView" class="reset-view" type="button" hidden>Reset view ⟲</button>
   <div class="world-coordinate" aria-hidden="true"><i></i><span id="worldLocation">EARTH ORBIT / TEM—01</span><small id="worldInstruction">Stay curious about the unknown.</small></div>
-  <main id="expeditionUI" class="world-surface" aria-label="Tem’s creative universe"><section class="surface welcome"><div class="intro-copy"><span class="eyebrow">PERSONAL UNIVERSE / TEM</span><h1>TEM</h1><dl class="role-track"><dt>DESIGN</dt><dd>Game & AI Product Designer</dd><dt>BUILD</dt><dd>Prototyping · Hardware</dd></dl><p>I create games, interactive stories, and AI-powered experiences.</p><a href="/en/work/">Browse my work →</a><a href="/en/about/">About ↗</a></div></section></main>
+  <main id="expeditionUI" class="world-surface" inert aria-label="Tem’s creative universe"><section class="surface welcome"><div class="intro-copy"><span class="eyebrow">PERSONAL UNIVERSE / TEM</span><h1>TEM</h1><dl class="role-track"><dt>DESIGN</dt><dd>Game & AI Product Designer</dd><dt>BUILD</dt><dd>Prototyping · Hardware</dd></dl><p>I create games, interactive stories, and AI-powered experiences.</p><a href="/en/work/">Browse my work →</a><a href="/en/about/">About ↗</a></div></section></main>
   <div id="statusAnnouncement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <nav class="journey-dock" aria-label="Journey controls"><button type="button" data-action="back" class="nav-button" id="backButton" hidden>← Back</button><div class="stage-line"><span id="stageLabel">01 / MEET TEM</span><i></i><span id="sectorLabel">THE WORLDS WITHIN</span></div><button type="button" data-action="map" class="nav-button" id="mapButton" hidden>Back to the atlas ↗</button></nav>
   <div class="flight-readout" aria-hidden="true"><span>EXPLORATION LOG</span><b id="visitedCount">00</b></div>
-  <noscript><style>.opening-launch,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}.no-script{inset:18% 8%;overflow:auto;max-width:700px;margin:auto}.no-script a{font-size:18px}</style><main class="no-script"><h1>Tem</h1><p>Game & AI Product Designer<br>Prototyping · Hardware</p><a href="/en/work/">View all projects ↗</a><a href="/en/about/">About ↗</a><a href="/en/poetry/">Read the poetry ↗</a></main></noscript>
-  <script type="module" src="assets/js/orbital-deck.js?v=cinematic-v21.24" async></script>
-  <script defer src="assets/js/data.js?v=cinematic-v21.24"></script>
-  <script type="module" src="assets/js/international-boot.js?v=cinematic-v21.24"></script>
+  <noscript><style>.opening-launch,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}.no-script{inset:18% 8%;overflow:auto;max-width:700px;margin:auto}.no-script a{font-size:18px}</style><main class="no-script"><h1>Tem</h1><p>Game & AI Product Designer<br>Prototyping · Hardware</p><a href="/en/work/">View all projects ↗</a><a href="/en/about/">About ↗</a><a href="/en/poetry/">Read the poetry ↗</a><a href="/talk/coscon26.html" hreflang="zh-CN">Talk (in Chinese) ↗</a></main></noscript>
+  <script type="module" src="assets/js/orbital-deck.js?v=cinematic-v21.25&amp;design=529d5bc6b2" async></script>
+  <script defer src="assets/js/data.js?v=cinematic-v21.25"></script>
+  <script type="module" src="assets/js/international-boot.js?v=cinematic-v21.25"></script>
 <!-- geo-entity-links -->
 <footer class="geo-entity-links" style="padding:22px 16px 30px;border-top:1px solid rgba(255,255,255,.08);font:14px/1.9 -apple-system,'Microsoft YaHei',sans-serif;color:#9aa6c4;background:#080e18">
   <h2 style="margin:0 0 8px;font-size:16px;color:#e6e9f2">王乾辉（Tem）</h2>

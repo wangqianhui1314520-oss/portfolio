@@ -14,6 +14,8 @@ function openingHarness({reduced=false,fallback=false}={}){
   addEventListener(type,handler){if(!this.handlers.has(type))this.handlers.set(type,[]);this.handlers.get(type).push(handler);}
   emit(type,event={}){for(const handler of this.handlers.get(type)||[])handler(event);}
   setAttribute(){}
+  focus(){context.document.activeElement=this;}
+  querySelector(selector){return element(selector);}
  }
  const element=id=>{if(!elements.has(id))elements.set(id,new Target());return elements.get(id);};
  const classes=new Set(fallback?['scene-fallback']:[]);
@@ -26,16 +28,16 @@ function openingHarness({reduced=false,fallback=false}={}){
   journey,navigate(action,value){actions.push(action);return journey.dispatch(action,value);},
   createOpeningPlayback,openingTimeline,OPENING_DURATION,
   matchMedia:()=>media,getMotionPreference:()=>media,
-  document:{body,getElementById:element,querySelector:selector=>element(selector)},
+  document:{body,documentElement:{lang:'zh-CN'},activeElement:body,getElementById:element,querySelector:selector=>element(selector)},
   addEventListener(type,handler){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(handler);},
   dispatchEvent(event){events.push(event);for(const handler of listeners.get(event.type)||[])handler(event);},
   Event:class{constructor(type){this.type=type;}},
   CustomEvent:class{constructor(type,{detail}={}){this.type=type;this.detail=detail;}},
-  setTimeout(callback){timeouts.push(callback);}
+  setTimeout(callback){timeouts.push(callback);return timeouts.length;},clearTimeout(){},
  };
  runInNewContext(source+'\nglobalThis.controller={opening,updateOpening,openingFlightProgress};',context);
  const emit=(type,event={})=>{for(const handler of listeners.get(type)||[])handler(event);};
- return {journey,body,elements,actions,events,timeouts,media,classes,emit,
+ return {document:context.document,journey,body,elements,actions,events,timeouts,media,classes,emit,
   click:id=>element(id).emit('click'),...context.controller};
 }
 
@@ -67,6 +69,15 @@ test('skip, Escape and reduced motion arrive at the same held welcome',()=>{
  const reduced=openingHarness({reduced:true});reduced.emit('tem:scene-ready');reduced.click('startOpening');
  assert.equal(reduced.body.dataset.openingResult,'reduced-motion');assert.equal(reduced.journey.state.step,'bridge');
  assert.deepEqual(reduced.actions,[]);
+});
+
+test('keyboard boarding focuses skip, then the welcome heading; late failure does not overwrite a skip',()=>{
+ const h=openingHarness();
+ h.click('startOpening');
+ assert.equal(h.document.activeElement,h.elements.get('skipOpening'));
+ h.click('skipOpening');
+ assert.equal(h.document.activeElement,h.elements.get('.arrival-copy h1'));
+ h.emit('tem:scene-failed');assert.equal(h.body.dataset.openingResult,'skipped');
 });
 
 test('direct entry retains the current chapter announcement instead of announcing welcome',()=>{

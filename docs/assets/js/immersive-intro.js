@@ -1,7 +1,7 @@
-import {getMotionPreference} from './runtime-settings.js?v=cinematic-v21.24';
-import { journey, navigate } from './immersive-session.js?v=cinematic-v21.24';
-import { OPENING_DURATION,openingTimeline } from './immersive-opening-timeline.js?v=cinematic-v21.24';
-import { createOpeningPlayback } from './immersive-opening-playback.js?v=cinematic-v21.24';
+import {getMotionPreference} from './runtime-settings.js?v=cinematic-v21.25';
+import { journey, navigate } from './immersive-session.js?v=cinematic-v21.25';
+import { OPENING_DURATION,openingTimeline } from './immersive-opening-timeline.js?v=cinematic-v21.25';
+import { createOpeningPlayback } from './immersive-opening-playback.js?v=cinematic-v21.25';
 
 // The voyage ends at a held welcome. Only a visitor's choice opens an archive or flight.
 const playback=createOpeningPlayback(OPENING_DURATION);
@@ -13,7 +13,7 @@ const skip=document.getElementById('skipOpening'),status=document.getElementById
 const header=document.querySelector('.bridge-header'),ui=document.getElementById('expeditionUI');
 const launch=document.getElementById('openingLaunch'),start=document.getElementById('startOpening');
 const launchText=document.getElementById('launchButtonText'),readiness=document.getElementById('launchReadiness');
-const launchDescription=document.getElementById('launchDescription');
+
 ui.inert=true;header.inert=true;
 let lastBeat='';
 // A monotone Hermite flight keeps momentum across the narrative beats. The
@@ -42,20 +42,30 @@ function publish(frame){
 }
 function finish(reason='complete'){
  const firstArrival=opening.active;
+ const focusAtEntry=[start,skip,body,document.getElementById('replayOpening')].includes(document.activeElement);
  playback.finish();publish(openingTimeline(OPENING_DURATION));
  body.dataset.opening='complete';body.dataset.openingResult=reason;
  ui.inert=false;header.inert=false;launch.hidden=true;skip.hidden=true;
  if(firstArrival){
   status.textContent='我是 Tem。选择欣赏作品，或进入我的个人空间。';
-  if(journey.state.step==='bridge')document.getElementById('statusAnnouncement').textContent=status.textContent;
+  if(journey.state.step==='bridge'){
+   document.getElementById('statusAnnouncement').textContent=status.textContent;
+   if(focusAtEntry&&reason!=='direct-entry'){
+    const heading=ui.querySelector('.arrival-copy h1');
+    heading?.focus({preventScroll:true});
+    // The projection unlocks its glass panel later in this same render tick.
+    if(heading&&document.activeElement===body)requestAnimationFrame(()=>{
+     if(document.activeElement===body&&journey.state.step==='bridge'&&!opening.active)heading.focus({preventScroll:true});
+    });
+   }
+  }
   dispatchEvent(new CustomEvent('tem:opening-complete',{detail:{reason}}));
  }
 }
 function prepare(){
  launch.hidden=false;start.disabled=false;body.dataset.opening='waiting';
  launchText.textContent='体验创作宇宙';
- launchDescription.innerHTML=reduce.matches?'动态效果已简化。<br>先看看我的作品，或从这里认识 Tem。':'先看看我的作品，或从一段宇宙旅程开始。<br>游戏、互动故事与创意技术，在这里相遇。';
- readiness.textContent=opening.ready?(reduce.matches?'已按设备偏好减少动态效果':'航道已就绪 · 等待你的启航指令'):'点击体验，加载创作宇宙';
+ readiness.textContent=reduce.matches?'已减少动态，将直接进入欢迎页。':'3D 序章约 14 秒，可随时跳过。';
  skip.textContent='跳过序章 ↗';
  skip.setAttribute('aria-label','跳过宇宙航行，抵达 Tem 的欢迎场景');
  publish({...openingTimeline(0),black:.28});
@@ -68,7 +78,7 @@ function begin(){
  launch.hidden=true;skip.hidden=false;skip.textContent='跳过序章 ↗';
  publish(openingTimeline(0));
  if(!opening.ready)status.textContent=document.documentElement.lang==='en'?'Loading the creative universe… You can skip to continue.':'正在加载创作宇宙… 也可以跳过序章继续。';
- if(reduce.matches)finish('reduced-motion');else body.dataset.opening=opening.ready?'playing':'loading';
+ if(reduce.matches)finish('reduced-motion');else {body.dataset.opening=opening.ready?'playing':'loading';skip.focus({preventScroll:true});}
 }
 function skipToWelcome(){
  // Keyboard and button shortcuts use the same lazy graphics entry point.
@@ -81,9 +91,13 @@ skip.addEventListener('click',skipToWelcome);
 document.getElementById('replayOpening').addEventListener('click',()=>{document.querySelector('.experience-settings').open=false;navigate('home');playback.reset();lastBeat='';ui.inert=true;header.inert=true;begin();});
 addEventListener('keydown',event=>{if(opening.active&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();skipToWelcome();}},{capture:true});
 addEventListener('tem:scene-ready',ready);
-addEventListener('tem:scene-failed',()=>finish('graphics-fallback'));
+addEventListener('tem:scene-ready',()=>clearTimeout(graphicsTimeout));
+addEventListener('tem:scene-failed',event=>{
+ clearTimeout(graphicsTimeout);
+ if(opening.active)finish(event.detail?.timeout?'graphics-timeout':'graphics-fallback');
+});
 // The fallback page must remain usable even when the graphics module cannot load.
-let graphicsTimeout;addEventListener('tem:graphics-request',()=>{graphicsTimeout=setTimeout(()=>{if(!opening.ready&&!body.classList.contains('webgl-ready')){dispatchEvent(new Event('tem:scene-failed'));finish('graphics-timeout');}},20000);});
+let graphicsTimeout;addEventListener('tem:graphics-request',()=>{graphicsTimeout=setTimeout(()=>{if(!opening.ready&&!body.classList.contains('webgl-ready')){dispatchEvent(new CustomEvent('tem:scene-failed',{detail:{timeout:true}}));}},20000);});
 addEventListener('tem:direct-entry',()=>finish('direct-entry'));
 reduce.addEventListener('change',()=>{if(!opening.active)return;if(opening.started&&reduce.matches)finish('reduced-motion');else if(!opening.started)prepare();});
 prepare();

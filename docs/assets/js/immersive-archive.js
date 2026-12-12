@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import {hardwareMaterials,hardwareMesh,bevelGeometry,consolidateHardware} from './immersive-hardware.js?v=cinematic-v21.24';
-import {archiveChapterOrder,archiveCenter,archiveAngle} from './immersive-archive-path.js?v=cinematic-v21.24';
-import {projectWorldSurface,clipForeground} from './immersive-world-surface.js?v=cinematic-v21.24';
-import {createArchiveDetails} from './immersive-archive-details.js?v=cinematic-v21.24';
-import {createLightFlow} from './immersive-light-flow.js?v=cinematic-v21.24';
+import {hardwareMaterials,hardwareMesh,bevelGeometry,consolidateHardware} from './immersive-hardware.js?v=cinematic-v21.25';
+import {archiveChapterOrder,archiveCenter,archiveAngle} from './immersive-archive-path.js?v=cinematic-v21.25';
+import {projectWorldSurface,clipForeground} from './immersive-world-surface.js?v=cinematic-v21.25';
+import {createArchiveDetails} from './immersive-archive-details.js?v=cinematic-v21.25';
+import {createLightFlow} from './immersive-light-flow.js?v=cinematic-v21.25';
 
 // One annular environment. Each reading surface belongs to a physical device.
 export function createCreatorArchive({scene,camera}){

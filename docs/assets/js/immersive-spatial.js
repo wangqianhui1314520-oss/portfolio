@@ -1,16 +1,16 @@
 import * as THREE from 'three';
-import { createEnvironmentResponse } from './immersive-environment.js?v=cinematic-v21.24';
-import { createProjectStarship } from './immersive-starship.js?v=cinematic-v21.24';
-import { createOrbitalDockyard,createEscortCraft } from './immersive-station.js?v=cinematic-v21.24';
-import { bevelGeometry, instancedMesh } from './immersive-hardware.js?v=cinematic-v21.24';
-import { journey, navigate, subscribe } from './immersive-session.js?v=cinematic-v21.24';
-import {archivePose,archiveRail} from './immersive-archive-path.js?v=cinematic-v21.24';
-import {createOrbitalAtlas} from './immersive-orbital-atlas.js?v=cinematic-v21.24';
-import {projectWorldSurface} from './immersive-world-surface.js?v=cinematic-v21.24';
-import {opticalFilm,crystalMaterial} from './immersive-optical.js?v=cinematic-v21.24';
-import { sectors, sectorFor, isProject } from './immersive-journey.js?v=cinematic-v21.24';
-import {compileBeforeReveal,hasLateAssetCompiler} from './immersive-shader-preparation.js?v=cinematic-v21.24';
-import {placeLock} from './immersive-hud.js?v=cinematic-v21.24';
+import { createEnvironmentResponse } from './immersive-environment.js?v=cinematic-v21.25';
+import { createProjectStarship } from './immersive-starship.js?v=cinematic-v21.25';
+import { createOrbitalDockyard,createEscortCraft } from './immersive-station.js?v=cinematic-v21.25';
+import { bevelGeometry, instancedMesh } from './immersive-hardware.js?v=cinematic-v21.25';
+import { journey, navigate, subscribe } from './immersive-session.js?v=cinematic-v21.25';
+import {archivePose,archiveRail} from './immersive-archive-path.js?v=cinematic-v21.25';
+import {createOrbitalAtlas} from './immersive-orbital-atlas.js?v=cinematic-v21.25';
+import {projectWorldSurface} from './immersive-world-surface.js?v=cinematic-v21.25';
+import {opticalFilm,crystalMaterial} from './immersive-optical.js?v=cinematic-v21.25';
+import { sectors, sectorFor, isProject } from './immersive-journey.js?v=cinematic-v21.25';
+import {compileBeforeReveal,hasLateAssetCompiler} from './immersive-shader-preparation.js?v=cinematic-v21.25';
+import {placeLock} from './immersive-hud.js?v=cinematic-v21.25';
 
 const vector=a=>new THREE.Vector3(...a);
 const smooth=x=>x*x*(3-2*x);

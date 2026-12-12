@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import {translateText} from './i18n.js';
-import {hardwareMaterials,hardwareMesh,bevelGeometry,consolidateHardware,instancedMesh} from './immersive-hardware.js?v=cinematic-v21.24';
-import {compileBeforeReveal} from './immersive-shader-preparation.js?v=cinematic-v21.24';
-import {archiveChapterOrder,archiveCenter,archiveAngle} from './immersive-archive-path.js?v=cinematic-v21.24';
-import {projectWorldSurface,clipForeground} from './immersive-world-surface.js?v=cinematic-v21.24';
-import {createLightFlow} from './immersive-light-flow.js?v=cinematic-v21.24';
-import {opticalFilm,crystalMaterial,createEnergyRibbons,createOpticalMotes,opticalEnvironment,opticalSkySample} from './immersive-optical.js?v=cinematic-v21.24';
-import {createIdentityVolume} from './immersive-identity-volume.js?v=cinematic-v21.24';
-import {loadTemAsset,prepareReveal} from './immersive-blender-assets.js?v=cinematic-v21.24';
+import {hardwareMaterials,hardwareMesh,bevelGeometry,consolidateHardware,instancedMesh} from './immersive-hardware.js?v=cinematic-v21.25';
+import {compileBeforeReveal} from './immersive-shader-preparation.js?v=cinematic-v21.25';
+import {archiveChapterOrder,archiveCenter,archiveAngle} from './immersive-archive-path.js?v=cinematic-v21.25';
+import {projectWorldSurface,clipForeground} from './immersive-world-surface.js?v=cinematic-v21.25';
+import {createLightFlow} from './immersive-light-flow.js?v=cinematic-v21.25';
+import {opticalFilm,crystalMaterial,createEnergyRibbons,createOpticalMotes,opticalEnvironment,opticalSkySample} from './immersive-optical.js?v=cinematic-v21.25';
+import {createIdentityVolume} from './immersive-identity-volume.js?v=cinematic-v21.25';
+import {loadTemAsset,prepareReveal} from './immersive-blender-assets.js?v=cinematic-v21.25';
 
 function applyArchiveReplacement({architecture,bays,authoredDisplays,compact,map,deckReady},replacement){
  architecture.visible=!map&&!deckReady&&replacement<.98;

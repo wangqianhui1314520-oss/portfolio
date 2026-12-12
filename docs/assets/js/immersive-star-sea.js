@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {loadTemAsset} from './immersive-blender-assets.js?v=cinematic-v21.24';
-import {normalizeStellarLayout} from './immersive-world-layout.js?v=cinematic-v21.24';
-import {createProceduralPlanetMaterial,createProceduralPlanetClouds} from './immersive-procedural-planet.js?v=cinematic-v21.24';
+import {loadTemAsset} from './immersive-blender-assets.js?v=cinematic-v21.25';
+import {normalizeStellarLayout} from './immersive-world-layout.js?v=cinematic-v21.25';
+import {createProceduralPlanetMaterial,createProceduralPlanetClouds} from './immersive-procedural-planet.js?v=cinematic-v21.25';
 
 // The geometry and layout are exported from the same editable Blender scene.
 // Dynamic bands remain real world meshes, so both the main view and floor's

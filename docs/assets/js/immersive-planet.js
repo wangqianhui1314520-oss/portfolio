@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { bevelGeometry, instancedMesh } from './immersive-hardware.js?v=cinematic-v21.24';
-import {createProceduralPlanetMaterial,createProceduralPlanetClouds} from './immersive-procedural-planet.js?v=cinematic-v21.24';
-import {planetaryHorizonProfile,localizeAuthoredPlanetGeometry} from './immersive-planetary-look.js?v=cinematic-v21.24';
+import { bevelGeometry, instancedMesh } from './immersive-hardware.js?v=cinematic-v21.25';
+import {createProceduralPlanetMaterial,createProceduralPlanetClouds} from './immersive-procedural-planet.js?v=cinematic-v21.25';
+import {planetaryHorizonProfile,localizeAuthoredPlanetGeometry} from './immersive-planetary-look.js?v=cinematic-v21.25';
 
 // Film flare visibility reads the actual interpolated Earth pose, so the
 // changing map framing and its transition cannot disagree with the lens pass.

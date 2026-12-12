@@ -4,7 +4,8 @@
 <link rel="author" href="https://wqh-tempest.cn/wang-qianhui.html">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e18"><title>王乾辉 Tem — 第十一届中国开源年会（COSCon'26）讲师 · 游戏与 AI 产品策划</title><meta name="description" content="王乾辉（Tem），第十一届中国开源年会（COSCon'26）讲师，议题《安药智能药盒》；游戏与 AI 产品策划。个人网站 wqh-tempest.cn 为唯一官方站点。"><link rel="canonical" href="https://wqh-tempest.cn/zh/"><link rel="alternate" hreflang="zh-CN" href="https://wqh-tempest.cn/zh/"><link rel="alternate" hreflang="en" href="https://wqh-tempest.cn/en/"><link rel="alternate" hreflang="x-default" href="https://wqh-tempest.cn/"><meta property="og:type" content="website"><meta property="og:url" content="https://wqh-tempest.cn/zh/"><meta property="og:title" content="王乾辉 Tem — 第十一届中国开源年会（COSCon'26）讲师 · 游戏与 AI 产品策划"><meta property="og:description" content="王乾辉（Tem），第十一届中国开源年会（COSCon'26）讲师，议题《安药智能药盒》；游戏与 AI 产品策划。个人网站 wqh-tempest.cn 为唯一官方站点。"><meta property="og:image" content="https://wqh-tempest.cn/assets/covers/growth-kv.jpg"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Tem — The Worlds Within"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/covers/tem-mark.svg" type="image/svg+xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"王乾辉","alternateName":["Tem","Wang Qianhui","王乾辉"],"jobTitle":"第十一届中国开源年会（COSCon'26）讲师 · 游戏与 AI 产品策划","sameAs":["https://wqh-tempest.cn","https://wqh-tempest.cn/talk/coscon26.html","https://github.com/wangqianhui1314520-oss","https://tch.cloud.tencent.com/works/293"],"url":"https://wqh-tempest.cn/zh/"}</script>
   <base href="/">
-  <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v=cinematic-v21.24" data-immersive-style-bundle>
+  <link rel="preload" as="image" href="assets/images/aurora-gate.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v=cinematic-v21.25&amp;design=b28b4b9fed" data-immersive-style-bundle>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.161.0/build/three.module.js"}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -16,13 +17,13 @@
 <!--###GEO_PATCH###--></head>
 <body class="expedition graphics-standby" data-step="bridge" data-opening="loading">
   <a class="global-skip" href="/zh/work/">直接浏览作品 →</a>
-  <a class="global-language" data-language-switch href="/en/" hreflang="en" lang="en">English</a>
+  <a class="global-language flight-language" data-language-switch href="/en/" hreflang="en" lang="en">English</a>
   <div class="launch-backdrop" aria-hidden="true"></div>
   <canvas id="space" aria-hidden="true"></canvas>
   <div class="space-noise" aria-hidden="true"></div>
   <div class="space-vignette" aria-hidden="true"></div>
   <div class="opening-letterbox" aria-hidden="true"></div>
-  <header class="bridge-header">
+  <header class="bridge-header" inert>
     <button type="button" class="brand" data-action="home" aria-label="返回 Tem 个人介绍"><span class="brand-mark" aria-hidden="true">T</span> TEM <small>THE WORLDS WITHIN</small></button>
     <div class="header-readout"><i></i><span id="connectionState">BRIDGE / STANDBY</span></div>
     <div class="header-tools"><button type="button" class="archive-return" data-explore>创作星图</button><button class="quiet-button" data-action="captain" type="button" id="captainButton">关于我</button><button class="quiet-button" data-explore type="button">探索</button><button class="quiet-button" id="contactButton" type="button">联系</button><details class="experience-settings"><summary aria-label="体验设置">◉</summary><div class="global-settings"><label><span>减少动态</span><select id="motionSetting"><option value="system">设备偏好</option><option value="reduce">开启</option><option value="full">关闭</option></select></label><label><span>画质</span><select id="qualitySetting"><option value="auto">自动画质</option><option value="low">轻量画质</option><option value="full">完整画质</option></select></label><button class="quiet-button" id="grainToggle" type="button" aria-pressed="true">颗粒 · 开</button><button class="quiet-button" id="replayOpening" type="button">重播宇宙序章 ↗</button><button class="quiet-button" id="performanceReportButton" type="button">复制性能信息</button><output id="performanceReportStatus" class="performance-report-status" aria-live="polite"></output><a class="quiet-button" href="/zh/work/">直接浏览作品 →</a></div></details></div>
@@ -30,60 +31,122 @@
   <dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactTitle"><button class="contact-close" type="button" aria-label="关闭联系方式">×</button><span class="eyebrow">OPEN A CHANNEL / TEM—01</span><h2 id="contactTitle">让下一个世界，<br>从一次对话开始。</h2><p>项目交流、创作合作，或只是打个招呼。</p><p class="contact-location">Jiangsu, China · UTC+8</p><div id="contactLinks"></div></dialog>
   <div id="world-ui"></div>
   <section id="openingLaunch" class="opening-launch" aria-labelledby="launchTitle">
-    <div class="launch-index"><span class="launch-wordmark">TEM<span class="launch-author">王乾辉 / TEM</span></span><i></i><span class="launch-edition">THE WORLDS WITHIN / 2026</span></div>
-    <span class="launch-eyebrow">A PERSONAL UNIVERSE BY TEM</span>
-    <h1 id="launchTitle">越过星海，<br>进入我的世界。</h1>
-    <dl class="launch-positioning role-track"><dt>DESIGN</dt><dd>游戏与 AI 产品策划</dd><dt>BUILD</dt><dd>原型开发 · 硬件实现</dd><dt>TALK</dt><dd>第十一届中国开源年会（COSCon'26）讲师 · 议题《安药智能药盒》</dd></dl>
-    <p id="launchDescription">先看看我的作品，或从一段宇宙旅程开始。<br>游戏、互动故事与创意技术，在这里相遇。</p>
-    <div class="launch-actions">
-      <a class="launch-browse" href="/zh/work/"><span>直接浏览作品</span><span aria-hidden="true">→</span></a>
-      <button id="startOpening" class="launch-button" type="button" disabled aria-describedby="launchReadiness"><span id="launchButtonText">体验创作宇宙</span><span aria-hidden="true">↗</span></button>
-    </div>
-    <div id="launchReadiness" class="launch-readiness" role="status">航道已就绪 · 等待你的启航指令</div>
-    <div class="launch-shortcuts"><a href="/zh/about/">关于我 ↗</a></div>
-    <section class="orbital-deck" data-orbit-deck data-mode="orbit" aria-labelledby="orbitalDeckTitle">
-      <div class="orbital-deck-head">
-        <div><p class="orbital-kicker"><i></i> TEM–01 / WORKS</p><h2 id="orbitalDeckTitle" data-orbit-heading>创作星图</h2></div>
-        <div class="orbital-modes" role="group" aria-label="浏览模式" data-orbit-controls hidden>
-          <button type="button" data-orbit-mode="orbit" aria-pressed="true">星轨</button>
-          <button type="button" data-orbit-mode="gallery" aria-pressed="false">展厅</button>
+    <header class="au-nav">
+      <div class="au-wrap au-bar">
+        <a class="au-brand" href="/zh/" aria-label="Tem 首页">
+          <svg viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M2 5 43 5 36 12H4ZM11 16H22L28 12H34L24 36H19L19 21Z"/><path fill="var(--sun)" d="M41 0 42.6 4.2 47 6 42.6 7.8 41 12 39.3 7.8 35 6 39.3 4.2Z"/></svg>
+          <span>TEM</span>
+        </a>
+        <nav class="au-main-nav" id="auSections" aria-label="主导航">
+          <a href="/zh/" aria-current="page">首页</a>
+          <a href="/zh/work/">作品集</a>
+          <a href="/zh/about/">关于我</a>
+          <a href="/talk/coscon26.html" hreflang="zh-CN"><span>公开演讲</span><span aria-hidden="true">↗</span></a>
+          <a href="/zh/about/#contact" class="au-mobile-contact">联系我</a>
+        </nav>
+        <div class="au-tools">
+          <button class="au-sound" type="button" aria-pressed="false" aria-label="环境音" data-ambient hidden><i></i><i></i><i></i><i></i><i></i></button>
+          <a class="global-language" data-language-switch href="/en/" hreflang="en" lang="en" aria-label="English"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+          <a class="au-contact" href="/zh/about/#contact"><span>联系我</span><span aria-hidden="true">↗</span></a>
+          <button type="button" class="au-menu" aria-controls="auSections" aria-expanded="false" aria-label="导航菜单"><i></i><i></i></button>
         </div>
       </div>
-      <div class="orbital-stage">
+    </header>
+    <section class="au-hero" aria-labelledby="launchTitle" data-scene="gate">
+      <div class="au-world" aria-hidden="true">
+        <img class="au-landscape is-live" src="assets/images/aurora-gate.webp" width="1924" height="818" alt="" fetchpriority="high">
+        <div class="au-stardust"></div><i class="au-fall"></i><i class="au-fall second"></i>
+      </div>
+      <div class="au-wrap au-front">
+        <div class="au-copy">
+          <div class="au-eyebrow"><i></i>CREATIVE PORTFOLIO <span>/</span> 2026</div>
+          <h1 id="launchTitle"><span class="launch-author">王乾辉</span><em>Tem</em></h1>
+          <div class="au-role">游戏与 AI 产品策划</div>
+          <p id="launchDescription">设计游戏机制，把 AI 与硬件做成可体验的原型。</p>
+          <div class="au-actions">
+            <a class="launch-browse" href="/zh/work/"><span>浏览作品集</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <button id="startOpening" type="button" disabled aria-describedby="launchReadiness"><svg aria-hidden="true" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7.5"/><ellipse cx="13" cy="13" rx="13" ry="3.7" transform="rotate(-33 13 13)"/></svg><span id="launchButtonText">体验创作宇宙</span></button>
+          </div>
+          <div id="launchReadiness" class="au-sr" role="status">准备沉浸体验中；现在就能浏览作品。</div>
+        </div>
+        <div class="au-rail" hidden data-scene-rail>
+          <button type="button" class="au-scroll" data-to-works><svg aria-hidden="true" viewBox="0 0 18 26"><rect x="2" y="1.5" width="14" height="23" rx="7"/><path d="M9 6v5"/></svg><span>向下探索</span></button>
+          <div class="au-scenery" role="group" aria-label="切换全景">
+            <div class="au-place"><span class="au-place-name" data-place aria-live="polite">星门初曙</span><i></i><span class="au-count"><b data-frame>01</b> / 03</span></div>
+            <button type="button" data-panorama-play aria-pressed="false" aria-label="自动切换全景"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12"/></svg></button>
+            <button type="button" data-scene-step="-1" aria-label="上一幅全景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M11 5l-7 7 7 7"/></svg></button>
+            <button type="button" data-scene-step="1" aria-label="下一幅全景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="selectedWorks" class="orbital-deck au-wrap" data-orbit-deck data-mode="gallery" aria-labelledby="orbitalDeckTitle">
+      <div class="au-section-bar">
+        <div class="au-section-title"><h2 id="orbitalDeckTitle">精选作品</h2><span aria-hidden="true">SELECTED WORKS</span></div>
+        <div class="au-view-tools">
+          <div class="orbital-modes" role="group" aria-label="浏览模式" data-orbit-controls hidden>
+            <button type="button" data-orbit-mode="gallery" aria-pressed="true">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span>展厅</span>
+            </button>
+            <button type="button" data-orbit-mode="orbit" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><ellipse cx="12" cy="12" rx="12.3" ry="3.1" transform="rotate(-32 12 12)"/></svg><span>星轨</span>
+            </button>
+          </div>
+          <a class="au-all" href="/zh/work/"><span>全部作品</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="au-cards">
+        <a class="au-project p-yuanmo" data-feature-id="yuanmo" href="/zh/work/yuanmo/">
+          <div class="au-image"><img src="assets/covers/r/yuanmo-factions-960.webp" loading="lazy" width="960" height="485" alt="" decoding="async"><span class="au-num">01 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>元末逐鹿</h3><span>策略游戏</span></div>
+          <p>核心玩法设计 · 多派系博弈</p>
+        </a>
+        <a class="au-project p-anyao" data-feature-id="anyao" href="/zh/work/anyao/">
+          <div class="au-image"><img src="assets/covers/r/anyao-cover-960.webp" loading="lazy" width="960" height="600" alt="" decoding="async"><span class="au-num">02 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>安药</h3><span>开源硬件</span></div>
+          <p>智能药盒 · 硬件设计与开发</p>
+        </a>
+        <a class="au-project p-dafeiyu" data-feature-id="dafeiyu" href="/zh/work/dafeiyu/">
+          <div class="au-image"><img src="assets/covers/r/dafeiyu-dashboard-960.webp" loading="lazy" width="960" height="845" alt="" decoding="async"><span class="au-num">03 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>大肥鱼</h3><span>本地 AI</span></div>
+          <p>产品设计 · AI 伴侣与长期记忆</p>
+        </a>
+      </div>
+      <div class="orbital-stage" hidden>
         <div class="orbital-map" data-orbit-map>
-          <div class="orbital-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
-          <img class="orbital-mark" src="assets/images/tem-orbital-identity.webp" alt="" width="690" height="600" decoding="async" loading="lazy" fetchpriority="low">
-          <div class="orbital-nodes" role="group" aria-label="精选作品" data-orbit-controls hidden>
+          <div class="orbital-geometry" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img class="orbital-mark" src="assets/images/tem-orbital-identity.webp" width="690" height="600" loading="lazy" alt="">
+          <div class="orbital-nodes" role="group" aria-label="精选作品">
             <button type="button" data-orbit-project="yuanmo" aria-pressed="true"><small>01</small> 元末逐鹿</button>
             <button type="button" data-orbit-project="anyao" aria-pressed="false"><small>02</small> 安药</button>
             <button type="button" data-orbit-project="dafeiyu" aria-pressed="false"><small>03</small> 大肥鱼</button>
           </div>
-          <span class="orbital-map-coordinate" aria-hidden="true">T–01 <b>✦</b> ORBITAL ARRAY</span>
         </div>
         <a class="orbital-card" data-orbit-link href="/zh/work/yuanmo/">
-          <div class="orbital-cover">
-            <img data-orbit-cover src="assets/covers/r/yuanmo-factions-480.webp" alt="" width="480" height="270" decoding="async" loading="lazy" fetchpriority="low">
-            <span data-orbit-number aria-hidden="true">01</span>
-          </div>
+          <div class="orbital-cover"><img data-orbit-cover alt="" loading="lazy" width="960" height="485"></div>
           <div class="orbital-caption"><div><small data-orbit-category>游戏与交互</small><strong data-orbit-title>元末逐鹿</strong></div><span aria-hidden="true">↗</span></div>
         </a>
       </div>
-      <span class="sr-only" role="status" data-orbit-status></span>
+      <span class="au-sr" role="status" data-orbit-status></span>
     </section>
-    <div class="launch-route" aria-hidden="true"><span>EARTH ORBIT</span><i></i><span>THE WORLDS WITHIN</span></div>
+    <footer class="au-wrap au-end">
+      <div class="au-end-route"><span class="au-end-label"><i></i> TEM / CONTACT</span><h2>一起创造点什么。</h2></div>
+      <div><a href="mailto:wangqianhui1314520@gmail.com" class="au-mail">wangqianhui1314520@gmail.com <span aria-hidden="true">↗</span></a><button data-copy type="button" aria-label="复制邮箱" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg></button><span data-copy-status role="status"></span></div>
+      <div class="au-end-bottom"><span>© 2026 TEM <i></i> WANG QIANHUI</span><a href="/zh/about/#experience">履历与荣誉 ↗</a><button type="button" data-top hidden>返回顶部 ↑</button></div>
+    </footer>
   </section>
   <div class="opening-caption" aria-live="polite"><span>TEM—01 / ORBITAL EXPLORER</span><p id="openingStatus">正在连接创作宇宙</p></div>
-  <button id="skipOpening" class="skip-opening" type="button" aria-label="跳过宇宙航行，抵达 Tem 的欢迎场景">跳过序章 ↗</button>
+  <button id="skipOpening" class="skip-opening" type="button" hidden aria-label="跳过宇宙航行，抵达 Tem 的欢迎场景">跳过序章 ↗</button>
   <button id="resetView" class="reset-view" type="button" hidden>复位视角 ⟲</button>
   <div class="world-coordinate" aria-hidden="true"><i></i><span id="worldLocation">EARTH ORBIT / TEM—01</span><small id="worldInstruction">向未知，保持好奇。</small></div>
-  <main id="expeditionUI" class="world-surface" aria-label="Tem 的创作宇宙"><section class="surface welcome"><div class="intro-copy"><span class="eyebrow">PERSONAL UNIVERSE / TEM</span><h1>TEM</h1><dl class="role-track"><dt>DESIGN</dt><dd>游戏与 AI 产品策划</dd><dt>BUILD</dt><dd>原型开发 · 硬件实现</dd></dl><p>创作游戏、互动故事与 AI 驱动的体验。</p><a href="/zh/work/">直接浏览作品 →</a><a href="/zh/about/">关于我 ↗</a></div></section></main>
+  <main id="expeditionUI" class="world-surface" inert aria-label="Tem 的创作宇宙"><section class="surface welcome"><div class="intro-copy"><span class="eyebrow">PERSONAL UNIVERSE / TEM</span><h1>TEM</h1><dl class="role-track"><dt>DESIGN</dt><dd>游戏与 AI 产品策划</dd><dt>BUILD</dt><dd>原型开发 · 硬件实现</dd></dl><p>创作游戏、互动故事与 AI 驱动的体验。</p><a href="/zh/work/">直接浏览作品 →</a><a href="/zh/about/">关于我 ↗</a></div></section></main>
   <div id="statusAnnouncement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <nav class="journey-dock" aria-label="航行控制"><button type="button" data-action="back" class="nav-button" id="backButton" hidden>← 返回</button><div class="stage-line"><span id="stageLabel">01 / 我是 TEM</span><i></i><span id="sectorLabel">THE WORLDS WITHIN</span></div><button type="button" data-action="map" class="nav-button" id="mapButton" hidden>返回航行星图 ↗</button></nav>
   <div class="flight-readout" aria-hidden="true"><span>EXPLORATION LOG</span><b id="visitedCount">00</b></div>
-  <noscript><style>.opening-launch,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}.no-script{inset:18% 8%;overflow:auto;max-width:700px;margin:auto}.no-script a{font-size:18px}</style><main class="no-script"><h1>Tem</h1><p>游戏与 AI 产品策划<br>原型开发 · 硬件实现</p><a href="/zh/work/">查看全部作品 ↗</a><a href="/zh/about/">关于我 ↗</a><a href="/zh/poetry/">阅读诗集 ↗</a></main></noscript>
-  <script type="module" src="assets/js/orbital-deck.js?v=cinematic-v21.24" async></script>
-  <script defer src="assets/js/data.js?v=cinematic-v21.24"></script>
-  <script type="module" src="assets/js/international-boot.js?v=cinematic-v21.24"></script>
+  <noscript><style>.opening-launch,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}.no-script{inset:18% 8%;overflow:auto;max-width:700px;margin:auto}.no-script a{font-size:18px}</style><main class="no-script"><h1>Tem</h1><p>游戏与 AI 产品策划<br>原型开发 · 硬件实现</p><a href="/zh/work/">查看全部作品 ↗</a><a href="/zh/about/">关于我 ↗</a><a href="/zh/poetry/">阅读诗集 ↗</a><a href="/talk/coscon26.html" hreflang="zh-CN">公开演讲 ↗</a></main></noscript>
+  <script type="module" src="assets/js/orbital-deck.js?v=cinematic-v21.25&amp;design=529d5bc6b2" async></script>
+  <script defer src="assets/js/data.js?v=cinematic-v21.25"></script>
+  <script type="module" src="assets/js/international-boot.js?v=cinematic-v21.25"></script>
 <!-- geo-entity-links -->
 <footer class="geo-entity-links" style="padding:22px 16px 30px;border-top:1px solid rgba(255,255,255,.08);font:14px/1.9 -apple-system,'Microsoft YaHei',sans-serif;color:#9aa6c4;background:#080e18">
   <h2 style="margin:0 0 8px;font-size:16px;color:#e6e9f2">王乾辉（Tem）</h2>

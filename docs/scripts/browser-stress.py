@@ -74,7 +74,12 @@ STRESS = """async ({rounds, spacing}) => {
     return buttons.filter(button => button.getAttribute('aria-pressed') === 'true').map(key);
   }
   for (let count = 0; count < rounds; count++) {
+    if (deck.dataset.mode !== 'orbit') {
+      modes.find(b=>modeKey(b)==='orbit').click();
+      await nextFrame();
+    }
     const project = projects[count % projects.length];
+    if (!project.getClientRects().length) throw new Error('The chart controls must be visible before selection.');
     const projectStart = performance.now();
     project.click();
     actions++;
@@ -252,13 +257,14 @@ class Scenario:
     def check_deck_clipping(self, deck):
         sizes = deck.evaluate("""element => {
           const pane = element.getBoundingClientRect();
-          const link = element.querySelector('[data-orbit-link]')?.getBoundingClientRect();
+          const current = element.dataset.mode === 'orbit' ? '[data-orbit-link]' : '[data-feature-id]';
+          const link = element.querySelector(current)?.getBoundingClientRect();
           const cover = element.querySelector('.orbital-cover')?.getBoundingClientRect();
           const caption = element.querySelector('.orbital-caption')?.getBoundingClientRect();
           return { height: element.clientHeight, content: element.scrollHeight,
                    link_below_pane_px: link ? Math.max(0, Math.ceil(link.bottom - pane.bottom)) : null,
                    caption_overlap_px: element.dataset.mode === 'orbit' && cover && caption
-                       ? Math.max(0, Math.ceil(cover.right - caption.left)) : 0 };
+                       ? Math.max(0, Math.ceil(Math.min(cover.right - caption.left,cover.bottom - caption.top))) : 0 };
         }""")
         self.result.setdefault("deck_clipping_checks", []).append(sizes)
         require(sizes["content"] <= sizes["height"] + 2, f"Deck content was clipped: {sizes}")
@@ -274,9 +280,12 @@ class Scenario:
         self.result["mobile_launch_scroll"] = sizes
         require(sizes["overflow_y"] in {"auto", "scroll"} and sizes["content_height"] > sizes["client_height"],
                 f"Mobile launch does not scroll to reveal its content: {sizes}")
-        launch.evaluate("element => { element.scrollTop = element.scrollHeight; }")
+        launch.evaluate("""element => {
+          const target = element.querySelector('[data-feature-id="dafeiyu"]');
+          target.scrollIntoView({block:'center',behavior:'instant'});
+        }""")
         self.page.wait_for_function("""() => {
-          const link = document.querySelector('[data-orbit-link]').getBoundingClientRect();
+          const link = document.querySelector('[data-feature-id="dafeiyu"]').getBoundingClientRect();
           const launch = document.getElementById('openingLaunch');
           return launch.scrollTop > 0 && link.top >= 0 && link.bottom <= innerHeight + 1;
         }""")
@@ -318,6 +327,8 @@ def entrance(browser, url, args, result, width, reduced, throttle):
         if not args.baseline:
             expect(deck).to_be_visible()
             scenario.check_deck_clipping(deck)
+            deck.locator('button[data-orbit-mode="orbit"]').click()
+            expect(deck.locator('[data-orbit-link]')).to_be_visible()
             project = deck.locator('button[data-orbit-project="anyao"]')
             if width <= 500:
                 project.tap()
@@ -326,6 +337,7 @@ def entrance(browser, url, args, result, width, reduced, throttle):
             expect(project).to_have_attribute("aria-pressed", "true")
             selected = deck.locator("[data-orbit-title]").inner_text().strip()
             require(bool(selected), "Project title is empty after selection")
+            scenario.check_deck_clipping(deck)
             gallery = deck.locator('button[data-orbit-mode="gallery"]')
             if width <= 500:
                 gallery.tap()
@@ -474,10 +486,11 @@ def translated(browser, url, args, result):
     with Scenario(browser, url, "english_portfolio", result, width=800, height=850, reduced=True) as scenario:
         scenario.goto_home()
         page = scenario.page
-        page.locator(".global-language[data-language-switch]").click()
+        page.locator(".global-language[data-language-switch]:visible").click()
         expect(page.locator("html")).to_have_attribute("lang","en")
         root = page.locator("[data-orbit-deck]")
         expect(root).to_be_visible()
+        root.locator('button[data-orbit-mode="orbit"]').click()
         root.locator('button[data-orbit-project="dafeiyu"]').click()
         title = root.locator("[data-orbit-title]").inner_text().strip()
         require(title.isascii() and bool(title), f"Expected localized project title, got {title!r}")

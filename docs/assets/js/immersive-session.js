@@ -1,4 +1,4 @@
-import { createJourney } from './immersive-journey.js?v=cinematic-v21.24';
+import { createJourney } from './immersive-journey.js?v=cinematic-v21.25';
 export const journey = createJourney(window.PORTFOLIO_DATA?.works || []);
 const listeners = new Set();let revision=0;
 export const getRevision=()=>revision;

@@ -1,29 +1,49 @@
-    <section class="orbital-deck" data-orbit-deck data-mode="orbit" aria-labelledby="orbitalDeckTitle">
-      <div class="orbital-deck-head">
-        <div><p class="orbital-kicker"><i></i> TEM–01 / WORKS</p><h2 id="orbitalDeckTitle" data-orbit-heading>{{ORBIT_HEADING}}</h2></div>
-        <div class="orbital-modes" role="group" aria-label="{{ORBIT_MODES}}" data-orbit-controls hidden>
-          <button type="button" data-orbit-mode="orbit" aria-pressed="true">{{ORBIT_MODE}}</button>
-          <button type="button" data-orbit-mode="gallery" aria-pressed="false">{{ORBIT_GALLERY}}</button>
+    <section id="selectedWorks" class="orbital-deck au-wrap" data-orbit-deck data-mode="gallery" aria-labelledby="orbitalDeckTitle">
+      <div class="au-section-bar">
+        <div class="au-section-title"><h2 id="orbitalDeckTitle">{{ORBIT_WORKS}}</h2><span aria-hidden="true">SELECTED WORKS</span></div>
+        <div class="au-view-tools">
+          <div class="orbital-modes" role="group" aria-label="{{ORBIT_MODES}}" data-orbit-controls hidden>
+            <button type="button" data-orbit-mode="gallery" aria-pressed="true">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span>{{ORBIT_GALLERY}}</span>
+            </button>
+            <button type="button" data-orbit-mode="orbit" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><ellipse cx="12" cy="12" rx="12.3" ry="3.1" transform="rotate(-32 12 12)"/></svg><span>{{ORBIT_MODE}}</span>
+            </button>
+          </div>
+          <a class="au-all" href="{{WORK}}"><span>全部作品</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
         </div>
       </div>
-      <div class="orbital-stage">
+      <div class="au-cards">
+        <a class="au-project p-yuanmo" data-feature-id="yuanmo" href="{{WORK}}yuanmo/">
+          <div class="au-image"><img src="assets/covers/r/yuanmo-factions-960.webp" loading="lazy" width="960" height="485" alt="" decoding="async"><span class="au-num">01 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>{{ORBIT_YUANMO}}</h3><span>策略游戏</span></div>
+          <p>核心玩法设计 · 多派系博弈</p>
+        </a>
+        <a class="au-project p-anyao" data-feature-id="anyao" href="{{WORK}}anyao/">
+          <div class="au-image"><img src="assets/covers/r/anyao-cover-960.webp" loading="lazy" width="960" height="600" alt="" decoding="async"><span class="au-num">02 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>{{ORBIT_ANYAO}}</h3><span>开源硬件</span></div>
+          <p>智能药盒 · 硬件设计与开发</p>
+        </a>
+        <a class="au-project p-dafeiyu" data-feature-id="dafeiyu" href="{{WORK}}dafeiyu/">
+          <div class="au-image"><img src="assets/covers/r/dafeiyu-dashboard-960.webp" loading="lazy" width="960" height="845" alt="" decoding="async"><span class="au-num">03 / 03</span><span class="au-arrow" aria-hidden="true">↗</span></div>
+          <div class="au-card-name"><h3>{{ORBIT_DAFEIYU}}</h3><span>本地 AI</span></div>
+          <p>产品设计 · AI 伴侣与长期记忆</p>
+        </a>
+      </div>
+      <div class="orbital-stage" hidden>
         <div class="orbital-map" data-orbit-map>
-          <div class="orbital-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
-          <img class="orbital-mark" src="assets/images/tem-orbital-identity.webp" alt="" width="690" height="600" decoding="async" loading="lazy" fetchpriority="low">
-          <div class="orbital-nodes" role="group" aria-label="{{ORBIT_WORKS}}" data-orbit-controls hidden>
+          <div class="orbital-geometry" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img class="orbital-mark" src="assets/images/tem-orbital-identity.webp" width="690" height="600" loading="lazy" alt="">
+          <div class="orbital-nodes" role="group" aria-label="{{ORBIT_WORKS}}">
             <button type="button" data-orbit-project="yuanmo" aria-pressed="true"><small>01</small> {{ORBIT_YUANMO}}</button>
             <button type="button" data-orbit-project="anyao" aria-pressed="false"><small>02</small> {{ORBIT_ANYAO}}</button>
             <button type="button" data-orbit-project="dafeiyu" aria-pressed="false"><small>03</small> {{ORBIT_DAFEIYU}}</button>
           </div>
-          <span class="orbital-map-coordinate" aria-hidden="true">T–01 <b>✦</b> ORBITAL ARRAY</span>
         </div>
         <a class="orbital-card" data-orbit-link href="{{WORK}}yuanmo/">
-          <div class="orbital-cover">
-            <img data-orbit-cover src="assets/covers/r/yuanmo-factions-480.webp" alt="" width="480" height="270" decoding="async" loading="lazy" fetchpriority="low">
-            <span data-orbit-number aria-hidden="true">01</span>
-          </div>
+          <div class="orbital-cover"><img data-orbit-cover alt="" loading="lazy" width="960" height="485"></div>
           <div class="orbital-caption"><div><small data-orbit-category>{{ORBIT_GAMES}}</small><strong data-orbit-title>{{ORBIT_YUANMO}}</strong></div><span aria-hidden="true">↗</span></div>
         </a>
       </div>
-      <span class="sr-only" role="status" data-orbit-status></span>
+      <span class="au-sr" role="status" data-orbit-status></span>
     </section>
