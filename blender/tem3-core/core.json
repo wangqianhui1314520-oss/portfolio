@@ -1,19 +1,19 @@
 [
   {
     "name": "core-low.glb",
-    "sha256": "e11019245227966360c2e82a35b28856f52a47f73ee34f386977a6cf58d97abe",
-    "bytes": 256520,
-    "triangles": 6856,
+    "sha256": "fafe78ea69170a2a70635858dadbb3edcf8d33dd9bc72ac2d8e464d0d7f77597",
+    "bytes": 267956,
+    "triangles": 7004,
     "primitives": 17,
     "animations": 3,
     "materials": [
-      "Champagne",
       "FluxIce",
       "FluxSolar",
       "Graphite",
+      "SatinGold",
       "Titanium",
-      "Platinum",
-      "Sapphire"
+      "Indigo",
+      "Platinum"
     ],
     "roots": [
       "RotorA",
@@ -23,19 +23,19 @@
   },
   {
     "name": "core-mid.glb",
-    "sha256": "43e1c40bbfaf45802e92b9b85141a46e6b863ba22cb59781e2cd7d852093dac5",
-    "bytes": 536820,
-    "triangles": 14944,
-    "primitives": 17,
+    "sha256": "278f733993de9ce5a92a3ea2da09246ea0f98f7fb032d4a310af00e4d8f74a73",
+    "bytes": 595744,
+    "triangles": 16572,
+    "primitives": 18,
     "animations": 3,
     "materials": [
-      "Champagne",
       "FluxIce",
       "FluxSolar",
       "Graphite",
+      "Indigo",
+      "SatinGold",
       "Titanium",
-      "Platinum",
-      "Sapphire"
+      "Platinum"
     ],
     "roots": [
       "RotorA",
@@ -45,19 +45,19 @@
   },
   {
     "name": "core-high.glb",
-    "sha256": "45235b0c578e693b851fe09986d3625dcfa20019232cee75d3f67892c02cabe1",
-    "bytes": 756660,
-    "triangles": 21652,
-    "primitives": 17,
+    "sha256": "a4533404d6e901db007bdb39e9eadfbcd8ca7cedee15c3f8691c2f5d23ce5819",
+    "bytes": 848580,
+    "triangles": 24108,
+    "primitives": 19,
     "animations": 3,
     "materials": [
-      "Champagne",
       "FluxIce",
       "FluxSolar",
       "Graphite",
+      "Indigo",
+      "SatinGold",
       "Titanium",
-      "Platinum",
-      "Sapphire"
+      "Platinum"
     ],
     "roots": [
       "RotorA",

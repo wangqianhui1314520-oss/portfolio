@@ -111,7 +111,7 @@ function initializeRibbonGallery() {
   let position = 0, destination = 0, minimum = 0, maximum = 0;
   let frame = 0, previousFrame = 0, currentIndex = 0, selectedIndex = -1, shownIndex = -1, spokenIndex = 0;
   let hoveredIndex = -1, centeredIndex = 0, centerUntil = 0, geometryUntil = 0, snapTimer = 0;
-  let pointer = null, suppressClick = false, suppressTimer = 0, returnFocus = null, pressIndex = -1, pressTime = -Infinity;
+  let pointer = null, suppressClick = false, suppressTimer = 0, returnFocus = null, pressTime = -Infinity;
   let previewItem = null, stageVisible = true;
 
   const clamp = value => Math.max(minimum, Math.min(maximum, value));
@@ -414,13 +414,13 @@ function initializeRibbonGallery() {
     const label = filterButtons.find(button=>button.dataset.ribbonFilter===category)?.querySelector('.label-long')?.textContent || '';
     const heading = browse?.querySelector('[data-browse-heading]');
     const description = browse?.querySelector('[data-browse-description]');
-    if(heading) heading.textContent = selected ? (english?'Three projects. Three strengths.':'三个项目，三种能力') : (category==='all' ? (english?'All projects':'完整作品档案') : label);
-    if(description) description.textContent = selected ? (english?'Game systems, hardware delivery, and agent experiences. Start with a selection, then explore the archive.':'从玩法系统、硬件交付到 Agent 体验。先看代表作，再探索完整档案。') : (english?'Open a case study directly. Every project names my role and its outcome.':'点击直接进入案例，每件作品都注明我的角色与成果。');
+    if(heading) heading.textContent = selected ? (english?'Three projects. Three strengths.':'三个项目，三种能力') : (category==='all' ? (english?'All projects':'全部作品') : label);
+    if(description) description.textContent = selected ? (english?'Game systems, hardware delivery, and agent experiences. Start with a selection, then explore the archive.':'从玩法系统、硬件交付到 Agent 体验。先看代表作，再探索完整档案。') : (english?'From game systems and AI films to fiction and connected devices.':'游戏与交互、AI 影像、文学与世界观、技术实验。');
     const count=browse?.querySelector('[data-browse-count]'); if(count) count.textContent=selected?visible+' / '+cards.length:visible+(english?' projects':' 件作品');
     const all=browse?.querySelector('[data-browse-all]');if(all)all.hidden=!selected;
   }
   function applyView(next, {updateURL = true} = {}) {
-    next = ['featured','grid','list','ribbon'].includes(next) ? next : 'featured';
+    next = ['featured','grid','list','ribbon'].includes(next) ? next : 'grid';
     if (next !== 'ribbon') collapseWork(false);
     view = next; body.dataset.view = next;
     if(next==='featured' && category!=='all') applyFilter('all',{updateURL,speak:false});
@@ -454,19 +454,7 @@ function initializeRibbonGallery() {
     const link = item.querySelector('.ribbon-link');
     link.addEventListener('pointerenter', () => {if (!pointer?.dragged) {hoveredIndex = indexOf(link); paintActive();}});
     link.addEventListener('pointerleave', () => {if (hoveredIndex === indexOf(link)) hoveredIndex = -1; paintActive();});
-    link.addEventListener('click', event => {
-      const index = indexOf(link);
-      if (modified(event) || event.button !== 0 || index === -1) return;
-      // On narrow screens the centered card opens its case study; a neighbouring card slides in first.
-      if (compact()) {
-        const current = event.detail === 0 || (performance.now() - pressTime < 1500 ? pressIndex : currentIndex) === index;
-        if (!current) {event.preventDefault(); moveTo(index);}
-        return;
-      }
-      // The expanded cover itself opens the case study.
-      if (expanded() && index === selectedIndex) return;
-      event.preventDefault(); expandWork(index);
-    });
+    // Native links open every cover directly. The track suppresses only a completed drag.
     for (const image of link.querySelectorAll('img')) image.draggable = false;
   }
   for (const [buttons, direction] of [[previousButtons, -1], [nextButtons, 1]]) for (const button of buttons) {
@@ -509,7 +497,7 @@ function initializeRibbonGallery() {
   }, {passive: false});
 
   stage.addEventListener('pointerdown', event => {
-    pressIndex = currentIndex; pressTime = performance.now();
+    pressTime = performance.now();
     if (!event.isPrimary || event.button !== 0 || about?.open || event.target.closest('button,select,input,textarea')) return;
     clearTimeout(snapTimer); snapTimer = 0;
     pointer = {id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastTime: event.timeStamp, velocity: 0, dragged: false, startIndex: currentIndex};

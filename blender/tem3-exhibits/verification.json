@@ -1,0 +1,162 @@
+[
+  {
+    "file": "anyao.blend",
+    "sha256": "c18c20cff1f49127f0bc98a69fca6550f0873ad4c5a7b47151008733f8c85666",
+    "triangles": 12594,
+    "rigs": [
+      "Timer",
+      "Caddy",
+      "TravelCover",
+      "Flap1",
+      "Flap2",
+      "Flap3",
+      "Flap4"
+    ]
+  },
+  {
+    "file": "yuanmo.blend",
+    "sha256": "efc0cf8e4dedc1f1f88f4a5c3ed21e49d7ac5a33216fdde4ef3ded79f08e6d00",
+    "triangles": 12106,
+    "rigs": [
+      "Dynasties"
+    ]
+  },
+  {
+    "file": "dafeiyu.blend",
+    "sha256": "6f6e78d73dce4153deea6407b01f2501dbd26e60969fc1b8da1314954eee4156",
+    "triangles": 13448,
+    "rigs": [
+      "Chronograph",
+      "Memories"
+    ]
+  },
+  {
+    "file": "observatory.blend",
+    "sha256": "7a2ac7cae8d6332ffd1ff590f8b006ddd0eceab101c1d8b2508c780d88cf5d68",
+    "triangles": 15556,
+    "rigs": [
+      "Solar",
+      "Habitat"
+    ]
+  },
+  {
+    "file": "anyao-mid.glb",
+    "sha256": "91649b4db5b42bd33af9579c8b35f044229f4c56e23aea5786ef792d7a6bb9b6",
+    "triangles": 9090,
+    "rigs": [
+      "Timer",
+      "Caddy",
+      "TravelCover",
+      "Flap1",
+      "Flap2",
+      "Flap3",
+      "Flap4"
+    ]
+  },
+  {
+    "file": "yuanmo-mid.glb",
+    "sha256": "727a367b173fa0629630c514620284136d8f7648f1996d11051f2202c2c42628",
+    "triangles": 11050,
+    "rigs": [
+      "Dynasties"
+    ]
+  },
+  {
+    "file": "dafeiyu-mid.glb",
+    "sha256": "44e9fbab3dbef2e52698a419158798f60fc0b487912d63c3365d273a530c0744",
+    "triangles": 8364,
+    "rigs": [
+      "Chronograph",
+      "Memories"
+    ]
+  },
+  {
+    "file": "observatory-mid.glb",
+    "sha256": "c06d78d88e7f49c47b9493be51af9ba1f1ea54be7a02c387345d34942f97b841",
+    "triangles": 11404,
+    "rigs": [
+      "Solar",
+      "Habitat"
+    ]
+  },
+  {
+    "file": "anyao-low.glb",
+    "sha256": "a0f07959d20dea3f823a68d3fd74d3012b56dd26499a98de5f374a32ac550e28",
+    "triangles": 5646,
+    "rigs": [
+      "Timer",
+      "Caddy",
+      "TravelCover",
+      "Flap1",
+      "Flap2",
+      "Flap3",
+      "Flap4"
+    ]
+  },
+  {
+    "file": "yuanmo-low.glb",
+    "sha256": "2b73c2bf0b266a8ed7215abb9270b43adb10e89c1b96b614cf6b2567c96e3f9d",
+    "triangles": 8798,
+    "rigs": [
+      "Dynasties"
+    ]
+  },
+  {
+    "file": "dafeiyu-low.glb",
+    "sha256": "83ccb206b399775f0e03b40abf41da6178a53750cfc6afdb050ed2148df19b9a",
+    "triangles": 4130,
+    "rigs": [
+      "Chronograph",
+      "Memories"
+    ]
+  },
+  {
+    "file": "observatory-low.glb",
+    "sha256": "97cddc1ef47e4da4dd98d3a98aaf2d06f000d9d31e441be4cbcc052c2fdf261a",
+    "triangles": 7188,
+    "rigs": [
+      "Solar",
+      "Habitat"
+    ]
+  },
+  {
+    "file": "anyao-high.glb",
+    "sha256": "4afe36f94809e6835e4a039dc549bcdce5da6061613d8c723c06c4527f3d1042",
+    "triangles": 12594,
+    "rigs": [
+      "Timer",
+      "Caddy",
+      "TravelCover",
+      "Flap1",
+      "Flap2",
+      "Flap3",
+      "Flap4"
+    ]
+  },
+  {
+    "file": "yuanmo-high.glb",
+    "sha256": "b98f7bb72669c89552f5a858254dfc0815220d808a94eee254a9de60b70f2eda",
+    "triangles": 12106,
+    "rigs": [
+      "Dynasties"
+    ]
+  },
+  {
+    "file": "dafeiyu-high.glb",
+    "sha256": "70b2e209fe6cc43ffe354cc739aff6421869aa78645d6ce5f89ce5aa935d868f",
+    "triangles": 13448,
+    "rigs": [
+      "Chronograph",
+      "Memories"
+    ]
+  },
+  {
+    "file": "observatory-high.glb",
+    "sha256": "1b1cdf76db730126ea968c86162dcc99eb5bef489a248b2565c8cfaec7c5b836",
+    "triangles": 15556,
+    "rigs": [
+      "Solar",
+      "Habitat"
+    ]
+  }
+]

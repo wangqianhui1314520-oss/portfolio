@@ -1,15 +1,15 @@
 [
   {
     "file": "core.blend",
-    "bytes": 443570,
-    "sha256": "e0f9d79b5a9142446baf0c057e6bc0afe683b927b174b5f9aac91f698f392dce",
-    "objects": 28,
+    "bytes": 548751,
+    "sha256": "c77f57b3551c47b89d3e76a4d7c7f3b9f6434cb2c3638bcae5631c5c93915deb",
+    "objects": 30,
     "actions": 3,
     "images": [
       {
         "file": "core.webp",
-        "bytes": 164878,
-        "sha256": "904c06938cc87ac21a6b5a14ccfd1f38c575b19622777efd9d87bbe0036dc6f9",
+        "bytes": 174478,
+        "sha256": "44295b2ae9d9d1d75675350fa3d2e9ec16fbdf286dee34ab2ddbb55f19be0361",
         "size": [
           960,
           960
@@ -17,8 +17,8 @@
       },
       {
         "file": "core-quarter.webp",
-        "bytes": 76558,
-        "sha256": "fab67a7a371f0b2b9f1849c3c2347156f98f158a28d8f5c22c2d118778eadea0",
+        "bytes": 55024,
+        "sha256": "d6a80fb6f257d6d052374d437153f69e3c3a0381498dce9eda8672f1bdea5fd1",
         "size": [
           604,
           604
@@ -26,8 +26,8 @@
       },
       {
         "file": "core-back.webp",
-        "bytes": 76308,
-        "sha256": "c25f3eb2c062a1c162dc15b6c0611ac6c4aa4cb52df6fa5f98aac8a2cb5dec93",
+        "bytes": 56400,
+        "sha256": "365aba0945036fe5f8148aa0212066810cc847f4f3f4e57f8e50b289f89467f2",
         "size": [
           604,
           604
@@ -37,9 +37,9 @@
   },
   {
     "file": "core-low.glb",
-    "bytes": 256520,
-    "sha256": "e11019245227966360c2e82a35b28856f52a47f73ee34f386977a6cf58d97abe",
-    "triangles": 6856,
+    "bytes": 267956,
+    "sha256": "fafe78ea69170a2a70635858dadbb3edcf8d33dd9bc72ac2d8e464d0d7f77597",
+    "triangles": 7004,
     "materials": 7,
     "primitives": 17,
     "clips": 3,
@@ -49,18 +49,18 @@
       "Sigil"
     ],
     "extentsXYZ": [
-      4.56,
-      4.537,
-      2.206
+      4.573,
+      4.524,
+      2.152
     ]
   },
   {
     "file": "core-mid.glb",
-    "bytes": 536820,
-    "sha256": "43e1c40bbfaf45802e92b9b85141a46e6b863ba22cb59781e2cd7d852093dac5",
-    "triangles": 14944,
+    "bytes": 595744,
+    "sha256": "278f733993de9ce5a92a3ea2da09246ea0f98f7fb032d4a310af00e4d8f74a73",
+    "triangles": 16572,
     "materials": 7,
-    "primitives": 17,
+    "primitives": 18,
     "clips": 3,
     "roots": [
       "RotorA",
@@ -68,18 +68,18 @@
       "Sigil"
     ],
     "extentsXYZ": [
-      4.56,
-      4.547,
-      2.203
+      4.573,
+      4.535,
+      2.496
     ]
   },
   {
     "file": "core-high.glb",
-    "bytes": 756660,
-    "sha256": "45235b0c578e693b851fe09986d3625dcfa20019232cee75d3f67892c02cabe1",
-    "triangles": 21652,
+    "bytes": 848580,
+    "sha256": "a4533404d6e901db007bdb39e9eadfbcd8ca7cedee15c3f8691c2f5d23ce5819",
+    "triangles": 24108,
     "materials": 7,
-    "primitives": 17,
+    "primitives": 19,
     "clips": 3,
     "roots": [
       "RotorA",
@@ -87,16 +87,16 @@
       "Sigil"
     ],
     "extentsXYZ": [
-      4.559,
-      4.549,
-      2.557
+      4.573,
+      4.537,
+      2.496
     ]
   },
   {
     "file": "badge.glb",
-    "bytes": 256860,
-    "sha256": "5232730597f38f6334c1df4aacc0556db8b0da7045c2537e6ba82ae7edf18493",
-    "triangles": 6856,
+    "bytes": 268296,
+    "sha256": "2e7050a7e212488234b696e3ff620fb4bbc33b7a073c96b533fd20dcdfe26243",
+    "triangles": 7004,
     "materials": 7,
     "primitives": 17,
     "clips": 3,
@@ -104,9 +104,9 @@
       "T_IDENTITY_V19"
     ],
     "extentsXYZ": [
-      4.56,
-      4.537,
-      2.206
+      4.573,
+      4.524,
+      2.152
     ]
   },
   {

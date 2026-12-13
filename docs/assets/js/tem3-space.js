@@ -159,7 +159,7 @@ export function createSpace(stage,initial,onChange,onFailure){
     const quality=tiers[tier][0];
     if(requested.get(key)===quality||dead)return;
     requested.set(key,quality);
-    const url=new URL(key+'-'+quality+'.glb',models);
+    const url=new URL(key+'-'+quality+'.glb?v=4',models);
     try{
       const response=await fetch(url,{signal:abort.signal});
       if(!response.ok)throw new Error(key);
@@ -176,10 +176,10 @@ export function createSpace(stage,initial,onChange,onFailure){
         if(m.transmission){m.transmission=0;m.transparent=true;m.opacity=.68}
         m.envMapIntensity=1.46;
       });
-      const rotors=['RotorA','RotorB','StrandA','StrandB','Sigil','Nucleus'].map(id=>group.getObjectByName(id));
+      const rotors=['RotorA','RotorB','Sigil','Nucleus'].map(id=>group.getObjectByName(id));
       for(const o of rotors)if(o)o.userData.rest=o.quaternion.clone();
       objects.set(key,{group,rotors,flux});
-      world.add(group);onChange();
+      world.add(group);delete stage.dataset.missing;onChange();
     }catch(e){if(!dead&&e.name!=='AbortError')stage.dataset.missing=key}
   }
   function resize({width:w,height:h,mobile}){
@@ -187,45 +187,36 @@ export function createSpace(stage,initial,onChange,onFailure){
     ratio=Math.min(devicePixelRatio||1,tiers[tier][1],Math.sqrt(2880000/(w*h)));
     renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);
     camera.aspect=w/h;camera.updateProjectionMatrix();
-    scale=mobile?Math.min(.69*w/h,.36)/.61:Math.min(.398*w/h,.627)/.61;
-    dust.geometry.setDrawRange(0,Math.floor(15600*tiers[tier][2]));
+    // The DOM hit area sets the optical centre, including the responsive landscape crop.
+    const box=stage.querySelector('#t3-core');
+    scale=(box.offsetWidth/h)*1.31;
+    camera.setViewOffset(w,h,w*.5-box.offsetLeft,h*.5-box.offsetTop,w,h);
+    dust.geometry.setDrawRange(0,Math.floor(9500*tiers[tier][2]));
   }
-  function render({p,time:t,x,y,hover,width:w,height:h,mobile}){
+  function render({p,time:t,x,y,turn,hover,width:w,height:h}){
     if(dead||!w||!h)return;
-    const entry=ramp(p,0,.97),end=ramp(p,3.08,4),open=entry*(1-end),gate=Math.sin(entry*Math.PI);
-    if(p<1)load('core');
-    if(p>.045&&p<3.98)load('helix');
-    if(p>2.48)load('lab');
-    const dx=mobile?0:.21-.16*open,dy=mobile?-.20+open*.12:-.01;
-    camera.setViewOffset(w,h,-dx*w,-dy*h,w,h);
-    camera.position.set(0,0,10-gate*4.4);
-    world.scale.setScalar(scale+(1-scale)*open);
-    world.rotation.set(-y*.081,x*.14,0);
-    const hueA=ramp(p,.25,.92)-ramp(p,1,2),hueB=ramp(p,1,2)-ramp(p,2,3);
-    tint.setRGB(.47+.53*hueA-.12*hueB,.72-.2*hueA+.25*hueB,1-.68*hueA-.2*hueB);
-    tint.g+=(.1-tint.g)*end;tint.b+=(.22-tint.b)*end;tint.r+=(1-tint.r)*end;
-    accent.color.copy(tint);accent.intensity=3+hover*5+gate*11+end*4;
-    for(const [key,obj] of objects){
-      const {group,rotors,flux}=obj;
-      const [a,b,sa,sb,sigil,nucleus]=rotors;
-      const k=key==='core',column=key==='helix';
-      group.visible=k?p<.71:column?p>.36&&p<3.82:p>3.32;
-      if(!group.visible)continue;
-      const focus=k?1:column?ramp(p,.27,.66)*(1-ramp(p,3.18,3.82)):ramp(p,3.2,4);
-      group.scale.setScalar(k?1:column?focus*1.53:focus*.94);
-      group.position.set(0,.06*Math.sin(t*.94),k?entry*13.1/world.scale.x:column?-1.25:-.1);
-      group.rotation.set(.04*Math.cos(t*.56)-.09*y,column?t*.17+p*1.65:-.24+.12*Math.sin(t*.52)+x*.25,k?-.09:.045);
-      if(a){a.quaternion.copy(a.userData.rest);a.rotateZ(t*.117+entry*2.62+hover*.28);a.scale.setScalar(k?1+entry*.62:1)}
-      if(b){b.quaternion.copy(b.userData.rest);b.rotateZ(-t*.171-entry*3.5-hover*.42);b.rotateX(Math.sin(t*.39)*.16+gate*.22)}
+    if(requested.get('core')!==tiers[tier][0])load('core');
+    const entry=ramp(p,0,.88),gate=Math.sin(entry*Math.PI);
+    camera.position.set(0,0,10+entry*4.8);
+    world.scale.setScalar(scale*(1-entry*.28));
+    world.rotation.set(-y*.13,x*.18+turn,0);
+    tint.setRGB(.51+.36*gate,.72,1-gate*.4);
+    accent.color.copy(tint);accent.intensity=3+hover*6+gate*9;
+    const core=objects.get('core');
+    if(core){
+      const {group,rotors,flux}=core;
+      const [a,b,sigil,nucleus]=rotors;
+      group.position.y=.065*Math.sin(t*.94);
+      group.rotation.set(.05*Math.cos(t*.56)-.09*y,-.22+.12*Math.sin(t*.52)+x*.23,-.09);
+      if(a){a.quaternion.copy(a.userData.rest);a.rotateZ(t*.117+entry*2.62+hover*.28);a.scale.setScalar(1+entry*.72)}
+      if(b){b.quaternion.copy(b.userData.rest);b.rotateZ(-t*.171-entry*3.5-hover*.42);b.rotateX(Math.sin(t*.39)*.16+gate*.56)}
       if(nucleus){nucleus.quaternion.copy(nucleus.userData.rest);nucleus.rotateY(t*.21);nucleus.rotateZ(t*.058)}
-      if(sigil){sigil.quaternion.copy(sigil.userData.rest);sigil.rotateY(entry*3.48);sigil.scale.setScalar(1-ramp(p,.04,.46))}
-      if(sa)sa.rotation.y=.24*Math.sin(t*.75)+p*.16;
-      if(sb)sb.rotation.y=-.16*Math.sin(t*.69)+p*.13;
-      for(const m of flux){m.emissiveIntensity=m.userData.energy*(1+hover*1.46+gate*2);if(column)m.emissive.copy(tint)}
+      if(sigil){sigil.quaternion.copy(sigil.userData.rest);sigil.rotateY(entry*3.14);sigil.scale.setScalar(1-ramp(p,.24,.8))}
+      for(const m of flux)m.emissiveIntensity=m.userData.energy*(1+hover*1.46+gate*2);
     }
     const u=dust.material.uniforms,s=streams.material.uniforms;
     u.clock.value=t;u.dpr.value=ratio;u.progress.value=p;u.mouse.value.set(x,y);u.power.value=hover;
-    u.gallery.value=s.swirl.value=open;u.lab.value=end;
+    u.gallery.value=s.swirl.value=entry;u.lab.value=0;
     u.tint.value.copy(tint);s.tint.value.copy(tint);s.t.value=t*.2+p*1.78;
     renderer.render(scene,camera);
     if(++serial%12===1){

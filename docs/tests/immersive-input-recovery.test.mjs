@@ -31,7 +31,7 @@ function explorationHarness({decode=true}={}){
  const element=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
  const ui=element('expeditionUI');let nodes=[],worldSurfaces=[],anchored=false;
  ui.querySelectorAll=selector=>selector==='.signal-node'?nodes:selector==='.approach-copy,.project-detail'?worldSurfaces:[];
- ui.querySelector=selector=>selector==='.signal-node[aria-pressed="true"]'?nodes.find(node=>node.attrs['aria-pressed']==='true'):null;
+ ui.querySelector=selector=>selector==='.signal-node[aria-current="true"]'?nodes.find(node=>node.attrs['aria-current']==='true'):null;
  const body=element('body');body.classList={contains:()=>anchored};body.style.setProperty=()=>{};
  const document=element('document');document.body=body;document.getElementById=element;
  document.querySelector=selector=>selector==='dialog[open]'?null:element(selector);
@@ -46,7 +46,7 @@ function explorationHarness({decode=true}={}){
   getMotionPreference:()=>({matches:false}),opening:{active:false},initPoetryReader(){},
   createArchiveDeviceInteraction:()=>({restore(){},leave(){}}),archiveRail:{select(){},push(){},update(){},index:0},archiveChapterOrder:['overview','reading','skills','records'],
   renderProfile:()=>'',renderProfilePanel:()=>'',profileTabs:[['overview'],['reading'],['skills'],['records']],
-  currentLocale:()=> 'zh',localePath:()=>'/zh/work/',projectPath:()=>'/zh/work/one/',t:value=>value,
+  currentLocale:()=> 'zh',localePath:()=>'/zh/work/',projectPath:(_,id)=>'/zh/work/'+id+'/',t:value=>value,
   localStorage:{getItem(){},setItem(){}},performance:{now:()=>2000},innerHeight:720,
   addEventListener(type,callback){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(callback);},
   dispatchEvent(event){for(const callback of listeners.get(event.type)||[])callback(event);},
@@ -55,7 +55,7 @@ function explorationHarness({decode=true}={}){
  };
  runInNewContext(sourceFor('immersive-exploration.js'),context);
  if(decode)for(const [action,value] of [['start'],['ready'],['navigate','forge'],['arrive'],['scan'],['decode']])navigate(action,value);
- nodes=journey.signals.map(work=>{const node=new Element();node.dataset.value=work.id;node.style.transform='translate3d(215px,180px,0)';node.style.visibility='visible';node.setAttribute('aria-pressed',String(work.id===journey.state.work));return node;});
+ nodes=journey.signals.map(work=>{const node=new Element();node.dataset.value=work.id;node.style.transform='translate3d(215px,180px,0)';node.style.visibility='visible';node.setAttribute('aria-current',String(work.id===journey.state.work));return node;});
  return {journey,ui,nodes,document,navigate,body,raf,opening:context.opening,
   explore(index){exploreButtons[index].emit('click',{});},
   worldSurface(element){worldSurfaces=[element];anchored=true;},
@@ -79,7 +79,7 @@ test('gallery arrow keys update the actual selection without replacing projected
  const h=explorationHarness(),before=[...h.nodes],writes=h.ui.writes;
  assert.equal(h.key({}).prevented,true);assert.equal(h.journey.state.work,'two');
  assert.equal(h.ui.writes,writes);assert.deepEqual(h.nodes,before);
- assert.equal(h.nodes[0].attrs['aria-pressed'],'false');assert.equal(h.nodes[1].attrs['aria-pressed'],'true');
+ assert.equal(h.nodes[0].attrs['aria-current'],'false');assert.equal(h.nodes[1].attrs['aria-current'],'true');
  for(const node of h.nodes){assert.equal(node.style.transform,'translate3d(215px,180px,0)');assert.equal(node.style.visibility,'visible');}
  while(h.raf.length)h.raf.shift()();assert.equal(h.nodes[1].focused,true);
 });
@@ -88,8 +88,8 @@ test('both header atlas controls open or return to the atlas throughout the jour
  const template=readFileSync(new URL('../templates/universe.html',import.meta.url),'utf8');
  assert.match(template,/<button[^>]*class="archive-return"[^>]*data-explore[^>]*>/);
  const routes=[
-  {actions:[],expected:'boot'},
-  {actions:[['captain']],expected:'boot'},
+  {actions:[],expected:'map'},
+  {actions:[['captain']],expected:'map'},
   {actions:[['start']],expected:'boot'},
   {actions:[['start'],['ready']],expected:'map'},
   ...[
@@ -171,4 +171,19 @@ test('the real boot waits for visitor intent and controller shortcuts share one 
  assert.equal(loads,1);assert.equal(body.dataset.graphics,'loading');assert.ok(events.includes('tem:graphics-request'));
  context.dispatchEvent(new context.Event('tem:opening-start'));context.dispatchEvent(new context.Event('tem:opening-skip'));assert.equal(loads,1);
  context.dispatchEvent(new context.Event('tem:scene-ready'));assert.equal(body.dataset.graphics,'ready');assert.equal(classes.has('graphics-standby'),false);
+});
+
+
+test('direct atlas pick exposes true same-tab case links without waiting for a flight',()=>{
+ const h=explorationHarness({decode:false});
+ h.explore(0);assert.equal(h.journey.state.step,'map');
+ const sector={dataset:{atlasSelect:'forge'},closest:selector=>selector==='[data-atlas-select]'?sector:null};
+ h.document.emit('click',{target:sector});
+ assert.equal(h.journey.state.step,'signals');
+ assert.doesNotMatch(h.ui.innerHTML,/data-action="select"|data-action="dock"|target="_blank"/);
+ for(const id of ['one','two'])assert.ok(h.ui.innerHTML.includes('href="/zh/work/'+id+'/"'));
+ const link={dataset:{value:'two'},closest:selector=>selector==='a.signal-node'?link:null};
+ h.document.emit('click',{target:link});
+ assert.equal(h.journey.state.step,'signals','no confirmation or project cabin');
+ assert.equal(h.journey.work.id,'two');assert.equal(h.journey.visitedCount,1);
 });

@@ -5,8 +5,8 @@ import vm from 'node:vm';
 import {archiveView,projectVisible} from '../assets/js/portfolio-view.js';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const scope={window:{}};vm.runInNewContext(read('assets/js/data.js'),scope);const d=scope.window.PORTFOLIO_DATA;
-test('archive URL defaults to the shortlist while category and project links preserve context',()=>{
- for(const [query,expected] of [['','featured'],['category=nexus','grid'],['view=grid','grid'],['view=list','list'],['view=ribbon','ribbon'],['project=dafeiyu','ribbon'],['view=invalid','featured']])assert.equal(archiveView(new URLSearchParams(query)),expected,query);
+test('archive URL defaults to all projects while category and project links preserve context',()=>{
+ for(const [query,expected] of [['','grid'],['view=featured','featured'],['category=nexus','grid'],['view=grid','grid'],['view=list','list'],['view=ribbon','ribbon'],['project=dafeiyu','ribbon'],['view=invalid','grid']])assert.equal(archiveView(new URLSearchParams(query)),expected,query);
  assert.equal(projectVisible({category:'nexus',featured:false},'all','featured'),false);
  assert.equal(projectVisible({category:'nexus',featured:true},'nexus','grid'),true);
  assert.equal(projectVisible({category:'nexus',featured:true},'forge','grid'),false);
@@ -17,7 +17,9 @@ test('the editorial shortlist names three different capabilities without changin
  for(const selection of d.international.featured){assert.ok(d.works.some(w=>w.id===selection.id));for(const locale of ['zh','en']){assert.ok(selection[locale].capability);assert.ok(selection[locale].proof);}}
  for(const locale of ['zh','en']){
   const html=read(locale+'/work/index.html');
-  assert.match(html,/data-view="featured"/);
+  assert.match(html,/data-view="grid"/);
+  assert.match(html,/data-ribbon-view="grid" aria-pressed="true"/);
+  assert.match(html,/data-browse-all hidden/);
   assert.equal((html.match(/data-browse-card\b/g)||[]).length,14);
   assert.equal((html.match(/data-featured="true"/g)||[]).length,3);
   for(const mode of ['featured','grid','list','ribbon'])assert.ok(html.includes(`data-ribbon-view="${mode}"`));
@@ -44,5 +46,21 @@ test('project video moves to the hero once, stays manually controlled and retain
   assert.ok(html.indexOf('<video')<html.indexOf('case-summary-grid'));
   assert.match(html,/id="film"/);
   assert.match(html,/growth-en\.vtt/);
+ }
+});
+
+test('all 14 cases page in both directions in the same order as the home collection',()=>{
+ const leads=d.international.featured.map(item=>item.id);
+ const order=[...leads,...d.international.order.filter(id=>!leads.includes(id))];
+ assert.equal(new Set(order).size,14);
+ for(const locale of ['zh','en'])for(const [index,id] of order.entries()){
+  const html=read(`${locale}/work/${id}/index.html`);
+  assert.ok(html.includes(`data-case-close href="/${locale}/#works"`));
+  for(const [step,delta] of [['prev',-1],['next',1]]){
+   const other=order[(index+delta+order.length)%order.length];
+   assert.ok(html.includes(`data-case-step="${step}" rel="${step}" href="/${locale}/work/${other}/"`),id+' '+step);
+  }
+  assert.match(html,/class="t4-position"><b>\d{2}<\/b> \/ 14<\/span>/);
+  assert.ok(html.indexOf('case-exhibition.css')<html.indexOf('tem3-reading.css'),'dark project palette wins the cascade');
  }
 });

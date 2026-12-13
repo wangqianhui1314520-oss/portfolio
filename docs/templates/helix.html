@@ -1,93 +1,62 @@
 <div id="t3-home">
-  <section id="t3-track" aria-label="[[创作宇宙|Creative universe]]">
-    <div id="t3-stage" data-scene="0" data-quality="lite">
+  <section id="t3-track" aria-labelledby="launchTitle">
+    <div id="t3-stage" data-quality="lite">
       <div class="t3-sky" aria-hidden="true">
-        <div class="t3-aura"></div>
-        <div class="t3-streak"></div>
-        <div class="t3-grains"></div>
-        <img class="t3-poster" data-poster="core" src="assets/models/tem3/core.webp" srcset="assets/models/tem3/core-mobile.webp 518w, assets/models/tem3/core.webp 960w" sizes="(max-width:740px) 83vw, 48vw" fetchpriority="high" alt="">
-        <img class="t3-poster" data-poster="helix" data-src="assets/models/tem3/helix.webp" alt="">
-        <img class="t3-poster" data-poster="lab" data-src="assets/models/tem3/lab.webp" alt="">
+        <img class="t4-land" src="assets/images/aurora-gate.webp" width="1924" height="818" fetchpriority="high" alt="">
+        <div class="t4-atmos"></div>
+        <img class="t3-poster" src="assets/models/tem3/core.webp?v=4" srcset="assets/models/tem3/core-mobile.webp?v=4 518w, assets/models/tem3/core.webp?v=4 960w" sizes="(max-width:760px) 45vw, 23vw" alt="">
       </div>
-      <div class="t3-copy t3-intro">
-        <div class="t3-kicker"><i></i> CREATIVE PORTFOLIO <span>/</span> 2026</div>
-        <h1 id="launchTitle"><span>[[王乾辉|Wang Qianhui]]</span><em>Tem</em></h1>
-        <div class="t3-role">[[游戏与 AI 产品策划|Game & AI Product Designer]]</div>
-        <div class="t3-line">GAME DESIGN <i>·</i> AI PRODUCT <i>·</i> HARDWARE</div>
-        <p>[[设计游戏机制，把 AI 与硬件做成可体验的原型。|Game systems, local AI and hardware you can try.]]</p>
-        <div class="t3-actions">
-          <button class="t3-cta" type="button" data-t3-enter>[[进入作品轨道|Enter orbit]] <span>↓</span></button>
-          <a class="t3-link" href="{{WORK}}">[[全部作品|All work]] <span>↗</span></a>
+      <div class="au-wrap t4-lead">
+        <div class="t4-copy">
+          <div class="t4-over"><i></i> CREATIVE PORTFOLIO <span>/</span> 2026</div>
+          <h1 id="launchTitle"><span>[[王乾辉|Wang Qianhui]]</span> <em>Tem</em></h1>
+          <div class="t4-role">[[游戏设计 · AI 产品 · 硬件创造|Game Design · AI Products · Hardware]]</div>
+          <p>[[把想象中的世界，做成可以体验的作品。|I make playable worlds and build working prototypes.]]</p>
+          <a href="{{HOME}}#works" class="t4-cta" data-jump="works" data-all>[[浏览全部作品|Explore all work]]<span>{{COUNT}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
-      <button id="t3-core" type="button" aria-label="[[激活星核，进入作品轨道|Activate the core and enter orbit]]"></button>
-      <div class="t3-orbit" aria-label="[[精选作品|Selected projects]]" inert>
-        <div class="t3-stack">
-          <a data-t3-item="1" data-id="yuanmo" href="{{WORK}}yuanmo/" style="--hue:#ffb782">
-            <img src="assets/covers/r/yuanmo-factions-960.webp" fetchpriority="low" alt="">
-            <small>01 &nbsp; / &nbsp; STRATEGY GAME</small><strong>[[元末逐鹿|Late Yuan]]</strong>
-            <span>[[核心玩法设计 · 多派系博弈|Core systems · Faction strategy]]</span><b aria-hidden="true">↗</b>
-          </a>
-          <a data-t3-item="2" data-id="anyao" href="{{WORK}}anyao/" style="--hue:#7affdd">
-            <img src="assets/covers/r/anyao-cover-960.webp" fetchpriority="low" alt="">
-            <small>02 &nbsp; / &nbsp; OPEN HARDWARE</small><strong>[[安药|AnYao]]</strong>
-            <span>[[智能药盒 · 硬件设计与开发|Smart pillbox · Design & build]]</span><b aria-hidden="true">↗</b>
-          </a>
-          <a data-t3-item="3" data-id="dafeiyu" href="{{WORK}}dafeiyu/" style="--hue:#90bfff">
-            <img src="assets/covers/r/dafeiyu-dashboard-960.webp" fetchpriority="low" alt="">
-            <small>03 &nbsp; / &nbsp; LOCAL AI</small><strong>[[大肥鱼|DaFeiYu]]</strong>
-            <span>[[产品设计 · AI 伴侣与长期记忆|AI companion · Long-term memory]]</span><b aria-hidden="true">↗</b>
-          </a>
-        </div>
-        <div class="t3-categories" role="group" aria-label="[[作品类型|Project categories]]">
-          <div class="t3-kicker">SELECTED WORKS</div>
-          <button data-t3-go="1" type="button"><i>01</i>[[游戏设计|Game design]]</button>
-          <button data-t3-go="2" type="button"><i>02</i>[[硬件开发|Hardware]]</button>
-          <button data-t3-go="3" type="button"><i>03</i>[[AI 产品|AI products]]</button>
-          <button data-t3-go="4" type="button"><i>04</i>[[创意实验|Creative lab]]</button>
-          <a href="{{WORK}}">[[全部作品|All work]] ↗</a>
-        </div>
-      </div>
-      <div class="t3-copy t3-lab" inert>
-        <div class="t3-kicker"><i></i> 04 &nbsp; / &nbsp; THE LAB</div>
-        <h2>[[创意实验室|The Lab]]<em>.</em></h2>
-        <p>[[从掌心的微控制器，到轨道上的观测站。|From microcontrollers to orbital observatories.]]</p>
-        <div class="t3-actions">
-          <button type="button" data-exhibit="observatory" class="t3-cta">[[拆看观测站|Explore the station]] <span>↗</span></button>
-          <a class="t3-link" href="{{WORK}}esp32-learn/">ESP32 ↗</a>
-        </div>
-        <div id="t3-flight"></div>
-      </div>
-      <div class="t3-rail">
-        <div class="t3-position"><b>00</b><i></i><span aria-live="polite">[[星核|Core]]</span></div>
-        <label class="t3-seek"><span class="au-sr">[[场景进度|Scene progress]]</span><input type="range" min="0" max="400" step="1" value="0"></label>
-        <div class="t3-controls">
-          <label class="t3-settings">
-            <span class="au-sr">[[画质|Quality]]</span>
-            <select id="t3-quality" aria-label="[[画质|Quality]]">
-              <option value="auto">[[自动画质|Auto]]</option><option value="ultra">Ultra</option>
-              <option value="high">High</option><option value="medium">Medium</option>
-              <option value="lite">[[轻量|Lite]]</option>
-            </select>
-          </label>
-          <button type="button" data-t3-step="-1" aria-label="[[上一幕|Previous scene]]" disabled>↑</button>
-          <button type="button" data-t3-step="1" aria-label="[[下一幕|Next scene]]">↓</button>
-        </div>
-      </div>
+      <button id="t3-core" type="button" aria-label="[[左右拖动旋转星核，点击展开作品|Drag to rotate the core, click to reveal projects]]"></button>
+      <div class="t4-drift" aria-hidden="true"></div>
+      <div class="t4-drag" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M6 2 1 7l5 5m16-10 5 5-5 5M9 7h10"/></svg>[[拖动星核|Drag the core]]</div>
     </div>
   </section>
-  <section class="t3-creator au-wrap">
-    <div>
-      <div class="t3-kicker"><i></i> 05 &nbsp; / &nbsp; THE CREATOR</div>
-      <h2>[[王乾辉|Wang Qianhui]] <em>Tem</em></h2>
-      <p>[[我设计游戏，也做能走出屏幕的产品。|I design games and build products that go beyond the screen.]]</p>
-      <a href="{{ABOUT}}" class="t3-link">[[关于我|About me]] ↗</a>
+  <section id="works" class="au-wrap t4-block" aria-labelledby="t4-title" tabindex="-1">
+    <div class="t4-head">
+      <h2 id="t4-title">[[作品集|Projects]] <sup aria-live="polite">{{COUNT}}</sup></h2>
+      <div class="t4-filters" role="group" aria-label="[[作品分类|Project category]]">{{FILTERS}}</div>
+      <div class="t4-layout" role="group" aria-label="[[展示方式|Layout]]">
+        <button type="button" data-grid="grid" aria-label="[[作品画廊|Gallery]]" title="[[作品画廊|Gallery]]" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
+        <button type="button" data-grid="index" aria-label="[[作品索引|Project index]]" title="[[作品索引|Project index]]" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m3 0h13M3 12h2m3 0h13M3 19h2m3 0h13"/></svg></button>
+      </div>
     </div>
-    <div class="t3-path">
-      <a href="{{ABOUT}}#experience"><i>01</i>[[履历与荣誉|Experience & recognition]] <span>↗</span></a>
-      <a href="{{BASE}}talk/coscon26.html" hreflang="zh-CN"><i>02</i>[[公开演讲|Public talk]] <span>↗</span></a>
-      <a href="{{POETRY}}"><i>03</i>[[诗集|Poetry]] <span>↗</span></a>
-      <button type="button" data-t3-go="0"><i>00</i>[[回到星核|Return to the core]] <span>↑</span></button>
+    <div id="t4-gallery" data-layout="grid">{{CARDS}}</div>
+  </section>
+  <section id="lab" class="au-wrap t4-block" aria-labelledby="lab-head" tabindex="-1">
+    <div class="t4-lens">
+      <div class="t4-labcopy">
+        <div class="t4-over"><i></i> THE LAB</div>
+        <h2 id="lab-head">[[创作实验室|Creative lab]]</h2>
+        <p>[[从掌心的电路，到想象中的轨道观测站。|From a circuit in my palm to a station in orbit.]]</p>
+        <div class="t4-tools">
+          <a class="t4-cta" href="{{HOME}}?view=map">[[探索创作宇宙|Explore the universe]] <span aria-hidden="true">↗</span></a>
+          <button type="button" data-exhibit="observatory">[[拆看观测站|Inspect station]] <span>↗</span></button>
+        </div>
+        <div id="t3-flight"><button type="button" id="t3-mode">[[全景画廊|Panoramas]] ↗</button></div>
+      </div>
+      <button class="t4-station" type="button" data-exhibit="observatory" aria-label="[[查看三维观测站|View 3D station]]"><img src="assets/models/exhibits3/observatory.webp?v=4" width="640" height="480" loading="lazy" alt=""></button>
+    </div>
+  </section>
+  <section id="about" class="au-wrap t4-block" aria-labelledby="t4-name" tabindex="-1">
+    <div>
+      <div class="t4-over"><i></i> THE CREATOR</div>
+      <h2 id="t4-name">[[王乾辉|Wang Qianhui]] <em>Tem</em></h2>
+      <p>[[我从历史中理解人，从文学中感受生活，从科幻中想象未来。写诗，设计游戏，也亲手搭建 AI 与硬件原型。|I study history to understand people, read to understand life and look to science fiction for the future. I write poetry, design games and prototype AI tools and hardware.]]</p>
+      <div class="t4-bio"><a href="{{ABOUT}}">[[关于我|My story]] ↗</a><a href="{{HOME}}?view=captain&amp;chapter=overview">[[三维档案舱|3D archive]] ↗</a></div>
+    </div>
+    <div class="t4-records">
+      <a href="{{ABOUT}}#experience"><small>01</small><span>[[经历与荣誉|Experience & recognition]]</span>↗</a>
+      <a href="{{BASE}}talk/coscon26.html" hreflang="zh-CN"><small>02</small><span>[[中国开源年会 · 公开演讲|COSCon · Conference talk]]</span>↗</a>
+      <a href="{{POETRY}}"><small>03</small><span>[[乾元诗集 · 原创诗歌|Qianyuan · Original poetry]]</span>↗</a>
     </div>
   </section>
 </div>

@@ -64,7 +64,7 @@ function finish(reason='complete'){
 }
 function prepare(){
  launch.hidden=false;start.disabled=false;body.dataset.opening='waiting';
- launchText.textContent='体验创作宇宙';
+ launchText.textContent=document.documentElement.lang==='en'?'Play the prologue':'播放宇宙序章';
  readiness.textContent=reduce.matches?'已减少动态，将直接进入欢迎页。':'3D 序章约 14 秒，可随时跳过。';
  skip.textContent='跳过序章 ↗';
  skip.setAttribute('aria-label','跳过宇宙航行，抵达 Tem 的欢迎场景');
@@ -89,7 +89,7 @@ function ready(){playback.ready();if(!opening.active)return;if(opening.started){
 start.addEventListener('click',begin);
 skip.addEventListener('click',skipToWelcome);
 document.getElementById('replayOpening').addEventListener('click',()=>{document.querySelector('.experience-settings').open=false;navigate('home');playback.reset();lastBeat='';ui.inert=true;header.inert=true;begin();});
-addEventListener('keydown',event=>{if(opening.active&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();skipToWelcome();}},{capture:true});
+addEventListener('keydown',event=>{if(opening.active&&opening.started&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();skipToWelcome();}},{capture:true});
 addEventListener('tem:scene-ready',ready);
 addEventListener('tem:scene-ready',()=>clearTimeout(graphicsTimeout));
 addEventListener('tem:scene-failed',event=>{

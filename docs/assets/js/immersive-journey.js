@@ -29,6 +29,23 @@ export function createJourney(allWorks) {
   const dispatch = (action,value) => {
     const previous=state;
     switch(action) {
+      // A direct atlas pick must publish only one state: no intermediate timer,
+      // auto-advance or history entry. Keep the flight actions for old links.
+      case 'atlas':
+        if(['bridge','captain'].includes(state.step))state={step:'map',sector:null,work:null};
+        break;
+      case 'explore':
+        if(state.step==='map'&&sectors.some(s=>s.id===value)){
+          scanned.add(value);
+          state={...state,sector:value};
+          state=returnToSignals();
+        }
+        break;
+      case 'visit':
+        if(state.step==='signals'&&sectorWorks().some(w=>w.id===value)){
+          visited.add(value);focusBySector.set(state.sector,value);state={...state,work:value};
+        }
+        break;
       case 'start': if(['bridge','captain'].includes(state.step))state={step:'boot',sector:null,work:null};break;
       case 'ready': if(state.step==='boot')state={step:'map',sector:null,work:null};break;
       case 'navigate': if(state.step==='map'&&sectors.some(s=>s.id===value))state={step:'travel',sector:value,work:null};break;

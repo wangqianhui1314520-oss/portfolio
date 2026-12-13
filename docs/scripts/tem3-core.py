@@ -155,49 +155,118 @@ def engrave(batch,rad,z,n,lit,datum=0):
         scale=.35 if i%6 else .78
         batch.arc(lit if i%6==0 else alloy,rad,width,z,.014,t-scale*.5,t+scale*.5)
 
+def overlay(batch,mat,path,z):
+    # Machine marks are flush inlays, not geometry with six invisible faces.
+    # Winding is fixed explicitly; back walls belong to the host plate.
+    if sum(x*v-y*u for (x,y),(u,v) in zip(path,path[1:]+path[:1])) < 0:
+        path=path[::-1]
+    batch.push(mat,[(x,y,z) for x,y in path],[tuple(range(len(path)))])
+
+def polar(a,r,x=0,y=0):
+    return x+r*cos(radians(a)),y+r*sin(radians(a))
+
+def socket(batch,point,z,r):
+    # Captive hexagonal well with six turned facets and a recessed cap.
+    x,y=point
+    n=6 if LOD<3 else 18
+    def disk(rad):return [polar(30+i*360/n,rad,x,y) for i in range(n)]
+    batch.plate(carbon,disk(r),z,.008)
+    batch.plate(alloy,disk(.75*r),z+.006,.009,.002 if LOD==3 else 0)
+    overlay(batch,carbon,[polar(i*60,.42*r,x,y) for i in range(6)],z+.011)
+
 def instrument(r):
+    # Six island caps interlock around a recessed inner race.
+    # Repeat the asymmetric cuts of the initial on the radial bearings.
     out=Batch('RotorA')
-    bright,accent,trim=ice,signal,foil
-    # Primary split bearing, photographic-aperture lugs, and 12-division Vernier ring.
-    out.arc(carbon,r,.117,-.01,.115,0,360,True)
-    out.arc(alloy,r-.067,.025,.015,.055)
-    if LOD:out.arc(trim,r+.057,.015,.048,.021)
+    out.arc(carbon,r-.026,.156,-.014,.138,bevel=LOD==3)
+    out.arc(alloy,r-.107,.022,.014,.079)
+    if LOD:out.arc(foil,r+.052,.013,.019,.029)
     for i in range(6):
         a=i*60+8
-        out.arc(alloy,r,.094,.064,.04,a+1,a+44,True)
-        out.arc(carbon,r,.064,.088,.024,a+3,a+43)
-        out.arc(bright,r-.014,.011,.104,.009,a+4,a+40)
-        out.arc(trim,r,.14,.055,.105,a+46,a+58,True)
-        out.arc(carbon,r,.073,.112,.015,a+48,a+56)
-        out.arc(accent,r,.029,.121,.011,a+50,a+54)
-        if LOD>=1:
-            out.arc(alloy,r+.01,.022,.101,.008,a+4,a+23)
-            for j in range(6 if LOD>=2 else 3):
-                t=a+25+j*2.5
-                out.arc(trim,r+.012,.018,.102,.012,t,t+1.1)
-    if LOD:engrave(out,r-.117,.053,(0,60,108,144)[LOD],accent,8)
+        out.arc(alloy,r-.022,.131,.065,.043,a+1,a+44,True)
+        out.arc(carbon,r-.018,.101,.082,.034,a+2,a+43)
+        out.arc(ice,r-.042,.014,.098,.009,a+3,a+42)
+        out.arc(foil,r+.011,.011,.102,.009,a+3,a+15)
+        if LOD:
+            out.arc(glass,r+.01,.022,.102,.008,a+16,a+40)
+            for j in range(8 if LOD>=2 else 4):
+                t=a+18+j*2.65
+                overlay(out,alloy if j%4 else ice,[polar(t,r-.003),polar(t+1,r-.003),
+                        polar(t+1.32,r+.027),polar(t+.32,r+.027)],.108)
+        # Crown-cut keystones. Wider than the race, black chrome stepped shoulder.
+        out.matrix=Matrix.Rotation(radians(a+52),3,'Z')
+        profile=[(-.159,-.155),(-.102,-.244),(.026,-.244),(.082,-.16),
+                 (.082,.152),(.022,.232),(-.093,.232),(-.159,.17)]
+        key=move(profile,1 if i%2==0 else .86,r,0)
+        out.plate(foil,key,.043,.188,.017 if LOD else 0)
+        out.plate(carbon,inset(key,.023),.136,.018,.005 if LOD>1 else 0)
+        out.plate(alloy,inset(key,.038),.145,.018)
+        if i%2==0:
+            # luminous split aperture follows the star of the monogram
+            diamond=[(-.114,0),(-.038,-.117),(.043,0),(-.038,.117)]
+            out.plate(carbon,move(diamond,1,r),.154,.016)
+            out.plate(signal,move(diamond,.55,r-.018),.163,.01)
+            if LOD:
+                for side in (-1,1):socket(out,(r-.038,side*.157),.155,.029)
+        else:
+            overlay(out,carbon,move([(-.092,-.104),(.018,-.084),(.018,.104),(-.092,.084)],1,r),.155)
+            overlay(out,ice,move([(-.056,-.071),(-.021,-.064),(-.021,.071),(-.056,.064)],1,r),.156)
+        out.matrix=Matrix.Identity(3)
+    # Inboard calibration flange: warm major indices and narrow silver ticks.
+    if LOD:
+        out.arc(carbon,r-.153,.061,.012,.044)
+        n=(0,72,120,180)[LOD]
+        per=n//12
+        for i in range(n):
+            t=i*360/n
+            major=i%per==0
+            lower=r-(.216 if major else .179 if i%2 else .16)
+            half=.42 if major else .134
+            overlay(out,signal if major else alloy,[polar(t-half,lower),polar(t+half,lower),
+                        polar(t+half,r-.121),polar(t-half,r-.121)],.036)
+            if major and LOD>1:
+                out.arc(foil,r-.176,.101,.019,.021,t-.8,t+.8)
+                overlay(out,signal,[polar(t-.7,r-.218),polar(t+.7,r-.218),polar(t,r-.245)],.037)
+    # Return springs, thermal breaks and a secondary datum for the reverse view.
+    if LOD:
+        for i in range(6):
+            a=i*60+8
+            out.arc(alloy,r-.027,.105,-.086,.025,a+2,a+42,LOD==3)
+            out.arc(carbon,r-.027,.069,-.10,.014,a+3,a+41)
+            out.arc(ice if i%2 else signal,r-.027,.019,-.108,.009,a+4,a+17)
+            if LOD>=2:
+                for dx in range(6):
+                    t=a+23+dx*2.78
+                    out.arc(foil,r-.027,.049,-.110,.009,t,t+1)
     out.commit()
+    # A second, oblique sapphire bearing, with a dark-backed optical filament.
     inner=Batch('RotorB')
     inner.matrix=Matrix.Rotation(radians(30),3,'Y')@Matrix.Rotation(radians(13),3,'X')
-    h=r-.28
-    inner.arc(carbon,h,.06,0,.085)
-    inner.arc(trim,h-.034,.014,.011,.045)
-    inner.arc(bright,h-.06,.011,.014,.014)
+    h=r-.33
+    inner.arc(carbon,h,.073,0,.086)
+    inner.arc(foil,h-.039,.012,.011,.045)
+    inner.arc(ice,h-.069,.01,.014,.014)
     for k in range(3):
         a=120*k+11
-        inner.arc(alloy,h,.074,.052,.045,a,a+87,True)
-        inner.arc(trim,h+.008,.018,.078,.013,a+3,a+71)
-        inner.arc(accent,h,.038,.061,.024,a+92,a+107)
+        inner.arc(alloy,h,.082,.046,.041,a,a+87,LOD>1)
+        inner.arc(foil,h+.013,.015,.071,.011,a+3,a+71)
+        inner.arc(signal,h,.036,.048,.018,a+92,a+107)
         if LOD:
-            for j in range(3):inner.arc(alloy,h,.087,.047,.06,a+111+j*3,a+112+j*3)
-    if LOD>=2:
+            for j in range(3):inner.arc(alloy,h,.095,.047,.06,a+111+j*3,a+112+j*3)
+        if LOD>1:
+            inner.arc(glass,h-.014,.014,.069,.009,a+3,a+71)
+    if LOD>=1:
         inner.matrix=Matrix.Rotation(radians(21),3,'Z')@Matrix.Rotation(radians(-39),3,'X')
-        inner.arc(trim,h+.08,.014,-.015,.015,0,360)
+        inner.arc(foil,h+.081,.012,-.016,.015,0,360)
         for k in range(4):
-            inner.arc(accent,h+.08,.022,-.015,.022,k*90+3,k*90+29)
+            inner.arc(signal,h+.081,.022,-.016,.022,k*90+3,k*90+29)
     inner.commit()
 
 def core():
+    # TEM 4.0: a restrained blue-violet alloy under a platinum facade.
+    global glass,foil
+    glass=lacquer('Indigo',(.037,.079,.29),.52,.176,(.018,.029,.185),.91)
+    foil=lacquer('SatinGold',(.92,.565,.245),.81,.228)
     instrument(2.21)
     sigil=Batch('Sigil')
     # The two asymmetric cuts reproduce the proportions of TEM's own wordmark.
@@ -230,23 +299,57 @@ def core():
     sigil.plate(foil,[(-.202,-1.28),(.15,-1.28),(.114,-1.39),(-.198,-1.39)],.077,.32,.019)
     sigil.plate(carbon,[(-.13,-1.293),(.084,-1.293),(.051,-1.373),(-.113,-1.373)],.254,.052,.01)
     sigil.plate(signal,[(-.075,-1.31),(.04,-1.31),(.031,-1.348),(-.083,-1.348)],.293,.025)
-    # Inset dial at the negative-space joint.
-    anchor=(-.013,.35)
-    for i,(r,m,w) in enumerate([(.169,carbon,.048),(.14,foil,.018),(.111,alloy,.038),(.086,ice,.011),(.048,glass,.06),(.029,ice,.056)]):
-        sigil.arc(m,r,w,.35+i*.014,.081,0,360,False,anchor)
     if LOD:
-        for side in [-1,1]:
-            for j in range(3):
-                x=(-1.1+j*.077) if side<0 else (.74+j*.061)
-                sigil.plate(carbon,move([(0,0),(.028,0),(.076,.097),(.047,.097)],x=x,y=.659),.381,.012)
+        # Split return channel on the rear of the stem; dark ceramic inlay.
+        sigil.plate(foil,[(-.155,.22),(.66,.22),(.063,-1.214),(-.098,-1.214)],-.298,.028,.008)
+        sigil.plate(carbon,[(-.122,.183),(.603,.183),(.039,-1.168),(-.071,-1.168)],-.310,.020,.007)
+        sigil.plate(ice,[(-.063,.135),(.483,.135),(.469,.099),(-.062,.099)],-.321,.009)
+        for i in range(5):
+            sigil.plate(alloy,move([(0,0),(.091,0),(.128,.099),(.039,.099)],x=.013+.058*i,y=-.64+.143*i),-.323,.028,.008)
+    # Shoulder jewel. Polished platinum iris, alternating violet facets,
+    # asymmetric specular field and emissive central stone.
+    anchor=(-.013,.35)
+    for i,(r,m,w) in enumerate([(.191,carbon,.057),(.172,foil,.022),(.143,alloy,.038),(.119,ice,.01)]):
+        sigil.arc(m,r,w,.354+i*.013,.078,0,360,False,anchor)
+    n=(12,16,24,32)[LOD]
+    for j in range(n):
+        t0,t1=j*360/n,(j+1)*360/n
+        def ring(t,r,z):return (*polar(t,r,*anchor),z)
+        sigil.push(glass if j%3 else alloy,[ring(t0,.117,.421),ring(t1,.117,.421),
+                ring(t1+6,.069,.482),ring(t0+6,.069,.482)],[(0,1,2,3)])
+    sigil.plate(ice,[polar(6+360*i/n,.069,*anchor) for i in range(n)],.476,.018)
+    if LOD:
+        for j in range(12):
+            t=j*30
+            overlay(sigil,signal if j%3==0 else carbon,
+                    [polar(t-2,.131,*anchor),polar(t+2,.131,*anchor),polar(t+2,.151,*anchor),polar(t-2,.151,*anchor)],.421)
+        for j in range(3):
+            sigil.plate(carbon,move([(0,0),(.028,0),(.076,.097),(.047,.097)],x=-1.1+j*.077,y=.659),.381,.012)
+        # TEM micro-engraving, custom monoline geometry (no fonts to download).
+        def stroke(x,y,u,v,w=.014):
+            d=math.hypot(u-x,v-y);nx,ny=(v-y)*w/d/2,(x-u)*w/d/2
+            overlay(sigil,carbon,[(x-nx,y-ny),(x+nx,y+ny),(u+nx,v+ny),(u-nx,v-ny)],.382)
+        for a,b,c,d in [(0,1,1,1),(.5,1,.5,0),(1.3,1,1.3,0),(1.3,1,2.2,1),(1.3,.5,2,.5),(1.3,0,2.2,0),
+                          (2.58,0,2.58,1),(2.58,1,3.14,.42),(3.14,.42,3.7,1),(3.7,1,3.7,0)]:
+            stroke(.49+.091*a,.7+.087*b,.49+.091*c,.7+.087*d)
         for j in range(5):
-            sigil.plate(foil if j else signal,move([(0,0),(.036,0),(.056,.035),(.02,.035)],x=.14+j*.071,y=.518),.346,.03)
+            sigil.plate(foil if j else signal,move([(0,0),(.036,0),(.056,.035),(.02,.035)],x=.197+j*.071,y=.515),.346,.03)
         for j in range(7):
             sigil.plate(alloy,move([(0,0),(.055,0),(.125,.25),(.068,.25)],x=-.755+j*.24,y=.6),-.299,.037)
-    # The small asymmetric star of the monogram doubles as a jewel.
-    star=[(0,.29),(.074,.069),(.304,0),(.073,-.061),(0,-.304),(-.072,-.075),(-.297,0),(-.072,.059)]
-    for i,m in enumerate([foil,signal]):
-        sigil.plate(m,move(star,1-i*.27,1.236,.922),.424+i*.042,.058,.014)
+        # Reinforced edge and alternating optical vents run down the stem.
+        for j in range(4):
+            q=-.21-j*.167
+            x=.212+(q+.21)*.415
+            overlay(sigil,foil,[(x,q),(x+.037,q),(x+.089,q+.124),(x+.052,q+.124)],.38)
+        if LOD>1:
+            for x,y in [(-.502,.725),(.344,.753),(-.075,.043),(.422,.082)]:
+                socket(sigil,(x,y),.383,.024)
+    # A faceted four-point cut (no flat sticker on the star).
+    star=[(0,.327),(.079,.069),(.328,0),(.073,-.061),(0,-.342),(-.072,-.075),(-.333,0),(-.072,.059)]
+    sigil.plate(foil,move(star,1,1.236,.922),.417,.073,.011)
+    crown=move(star,.83,1.236,.922)
+    for i,v in enumerate(crown):
+        sigil.push(signal if i%2==0 else foil,[(*crown[i-1],.455),(*v,.455),(1.236,.922,.571)],[(0,2,1)])
     sigil.commit()
 
 def aim(obj):
@@ -254,7 +357,7 @@ def aim(obj):
 
 def set_studio(scene,name):
     cam=link('Camera',bpy.data.cameras.new('Instrument studies'))
-    cam.location=({'core':(3.1,-11,1.85),'helix':(1,-10,.5),'lab':(1.65,-12,2.52)})[name]
+    cam.location=({'core':(-2.7,-11,.84),'helix':(1,-10,.5),'lab':(1.65,-12,2.52)})[name]
     aim(cam)
     cam.data.type='ORTHO'
     cam.data.ortho_scale={'core':4.86,'helix':6.87,'lab':5.2}[name]

@@ -1,97 +1,97 @@
 [
   {
     "file": "anyao-mid.glb",
-    "bytes": 336452,
+    "bytes": 470652,
     "primitives": 31,
-    "triangles": 6352,
+    "triangles": 9090,
     "materials": 8,
     "clips": 8
   },
   {
     "file": "yuanmo-mid.glb",
-    "bytes": 491404,
-    "primitives": 14,
-    "triangles": 8946,
+    "bytes": 607948,
+    "primitives": 15,
+    "triangles": 11050,
     "materials": 9,
     "clips": 2
   },
   {
     "file": "dafeiyu-mid.glb",
-    "bytes": 391756,
+    "bytes": 463224,
     "primitives": 14,
-    "triangles": 6922,
+    "triangles": 8364,
     "materials": 11,
     "clips": 2
   },
   {
     "file": "observatory-mid.glb",
-    "bytes": 423656,
-    "primitives": 16,
-    "triangles": 8300,
+    "bytes": 580024,
+    "primitives": 18,
+    "triangles": 11404,
     "materials": 8,
     "clips": 2
   },
   {
     "file": "anyao-low.glb",
-    "bytes": 276424,
+    "bytes": 305404,
     "primitives": 31,
-    "triangles": 5056,
+    "triangles": 5646,
     "materials": 8,
     "clips": 8
   },
   {
     "file": "yuanmo-low.glb",
-    "bytes": 416688,
-    "primitives": 13,
-    "triangles": 7778,
+    "bytes": 472312,
+    "primitives": 15,
+    "triangles": 8798,
     "materials": 9,
     "clips": 2
   },
   {
     "file": "dafeiyu-low.glb",
-    "bytes": 215496,
+    "bytes": 238160,
     "primitives": 14,
-    "triangles": 3710,
+    "triangles": 4130,
     "materials": 11,
     "clips": 2
   },
   {
     "file": "observatory-low.glb",
-    "bytes": 301572,
-    "primitives": 16,
-    "triangles": 5716,
+    "bytes": 377476,
+    "primitives": 18,
+    "triangles": 7188,
     "materials": 8,
     "clips": 2
   },
   {
     "file": "anyao-high.glb",
-    "bytes": 453404,
+    "bytes": 633776,
     "primitives": 31,
-    "triangles": 8880,
+    "triangles": 12594,
     "materials": 8,
     "clips": 8
   },
   {
     "file": "yuanmo-high.glb",
-    "bytes": 534992,
-    "primitives": 14,
-    "triangles": 9810,
+    "bytes": 662288,
+    "primitives": 15,
+    "triangles": 12106,
     "materials": 9,
     "clips": 2
   },
   {
     "file": "dafeiyu-high.glb",
-    "bytes": 641252,
+    "bytes": 752052,
     "primitives": 14,
-    "triangles": 11278,
+    "triangles": 13448,
     "materials": 11,
     "clips": 2
   },
   {
     "file": "observatory-high.glb",
-    "bytes": 569632,
-    "primitives": 16,
-    "triangles": 11396,
+    "bytes": 783032,
+    "primitives": 18,
+    "triangles": 15556,
     "materials": 8,
     "clips": 2
   }

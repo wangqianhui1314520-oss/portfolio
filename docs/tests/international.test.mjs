@@ -139,7 +139,7 @@ test('every generated page has reciprocal language metadata and existing local d
    assert.match(directory,/<div class="ribbon-filters" role="group" aria-label="[^"]+">/);
    // The same projects as a list, with real links, for scanning and for keyboard use.
    const views=[...directory.matchAll(/<button\b[^>]*\bdata-ribbon-view="(featured|grid|ribbon|list)"[^>]*\baria-pressed="(true|false)"/g)].map(match=>match[1]+':'+match[2]);
-   assert.deepEqual(views,['featured:true','grid:false','list:false','ribbon:false']);
+   assert.deepEqual(views,['featured:false','grid:true','list:false','ribbon:false']);
    const list=directory.match(/<section\b[^>]*\bdata-ribbon-list\b[^>]*>[\s\S]*?<\/section>/)?.[0];
    assert.ok(list&&/\bhidden\b/.test(list.slice(0,list.indexOf('>'))),'The list view exists and starts hidden.');
    const rows=[...list.matchAll(/<li\b[^>]*\bdata-project-id="([^"]+)"[^>]*>[\s\S]*?<\/li>/g)];
@@ -195,13 +195,13 @@ test('every generated page has reciprocal language metadata and existing local d
    assert.ok(nav,'The gallery must keep the shared main navigation.');
    assert.match(nav,/<button\b[^>]*\bdata-menu-toggle\b[^>]*\baria-expanded="false"[^>]*\baria-controls="ribbonMenu"/);
    assert.match(nav,new RegExp(`<a aria-current="page" href="/portfolio/${locale}/work/">`));
-   for(const destination of [`/portfolio/${locale}/about/"`,`/portfolio/${locale}/"`,`/portfolio/${locale}/about/#contact"`])assert.ok(nav.includes(destination),'Main navigation must reach '+destination);
+   for(const destination of [`/portfolio/${locale}/#about"`,`/portfolio/${locale}/#lab"`,`/portfolio/${locale}/#contact"`])assert.ok(nav.includes(destination),'Main navigation must reach '+destination);
    assert.match(nav,/<a\b[^>]*class="contact-nav"[^>]*\bdata-about-open\b/,'Contact opens the in-page contact panel.');
    const footer=directory.match(/<footer\b[^>]*class="ribbon-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
    assert.ok(footer.includes('mailto:')&&footer.includes('douyin.com'),'The footer keeps direct contact links.');
    const caseNav=readFileSync(resolve(output,locale+'/work/growth/index.html'),'utf8').match(/<nav\b[^>]*class="shell site-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
    assert.match(caseNav,/<button\b[^>]*\bdata-menu-toggle\b[^>]*\baria-controls="siteMenu"/,'Document pages fold the same navigation behind a menu button.');
-   assert.equal((caseNav.match(/<a\b/g)||[]).length,6,'Document pages show the wordmark and the same five destinations.');
+   assert.equal((caseNav.match(/<a\b/g)||[]).length,9,'Main navigation plus case close, previous and next.');
    const languageLink=directory.match(/<a\b[^>]*\bdata-language-switch\b[^>]*>/)?.[0];
    assert.ok(languageLink,'The gallery must retain a language switch.');
    assert.ok(languageLink.includes(`href="/portfolio/${locale==='en'?'zh':'en'}/work/"`));

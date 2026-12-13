@@ -1,0 +1,23 @@
+[
+  {
+    "model": "esp32-learn-low.glb",
+    "bytes": 321588,
+    "triangles": 5964,
+    "draws": 23,
+    "reimport": true
+  },
+  {
+    "model": "esp32-learn-mid.glb",
+    "bytes": 522376,
+    "triangles": 10152,
+    "draws": 25,
+    "reimport": true
+  },
+  {
+    "model": "esp32-learn-high.glb",
+    "bytes": 652884,
+    "triangles": 12904,
+    "draws": 25,
+    "reimport": true
+  }
+]

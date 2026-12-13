@@ -63,7 +63,7 @@ test('skip, Escape and reduced motion arrive at the same held welcome',()=>{
  const skipped=openingHarness();skipped.click('skipOpening');
  assert.equal(skipped.body.dataset.openingResult,'skipped');assert.equal(skipped.journey.state.step,'bridge');
  assert.equal(skipped.elements.get('expeditionUI').inert,false);
- const escaped=openingHarness();let stopped=false;
+ const escaped=openingHarness();escaped.click('startOpening');let stopped=false;
  escaped.emit('keydown',{key:'Escape',preventDefault(){},stopImmediatePropagation(){stopped=true;}});
  assert.equal(stopped,true);assert.equal(escaped.opening.active,false);assert.equal(escaped.journey.state.step,'bridge');
  const reduced=openingHarness({reduced:true});reduced.emit('tem:scene-ready');reduced.click('startOpening');
@@ -88,9 +88,17 @@ test('direct entry retains the current chapter announcement instead of announcin
  assert.equal(h.elements.get('statusAnnouncement').textContent,'02 / CREATIVE ATLAS');
 });
 
-test('cold keyboard and button skips request graphics while holding the same welcome',()=>{
+test('Escape on the portfolio never launches the opt-in universe',()=>{
+ const h=openingHarness();
+ h.emit('keydown',{key:'Escape',preventDefault(){assert.fail()},stopImmediatePropagation(){assert.fail()}});
+ assert.equal(h.body.dataset.opening,'waiting');
+ assert.equal(h.elements.get('openingLaunch').hidden,false);
+ assert.equal(h.events.filter(event=>event.type==='tem:opening-skip').length,0);
+});
+test('keyboard and button skips during cold launch always reach the same welcome',()=>{
  for(const shortcut of ['button','keyboard']){
   const h=openingHarness();
+  h.click('startOpening');
   if(shortcut==='button')h.click('skipOpening');
   else h.emit('keydown',{key:'Escape',preventDefault(){},stopImmediatePropagation(){}});
   assert.equal(h.events.filter(event=>event.type==='tem:opening-skip').length,1);

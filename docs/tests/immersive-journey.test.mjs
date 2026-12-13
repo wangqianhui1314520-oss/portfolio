@@ -56,3 +56,28 @@ test('scan and docking can be cancelled without revealing unopened content',()=>
  j.dispatch('select','ming');j.dispatch('dock');j.dispatch('back');assert.equal(j.state.step,'target');assert.equal(j.dispatch('open'),false);assert.equal(j.detail,undefined);assert.equal(j.visitedCount,0);
  j.dispatch('dock');j.dispatch('open');j.dispatch('map');j.dispatch('navigate','forge');j.dispatch('arrive');assert.equal(j.state.step,'signals');assert.equal(j.work.id,'ming');
 });
+
+
+test('direct atlas is atomic, preserves choice and covers all 14 works without the cinematic route',()=>{
+ const j=createJourney(works);
+ assert.equal(j.dispatch('explore','forge'),false);
+ assert.ok(j.dispatch('atlas'));assert.equal(j.state.step,'map');
+ assert.equal(j.dispatch('explore','invalid'),false);
+ assert.equal(j.dispatch('visit','ming'),false);
+ for (const sector of sectors){
+  assert.ok(j.dispatch('explore',sector.id));
+  assert.equal(j.state.step,'signals');assert.equal(j.busy,false);assert.ok(j.hasScanned(sector.id));
+  assert.equal(j.dispatch('explore',sector.id),false);
+  assert.equal(j.dispatch('visit','invalid'),false);
+  assert.ok(j.signals.length>0);
+  for (const w of j.signals){
+   assert.ok(j.dispatch('visit',w.id));assert.equal(j.state.step,'signals');
+   assert.ok(j.hasVisited(w.id));assert.equal(j.work.id,w.id);
+  }
+  const focused=j.work.id;
+  j.dispatch('back');assert.equal(j.state.step,'map');
+  j.dispatch('explore',sector.id);assert.equal(j.work.id,focused);
+  j.dispatch('map');
+ }
+ assert.equal(j.visitedCount,14);
+});

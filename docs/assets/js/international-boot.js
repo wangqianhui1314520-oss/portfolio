@@ -38,7 +38,7 @@ addEventListener('tem:opening-start',requestGraphics);
 addEventListener('tem:opening-skip',requestGraphics);
 addEventListener('tem:scene-ready',()=>{document.body.classList.remove('graphics-standby','scene-fallback');document.body.dataset.graphics='ready';});
 addEventListener('tem:scene-failed',()=>{document.body.classList.remove('graphics-standby');document.body.classList.add('scene-fallback');document.body.dataset.graphics='fallback';});
-const exploration=await import('./immersive-exploration.js?v=cinematic-v21.25');
+const exploration=await import('./immersive-exploration.js?v=tem4-1');
 // Reuse the exact session used by the scene's UI, even when its cache version changes.
 const {journey,navigate,subscribe}=exploration;
 const progressKey='tem-journey-progress';
@@ -58,7 +58,13 @@ function updateURL() {
   if(restoring||journey.busy)return;
   try{sessionStorage.setItem(progressKey,JSON.stringify(journey.progress));}catch{}
   const search=viewSearch(journey.state,exploration.currentChapter());
-  if(search!==location.search)history.pushState(null,'',location.pathname+search);
+  if(search===location.search)return;
+  const from=viewFromURL(location.href),state=journey.state;
+  // Chapter movement and ship focus are selections in one scene, not page visits.
+  const selection=(state.step==='captain'&&from.view==='captain')||
+    (state.step==='signals'&&from.view==='signals'&&from.sector===state.sector);
+  if(selection&&history.replaceState)history.replaceState(history.state,'',location.pathname+search);
+  else history.pushState(null,'',location.pathname+search);
 }
 subscribe(updateURL);addEventListener('tem:archive-chapter',updateURL);
 addEventListener('popstate',()=>{
@@ -111,6 +117,8 @@ try {
   }
 }catch{}
 for(const link of document.querySelectorAll('[data-language-switch]'))link.addEventListener('click',()=>{
+  // On the portfolio the native link owns section, filter and language.
+  if(!document.getElementById('openingLaunch')?.hidden)return;
   const search=viewSearch(journey.state,exploration.currentChapter()),target=new URL(link.href);
   target.search=search;
   const scroll=(document.getElementById('profilePanel')||document.querySelector('.surface-content'))?.scrollTop||0;

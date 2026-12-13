@@ -54,6 +54,8 @@ if (launch) {
   });
   addEventListener('keydown',event => {
     if (launch.hidden || event.key!=='Escape') return;
+    const settings=$('.t4-config');
+    if(settings?.open){settings.open=false;settings.querySelector('summary')?.focus({preventScroll:true});}
     // A keyboard dismissal on the portfolio must never launch the flight.
     if(nav.hasAttribute('data-open')) {showMenu(false);menu.focus({preventScroll:true});}
     event.stopImmediatePropagation();

@@ -1,0 +1,23 @@
+[
+  {
+    "model": "poetry-low.glb",
+    "bytes": 239796,
+    "triangles": 5231,
+    "draws": 19,
+    "reimport": true
+  },
+  {
+    "model": "poetry-mid.glb",
+    "bytes": 341932,
+    "triangles": 7499,
+    "draws": 19,
+    "reimport": true
+  },
+  {
+    "model": "poetry-high.glb",
+    "bytes": 446676,
+    "triangles": 9787,
+    "draws": 19,
+    "reimport": true
+  }
+]

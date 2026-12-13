@@ -7,6 +7,12 @@ body.reading-page .site-header,body.ribbon-page .ribbon-header{view-transition-n
 ::view-transition-new(root){animation:tem-page-in 220ms ease-out both}
 html[data-page-transition=return]::view-transition-new(root){animation-name:tem-page-return}
 html[data-page-transition=language]::view-transition-new(root){animation-name:tem-page-fade}
+html[data-project-direction]{--tem-step:26px}
+html[data-project-direction=prev]{--tem-step:-26px}
+html[data-page-transition=next]::view-transition-new(root){animation:tem-case-in 280ms cubic-bezier(.2,.68,.25,1) both}
+html[data-page-transition=next]::view-transition-old(root){animation:tem-case-out 190ms ease-out both}
+@keyframes tem-case-in{from{opacity:0;transform:translateX(var(--tem-step))}to{opacity:1;transform:none}}
+@keyframes tem-case-out{to{opacity:0;transform:translateX(calc(-1 * var(--tem-step)))}}
 ::view-transition-group(tem-site-header){animation:none}
 ::view-transition-old(tem-site-header),::view-transition-new(tem-site-header){animation:none;mix-blend-mode:normal}
 /* The archive and reading headers may occupy different widths. Never overlay both wordmarks. */

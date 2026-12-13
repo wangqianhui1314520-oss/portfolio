@@ -3,15 +3,18 @@
 <head>
   {{META}}
   <base href="{{BASE}}">
-  <link rel="preload" as="image" href="assets/models/tem3/core.webp" imagesrcset="assets/models/tem3/core-mobile.webp 518w, assets/models/tem3/core.webp 960w" imagesizes="(max-width:740px) 83vw, 48vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/models/tem3/core.webp" imagesrcset="assets/models/tem3/core-mobile.webp?v=4 518w, assets/models/tem3/core.webp?v=4 960w" imagesizes="(max-width:760px) 45vw, 23vw" fetchpriority="high">
   <style data-critical>{{HELIX_CSS}}</style>
   <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v={{ASSET_VERSION}}&amp;design={{SKIN_HASH}}" media="print" data-immersive-style-bundle onload="this.onload=null;this.media='all'">
-  <noscript><style>body{overflow:auto}.no-script{padding:3rem 8%;color:#fff}.no-script a{color:#ffcb97;display:block;margin:1em 0}</style></noscript>
-  <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.161.0/build/three.module.js"}}</script>
+  <noscript><style>
+    #openingLaunch :is(button,.t4-config,.t4-layout,.t4-filters,.t4-drag,#lab),#space,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}
+    #openingLaunch .t4-head h2{margin-bottom:12px}
+  </style></noscript>
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.161.0/build/three.module.js","./assets/js/immersive-journey.js?v=cinematic-v21.25":"./assets/js/immersive-journey.js?v=tem4-1","./assets/js/immersive-spatial.js?v=cinematic-v21.25":"./assets/js/immersive-spatial.js?v=tem4-1","./assets/js/immersive-intro.js?v=cinematic-v21.25":"./assets/js/immersive-intro.js?v=tem4-1","./assets/js/immersive-navigation.js?v=cinematic-v21.25":"./assets/js/immersive-navigation.js?v=tem4-1"}}</script>
   {{HELIX_HEAD}}
 </head>
 <body class="expedition graphics-standby" data-step="bridge" data-opening="loading">
-  <a class="global-skip" href="{{WORK}}">直接浏览作品 →</a>
+  <a class="global-skip" data-jump="works" href="{{HOME}}#works">直接浏览作品 →</a>
   <a class="global-language flight-language" data-language-switch href="{{OTHER}}" hreflang="{{OTHER_LANG}}" lang="{{OTHER_LANG}}">{{OTHER_LABEL}}</a>
   <div class="launch-backdrop" aria-hidden="true"></div>
   <canvas id="space" aria-hidden="true"></canvas>
@@ -28,28 +31,31 @@
   <section id="openingLaunch" class="opening-launch" aria-labelledby="launchTitle">
     <header class="au-nav">
       <div class="au-wrap au-bar">
-        <a class="au-brand" href="{{HOME}}" aria-label="Tem 首页">
+        <a class="au-brand" data-jump="top" href="{{HOME}}" aria-label="Tem 首页">
           <svg viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M2 5 43 5 36 12H4ZM11 16H22L28 12H34L24 36H19L19 21Z"/><path fill="var(--sun)" d="M41 0 42.6 4.2 47 6 42.6 7.8 41 12 39.3 7.8 35 6 39.3 4.2Z"/></svg>
           <span>TEM</span>
         </a>
         <nav class="au-main-nav" id="auSections" aria-label="主导航">
-          <a href="{{HOME}}" aria-current="page">首页</a>
-          <button type="button" id="t3-mode">[[全景|Panoramas]]</button>
-          <a href="{{WORK}}">作品集</a>
-          <a href="{{ABOUT}}">关于我</a>
-          <a href="{{BASE}}talk/coscon26.html" hreflang="zh-CN"><span>公开演讲</span><span aria-hidden="true">↗</span></a>
-          <a href="{{ABOUT}}#contact" class="au-mobile-contact">联系我</a>
+          <a href="{{HOME}}#works" data-jump="works">[[作品|Work]]</a>
+          <a href="{{HOME}}#lab" data-jump="lab">[[实验室|Lab]]</a>
+          <a href="{{HOME}}#about" data-jump="about">[[关于我|About]]</a>
+          <a href="{{HOME}}#contact" data-jump="contact" class="au-mobile-contact">[[联系我|Contact]]</a>
         </nav>
         <div class="au-tools">
+          <details class="t4-config"><summary aria-label="[[体验设置|Settings]]" title="[[体验设置|Settings]]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></summary>
+          <div><label>[[三维画质|3D quality]] <select id="t3-quality">
+            <option value="auto">[[自动|Auto]]</option><option value="ultra">Ultra</option><option value="high">High</option><option value="medium">Medium</option><option value="lite">[[轻量|Lite]]</option>
+          </select></label><label>[[减少动态|Reduce motion]] <input type="checkbox" id="t4-reduce"></label></div></details>
           <button class="au-sound" type="button" aria-pressed="false" aria-label="环境音" data-ambient hidden><i></i><i></i><i></i><i></i><i></i></button>
           <a class="global-language" data-language-switch href="{{OTHER}}" hreflang="{{OTHER_LANG}}" lang="{{OTHER_LANG}}" aria-label="{{OTHER_LABEL}}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>{{SHORT_LANG}}</a>
-          <a class="au-contact" href="{{ABOUT}}#contact"><span>联系我</span><span aria-hidden="true">↗</span></a>
+          <a class="au-contact" href="{{HOME}}#contact" data-jump="contact"><span>联系我</span><span aria-hidden="true">↗</span></a>
           <button type="button" class="au-menu" aria-controls="auSections" aria-expanded="false" aria-label="导航菜单"><i></i><i></i></button>
         </div>
       </div>
     </header>
     {{HELIX}}
     <div id="t3-classic" hidden>
+      <button id="t4-back" type="button">← [[返回实验室|Back to lab]]</button>
     <section class="au-hero" aria-labelledby="classicTitle" data-scene="gate">
       <div class="au-world" aria-hidden="true">
         <img class="au-landscape is-live" src="assets/images/aurora-gate.webp" width="1924" height="818" alt="" loading="lazy">
@@ -80,10 +86,10 @@
     </section>
     {{ORBITAL_DECK}}
     </div>
-    <footer class="au-wrap au-end">
+    <footer id="contact" class="au-wrap au-end t4-block" tabindex="-1">
       <div class="au-end-route"><span class="au-end-label"><i></i> TEM / CONTACT</span><h2>一起创造点什么。</h2></div>
       <div><a href="mailto:{{MAIL}}" class="au-mail">{{MAIL}} <span aria-hidden="true">↗</span></a><button data-copy type="button" aria-label="复制邮箱" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg></button><span data-copy-status role="status"></span></div>
-      <div class="au-end-bottom"><span>© 2026 TEM <i></i> WANG QIANHUI</span><a href="{{ABOUT}}#experience">履历与荣誉 ↗</a><button type="button" data-top hidden>返回顶部 ↑</button></div>
+      <div class="au-end-bottom">{{SOCIAL}}<span>© 2026 TEM <i></i> WANG QIANHUI</span><a href="{{ABOUT}}#experience">履历与荣誉 ↗</a><button type="button" data-top hidden>返回顶部 ↑</button></div>
     </footer>
   </section>
   <div class="opening-caption" aria-live="polite"><span>TEM—01 / ORBITAL EXPLORER</span><p id="openingStatus">正在连接创作宇宙</p></div>
@@ -94,9 +100,8 @@
   <div id="statusAnnouncement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <nav class="journey-dock" aria-label="航行控制"><button type="button" data-action="back" class="nav-button" id="backButton" hidden>← 返回</button><div class="stage-line"><span id="stageLabel">01 / 我是 TEM</span><i></i><span id="sectorLabel">THE WORLDS WITHIN</span></div><button type="button" data-action="map" class="nav-button" id="mapButton" hidden>返回航行星图 ↗</button></nav>
   <div class="flight-readout" aria-hidden="true"><span>EXPLORATION LOG</span><b id="visitedCount">00</b></div>
-  <noscript><style>.opening-launch,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}.no-script{inset:18% 8%;overflow:auto;max-width:700px;margin:auto}.no-script a{font-size:18px}</style><main class="no-script"><h1>Tem</h1><p>游戏与 AI 产品策划<br>原型开发 · 硬件实现</p><a href="{{WORK}}">查看全部作品 ↗</a><a href="{{ABOUT}}">关于我 ↗</a><a href="{{POETRY}}">阅读诗集 ↗</a><a href="{{BASE}}talk/coscon26.html" hreflang="zh-CN">公开演讲 ↗</a></main></noscript>
   <script type="module" src="assets/js/orbital-deck.js?v={{ASSET_VERSION}}&amp;design={{DECK_HASH}}" async></script>
   <script defer src="assets/js/data.js?v={{ASSET_VERSION}}"></script>
-  <script type="module" src="assets/js/international-boot.js?v={{ASSET_VERSION}}"></script>
+  <script type="module" src="assets/js/international-boot.js?v={{ASSET_VERSION}}&amp;design={{BOOT_HASH}}"></script>
 </body>
 </html>

@@ -238,7 +238,19 @@ export function createSpatialWorld({scene,camera,interaction}){
  subscribe(setState);setState();layout();
  function projectLabels(){
    const viewportW=innerWidth,viewportH=innerHeight;
+   // Keep narrow or short viewports operable even when a projected label
+   // would be behind the planet. The compact dock still drives 3D hover.
+   if(viewportW<=1000||viewportH<=650){
+     for(const el of labelElements){
+       if(el.dataset.compactDock)continue;
+       el.dataset.compactDock='true';el.inert=false;
+       el.style.visibility='';el.style.pointerEvents='';el.style.transform='';
+       delete el.dataset.worldMounted;el.style.width='';el.style.height='';
+     }
+     return;
+   }
    for(const el of labelElements){
+    if(el.dataset.compactDock)delete el.dataset.compactDock;
     const id=el.dataset.worldAnchor;let object,offset;
     if(step==='map'){object=mapModels.find(m=>m.userData.sector===id);offset=new THREE.Vector3();}
     else {object=facilities.get(id)?.assembly;offset=new THREE.Vector3(0,-3.3,3);}
@@ -288,7 +300,12 @@ export function createSpatialWorld({scene,camera,interaction}){
  addEventListener('pointerup',e=>{
    if(!pointerDown)return;pointerDown=null;if(drag>8||e.target.closest(blockedUI)||!interactive())return;
    pointerPosition.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);cast();const hit=pick();
-   if(hit){if(step==='map')dispatchEvent(new CustomEvent('tem:atlas-choice',{detail:{id:hit.id}}));else navigate('select',hit.id);dispatchEvent(new CustomEvent('tem:ping',{detail:{source:'ship'}}));return;}
+   if(hit){
+     // Picking geometry and activating its accessible label share the same destination.
+     const choice=step==='map'?'tem:atlas-choice':'tem:project-choice';
+     dispatchEvent(new CustomEvent(choice,{detail:{id:hit.id}}));
+     return;
+   }
    const point=probePoint();if(point&&performance.now()-lastProbe>450){lastProbe=performance.now();response().probe(point);probeUntil=performance.now()+2600;dispatchEvent(new CustomEvent('tem:ping',{detail:{source:'probe'}}));}
  });
  addEventListener('tem:hover',e=>{labelHovered=e.detail.id||null;});

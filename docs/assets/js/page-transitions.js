@@ -138,13 +138,24 @@ export function initializePageTransitions() {
     if (motion.matches || !route) {transition.skipTransition(); return;}
     document.documentElement.dataset.pageTransition = route.kind;
     const current = page();
+    // Next/previous replaces the detail history entry. Return to the card
+    // that started the visit, not whichever project was viewed last.
+    if (incoming && current?.kind === 'archive' && route.kind === 'return') {
+      const saved = savedContext(current.locale);
+      if (saved?.activeCase === pageRoute(fromURL, location.href)?.url.pathname &&
+          saved?.href === location.pathname + location.search + location.hash) route.project = saved.project;
+    }
+    if (incoming && route.kind === 'next') {
+      const next = document.querySelector('[data-case-step="next"]');
+      document.documentElement.dataset.projectDirection = next?.pathname === pageRoute(fromURL, location.href)?.url.pathname ? 'prev' : 'next';
+    }
     const shared = route.project && (current?.kind === 'archive' ? archiveMedia(route.project) : visualMedia(document.querySelector('.case-evidence-frame')));
     const target = visible(shared) ? shared : null;
     const oldName = target?.style.viewTransitionName || '';
     if (target) target.style.viewTransitionName = 'tem-project-media';
     let cleared = false;
     const clearName = () => {if (target) target.style.viewTransitionName = oldName;};
-    const clear = () => {if (cleared) return; cleared = true; clearName(); delete document.documentElement.dataset.pageTransition;};
+    const clear = () => {if (cleared) return; cleared = true; clearName(); delete document.documentElement.dataset.pageTransition; delete document.documentElement.dataset.projectDirection;};
     cancelTransition = clear;
     // Outbound names must survive the old snapshot. Inbound names may clear once new snapshots exist.
     if (incoming) Promise.resolve(transition.ready).then(() => {

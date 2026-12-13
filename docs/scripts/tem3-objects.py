@@ -144,10 +144,17 @@ def digit(node,mat,num,x,y,z,size=.15):
         if name in ['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'][num]:
             box(node,mat,(x+u*size,y+v*size,z),(w*size,h*size,.005))
 
+def decal(node,mat,pos,w,d,a=0):
+    # Thin inlay on a flat, upward-facing panel. No hidden prism faces.
+    x,y,z=pos
+    c,s=cos(a),sin(a)
+    add(node,mat,[(x+w*u*c-d*v*s,y+w*u*s+d*v*c,z)
+        for u,v in ((-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5))],[(0,1,2,3)])
+
 def anyao(base):
     ivory=material('Ceramic · pearl','eeeae1',.04,.34)
-    mint=material('Inset · eucalyptus','80c9b7',.13)
-    pearl=material('Hinge · warm silver','bcbfb4',.43)
+    mint=material('Inset · celadon','c9d9cb',.13)
+    pearl=material('Hinge · warm silver','a3aca5',.49,.27)
     dark=material('Screen · obsidian','090f15',.08,.13)
     graphite=material('Legends','535b56',.09)
     white=material('LCD','e4feff',0,.24,1.05)
@@ -175,6 +182,28 @@ def anyao(base):
     box(control,ivory,(0,-.65,.518),(.415,.2,.055),rad=.093,b=.016)
     box(control,dark,(-.645,0,-.019),(.022,.25,.096),b=.009)
     box(control,pearl,(-.657,0,-.019),(.012,.152,.019))
+    # Flush dark glass, crisp battery indicator, discharge key, charging socket.
+    for sign in (-1,1):
+        beam(control,pearl,(-.655,sign*.123,-.054),(-.655,sign*.123,.016),.022,8)
+        decal(control,white,(.228,.65+sign*.046,.531),.196,.01)
+        decal(control,white,(.228+sign*.096,.65,.531),.009,.096)
+    decal(control,white,(.338,.65,.531),.015,.041)
+    if level:
+        # Dual-durometer corner caps and the four underside pads.
+        for corner in (-1,1):
+            for side in (-1,1):
+                x=corner*2.39; y=side*.785
+                box(base,pearl,(x,y,-.469),(.281,.196,.037),rad=.064,b=.009)
+                box(base,pearl,(x,side*1.032,-.331),(.268,.047,.232),rad=.021,b=.009)
+                if level==2:
+                    disc(base,mint,(x,y,-.491),.064,.014,12,.003)
+        for side in (-1,1):
+            box(control,pearl,(-.634,side*.61,.366),(.077,.351,.157),rad=.028,b=.015)
+            box(control,pearl,(.188,side*1.012,.356),(.298,.055,.132),rad=.02,b=.011)
+        # Peripheral clearances between the detachable timer and its recess.
+        box(base,pearl,(-2.02,0,-.145),(1.181,1.801,.016),rad=.18)
+        for j in (-1,0,1):
+            disc(base,mint,(-2.23+.213*j,0,-.13),.062,.016,10,0)
     for x in [-2.22,2.25]:
         for y in [-1,1]:
             box(base,pearl,(x,y,-.335),(.378,.101,.204),rad=.042,b=.019)
@@ -183,6 +212,8 @@ def anyao(base):
     box(tray,ivory,(.66,0,-.143),(3.97,2.01,.22),rad=.157,b=.044)
     for yy in [-.945,.945]:
         box(tray,ivory,(.66,yy,.139),(3.97,.118,.557),rad=.057,b=.024)
+    box(tray,pearl,(.66,-1.012,.355),(.73,.073,.111),rad=.034,b=.012)
+    box(tray,ivory,(.66,-1.055,.355),(.551,.022,.05),rad=.011,b=.008)
     for i in range(5):
         xx=-1.268+.963*i
         box(tray,ivory,(xx,0,.139),(.096,1.875,.562),rad=.042,b=.016)
@@ -198,6 +229,16 @@ def anyao(base):
         inner.rotation_euler.x=pi
         digit(inner,graphite,i+1,-.044 if i==0 else 0,0,0,.108)
         beam(tray,pearl,(x-.318,.866,.417),(x+.318,.866,.417),.03,10)
+        for side in (-1,1):
+            hx=x+side*.312
+            beam(tray,ivory,(hx-.077,.864,.437),(hx+.077,.864,.437),.049,8)
+        if level:
+            # Recess beneath the catch, thin pressure lip and gasket reveal.
+            box(tray,pearl,(x,-1.007,.374),(.314,.02,.05),rad=.009)
+            box(tray,ivory,(x,-1.018,.351),(.232,.015,.026))
+            box(flap,pearl,(0,-.893,-.044),(.796,1.625,.009),rad=.081)
+            box(flap,ivory,(0,-.893,-.05),(.756,1.585,.01),rad=.067)
+            inner.location.z=-.056
         if i==1:
             for xx,yy in [(x-.112,.289),(x+.093,-.21)]:
                 disc(tray,beige,(xx,yy,.038),.128,.104,0,.023)
@@ -211,6 +252,14 @@ def anyao(base):
     for x in [-1.59,1.59]:
         beam(lid,pearl,(x-.168,0,0),(x+.168,0,0),.056,12)
         box(lid,pearl,(x,-1.932,.152),(.36,.115,.193),rad=.037,b=.021)
+    for i in (-1,0,1):
+        box(lid,pearl,(i*.971,-1.812,.011),(.034,.093,.087),rad=.012,b=.006)
+    if level:
+        for side in (-1,1):
+            for j in (-1,1):
+                box(lid,pearl,(side*1.996,-.94+j*.685,.136),(.066,.263,.167),rad=.017,b=.017)
+        # Ceramic face on the reverse of the travel cover as seen when closed.
+        box(lid,ivory,(0,-.937,.238),(3.929,1.918,.064),rad=.16,b=.02)
     animate(lid,'rotation_euler',0,[(1,0),(40,-1.935),(150,-1.935),(190,0)])
     animate(control,'location',0,[(1,-2.02),(80,-2.02),(104,-2.64),(139,-2.02)])
     animate(tray,'location',2,[(1,0),(80,0),(104,.485),(139,0)])
@@ -235,6 +284,19 @@ def yuanmo(base):
     box(base,wood,(0,0,-.174),(5.6,3.9,.11),rad=.15,b=.03)
     box(base,brass,(0,0,-.108),(5.49,3.8,.076),rad=.14,b=.017)
     box(base,water,(0,0,-.075),(5.37,3.69,.055),rad=.13,b=.014)
+    # Pierced corner guards, inset medallions and board-edge subdivisions.
+    for x in (-2.495,2.495):
+        for y in (-1.631,1.631):
+            disc(base,wood,(x,y,-.02),.143,.068,8,.012,pi/8)
+            disc(base,brass,(x,y,.022),.119,.024,8,.008,pi/8)
+            disc(base,slate,(x,y,.043),.077,.02,8,.006,pi/8)
+            crystal(base,flame,(x,y,.064),.039,4,.82)
+    for side in (-1,1):
+        for i in range(-15,16):
+            decal(base,gold if i%3==0 else brass,(i*.143,side*1.751,-.04),.022,.128 if i%3==0 else .045)
+        if level:
+            for i in range(-9,10):
+                decal(base,brass,(side*2.59,i*.145,-.04),.119 if i%3==0 else .052,.018)
     for i in range(-7,8):
         box(base,brass,(.322*i,0,-.044),(.008,3.49,.005))
     for j in range(-5,6):
@@ -246,6 +308,13 @@ def yuanmo(base):
             h=.105+rng.random()**2*.285
             disc(base,slate,(x,y,h*.5-.042),.277,h,6,.019)
             disc(base,jade if (i+j)%3 else brass,(x,y,h-.035),.257,.029,6,.013)
+            if level and h<.226 and (i-j)%3==1:
+                # Luminous settlements nested in the terraced river valley.
+                for sock in (-1,1):
+                    sx=x+sock*.091
+                    box(base,wood,(sx,y,h+.04),(.119,.157,.121))
+                    disc(base,slate,(sx,y,h+.133),.134,.076,4,0,pi*.25,.064)
+                    box(base,flame,(sx,y-.079,h+.034),(.051,.01,.053))
             if h>.303 and level:
                 crystal(base,slate,(x,y,h),.125,6,1.5)
                 crystal(base,brass,(x,y,h+.136),.051,6,1.46)
@@ -268,6 +337,21 @@ def yuanmo(base):
                 for sign2 in (-1,1):
                     beam(deck,gold,(r*.5*sign,r*.5*sign2,z+.296),(r*.98*sign,r*.98*sign2,z+.161),.018,5)
                     beam(deck,brass,(r*.6*sign,r*.6*sign2,z-.117),(r*.6*sign,r*.6*sign2,z+.14),.032,6)
+        # Upturned corners: a continuous four-sided eave with a narrow gilt lip.
+        div=(3,5,9)[level]
+        for side in range(4):
+            a=side*pi/2
+            def eave(rad,t,high):
+                q=rad*(1+.07*t*t)
+                return (q*cos(a)-q*t*sin(a),q*sin(a)+q*t*cos(a),z+high+.091*t**4)
+            for j in range(div):
+                t=j*2/div-1; u=t+2/div
+                faces=[(0,1,2,3),(3,2,1,0)]
+                add(deck,slate,[eave(.999*r,t,.146),eave(.999*r,u,.146),eave(.70*r,u,.229),eave(.70*r,t,.229)],faces)
+                add(deck,gold,[eave(.999*r,t,.146),eave(.999*r,u,.146),eave(.999*r,u,.116),eave(.999*r,t,.116)],faces)
+            if level:
+                tip=Vector(eave(.996*r,1,.146))
+                crystal(deck,flame,tip+Vector((0,0,-.089)),.036,5,1.43)
     disc(deck,brass,(0,0,1.73),.084,.23,8,0,0,.022)
     crystal(deck,flame,(0,0,1.874),.056)
     for i,(x,y,flag) in enumerate([(-1.92,-.71,red),(-1.31,1.16,blue),(1.71,.71,gold),(1.21,-1.15,jade)]):
@@ -334,6 +418,34 @@ def dafeiyu(base):
             cloud.append(v)
             if j%6==0:
                 beam(layer,ice,v,at(2.084,a+j*.008),.004,3)
+        # A stream from each luminous hub to its neighbour. Construct strips
+        # rather than individual struts; preserve each node and its spin axis.
+        n=(10,18,28)[level]
+        rail=[]
+        for j in range(n+1):
+            t=j/n; phi=a+tau*t/7
+            radius=1.348-.391*sin(pi*t)
+            h=.54*sin(phi*3)+.28*sin(t*tau)
+            rail.append([at(radius+d,phi,h) for d in (-.009,.009)])
+        for j in range(n):
+            add(layer,group,rail[j]+rail[j+1],[(0,1,3,2),(2,3,1,0)])
+        if level:
+            ring(layer,group,.198,center.z,.011,.016,(0,12,18)[level],center.x,center.y)
+            crystal(layer,gem,center+Vector((0,0,.159)),.034)
+        if level==2:
+            # Small branching facets that are visible as the layer unfolds.
+            for sign in (-1,1):
+                point=Vector(at(1.48,a+sign*.079,center.z-.112))
+                beam(layer,group,center,point,.008,3)
+                crystal(layer,group,point,.048)
+    # Mobile-friendly lathed gimbal keys, alternating optical index marks.
+    for i in range(7):
+        a=tau*(i+.5)/7
+        box(gimbal,dark,at(2.244,a,.015),(.219,.097,.095),a,b=.018)
+        box(gimbal,gold,at(2.248,a,.065),(.157,.033,.013),a)
+        if level:
+            for side in (-1,1):
+                box(gimbal,gem,at(2.159,a+side*.038,.027),(.107,.017,.018),a)
     animate(gimbal,'rotation_euler',2,[(1,0),(192,-tau)])
     animate(layer,'rotation_euler',2,[(1,0),(192,tau)])
     animate(layer,'scale',2,[(1,1),(96,1.82),(192,1)])
@@ -373,6 +485,34 @@ def observatory(base):
         box(halo,dark,at(1.94,a,.031),(.527,.39,.458),a,b=.069)
         box(halo,paint,at(2.04,a,.041),(.234,.391,.46),a,b=.041)
         box(halo,warm,at(2.208,a,.031),(.012,.236,.095),a)
+        # Four radial observatory heads: gold annulus, polarising glass,
+        # split overhangs and running lights on the dock trim.
+        box(halo,ti,at(2.05,a,.279),(.338,.286,.081),a,b=.015)
+        box(halo,dark,at(2.05,a,.322),(.244,.197,.024),a)
+        box(halo,glass,at(2.05,a,.336),(.174,.038,.01),a)
+        for sign in (-1,1):
+            box(halo,gold,at(2.05,a+.085*sign,.289),(.298,.031,.048),a)
+    # Staggered beacon towers sit just below the radial wing pivots.
+    for i in range(8):
+        a=tau*i/8+.19
+        p=at(1.75,a,.249)
+        disc(halo,ti,p,.103,.086,8,.012)
+        disc(halo,dark,at(1.75,a,.309),.082,.057,8,0,0,.062)
+        disc(halo,glass if i%2 else warm,at(1.75,a,.347),.052,.033,8,0)
+        if level:
+            # Two diagonal trusses close the triangular load bay.
+            for sign in (-1,1):
+                beam(halo,ti,at(.574,a-.19,.036),at(1.574,a-.19+sign*.18,-.062),.023,5)
+    if level:
+        for i in range(32):
+            a=tau*i/32
+            if i%4==0:continue
+            for sign in (-1,1):
+                decal(halo,glass if i%4==2 else warm,at(1.768,a+sign*.024,.26),.081,.025,a)
+            if level==2:
+                # The outer windows carry slim sill plates and handrails.
+                box(halo,dark,at(1.962,a,.173),(.049,.251,.022),a)
+                beam(halo,ti,at(1.913,a-.042,.283),at(1.913,a+.042,.283),.011,4)
     # Articulated photovoltaic wings above the spin deck.
     for s in (-1,1):
         box(solar,ti,(s*1.558,0,.443),(2.739,.096,.118),b=.021)
@@ -384,6 +524,17 @@ def observatory(base):
                 box(solar,ti,(x+j*.185,y,.509),(.011,1.196,.013))
             for j in range(-3,4):
                 box(solar,paint,(x,y+j*.161,.511),(1.059,.009,.013))
+            # Alternating dielectric strips make the cell matrix read as
+            # photovoltaic glass even in the static front elevation.
+            for j in range(-2,3):
+                for k in range(-3,3):
+                    if (j+k)%2==0:
+                        decal(solar,dark,(x+j*.185+.091,y+k*.161+.08,.506),.16,.141)
+            if level:
+                for sign in (-1,1):
+                    box(solar,ti,(x+sign*.487,y+t*.614,.478),(.129,.078,.109),b=.014)
+                    box(solar,paint,(x+sign*.487,y+t*.614,.539),(.087,.04,.017))
+                    beam(solar,dark,(x+sign*.486,y-t*.538,.402),(x-sign*.486,y+t*.538,.402),.027,4)
             for ox in [-.51,.51]:
                 beam(solar,gold,(x+ox,0,.467),(x+ox,y,.467),.038,6)
     for i,(z,r,h,m) in enumerate([(-.44,.25,.44,ti),(-.24,.436,.211,gold),(-.08,.568,.197,paint),(.039,.544,.068,dark),(.138,.634,.091,ti),(.218,.606,.05,glass),(.317,.552,.13,paint),(.488,.388,.339,ti),(.603,.427,.074,gold),(.713,.291,.14,dark),(.839,.483,.112,paint)]):
@@ -395,6 +546,19 @@ def observatory(base):
     for i in range(3):
         beam(base,ti,at(.49,tau*i/3,1.151),(0,0,1.423),.019,5)
     disc(base,paint,(0,0,1.413),.098,.11)
+    # Feed optics, alignment pins and a segmented carbon plinth.
+    disc(base,dark,(0,0,1.489),.071,.058,8,.008)
+    disc(base,warm,(0,0,1.528),.042,.035,8,.008)
+    if level:
+        ring(base,glass,.453,1.139,.019,.01,n=36)
+        ring(base,gold,.399,.516,.025,.033,n=36)
+        for i in range(12):
+            a=tau*i/12
+            box(base,dark,at(.554,a,.316),(.016,.196,.092),a)
+            box(base,glass if i%3 else warm,at(.564,a,.316),(.016,.123,.039),a)
+            if level==2:
+                beam(base,ti,at(.224,a,.907),at(.502,a,1.096),.018,4)
+                box(base,ti,at(.4,a,.673),(.068,.138,.081),a,b=.009)
     animate(halo,'rotation_euler',2,[(1,0),(192,tau)])
     animate(solar,'rotation_euler',0,[(1,0),(96,.57),(192,0)])
 
@@ -424,6 +588,7 @@ def build(make,quality):
     return dict(file=dst.name,bytes=len(f), primitives=len(pr),triangles=sum(j['accessors'][p['indices']]['count']//3 for p in pr), materials=len(j['materials']), clips=len(j.get('animations',[])))
 
 if __name__ == '__main__':
+    if not bpy.app.background:raise RuntimeError('Start in an independent Blender background process')
     report=[build(make,q) for q in ('mid','low','high') for make in (anyao,yuanmo,dafeiyu,observatory)]
     (SRC/'manifest.json').write_text(json.dumps(report,indent=2),encoding='utf8')
     print('Completed:',report)

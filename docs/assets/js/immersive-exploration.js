@@ -25,7 +25,17 @@ function setGrain(){document.body.dataset.grain=grainEnabled?'on':'off';grainTog
 grainToggle.addEventListener('click',()=>{grainEnabled=!grainEnabled;setGrain();try{localStorage.setItem('tem-film-grain',grainEnabled?'on':'off');}catch{}});setGrain();
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const workRole=work=>work.contribution?.role||work.role;
-const browseURL=()=>localePath(currentLocale(),'work/',window.TEM_BASE_PATH||'/');
+const lang=(zh,en)=>currentLocale()==='en'?en:zh;
+const homeURL=()=>localePath(currentLocale(),'',window.TEM_BASE_PATH||'/');
+const browseURL=()=>homeURL()+'#works';
+const caseURL=id=>projectPath(currentLocale(),id,window.TEM_BASE_PATH||'/');
+// Reuse the brand position at all breakpoints. Never send Escape to an
+// intermediate welcome screen on a direct atlas visit.
+const leave=document.createElement('a');
+leave.className='brand flight-exit';
+leave.href=homeURL()+'#lab';
+leave.textContent=lang('← 返回实验室','← Back to lab');
+document.querySelector('.bridge-header .brand')?.replaceWith?.(leave);
 const pad=value=>String(value).padStart(2,'0');
 const sector=()=>sectors.find(item=>item.id===journey.state.sector);
 const action=(name,text,value='')=>`<button class="primary" type="button" data-action="${name}" data-value="${esc(value)}">${text}<span>↗</span></button>`;
@@ -37,37 +47,79 @@ function detail(work){
   if(work.collection==='poetry')return screen(esc(work.title),'ECHO / ORIGINAL POETRY',`<div class="surface-content poetry-work"><p>${esc(data.poetry.description)}</p><small>${esc(data.poetry.totalLabel)}</small><button class="content-button" type="button" data-read-poetry>打开诗集，开始阅读 <span aria-hidden="true">↗</span></button><ul class="poetry-work-list">${data.poetry.poems.map(p=>`<li><button type="button" data-read-poetry="${esc(p.id)}"><span>${esc(p.title)}</span><small>${esc(p.theme)} ↗</small></button></li>`).join('')}</ul></div>`,'阅读全文 · 查看原稿','project-detail');
   const links=[{label:'阅读完整案例',url:projectPath(currentLocale(),work.id,window.TEM_BASE_PATH||'/')},...(work.links||[])];if(work.play?.url&&!links.some(link=>link.url===work.play.url))links.unshift({label:'进入作品',url:work.play.url});
   const media=work.video?`<details class="media-player" data-video="${esc(work.video)}"><summary>播放作品影像 ▷</summary></details>`:'';
-  return screen(esc(work.title),`PROJECT / ${esc(work.year)} / ${esc(work.type)}`,`<div class="surface-content"><div class="detail-layout"><div class="detail-media"><img class="detail-cover" loading="lazy" src="${esc(work.cover)}" alt="${esc(work.title)}封面"><div class="detail-meta"><span>${esc(work.status||work.year)}</span><span>${esc(workRole(work))}</span></div></div><div class="detail-copy"><span class="reading-kicker">关于作品 / OVERVIEW</span><div class="detail-subtitle">${esc(work.subtitle)}</div><p>${esc(work.desc)}</p><div class="responsibility"><span>我的职责</span><strong>${esc(workRole(work))}</strong></div>${work.contribution?`<section class="mission-record" aria-label="个人贡献"><div class="mission-record-heading"><span>CREATION LOG / 我的贡献</span><time>${esc(work.contribution.period)}</time></div><ol>${work.contribution.actions.map(item=>`<li>${esc(item)}</li>`).join('')}</ol><div class="mission-outcome"><span>交付与结果</span><p>${esc(work.contribution.outcome)}</p></div></section>`:''}<div class="tag-list">${(work.stack||[]).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${work.highlights?.length?`<h3 class="reading-title">创作亮点</h3><ul>${work.highlights.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${work.specs?.length?`<ul>${work.specs.map(item=>`<li>${esc(item.k)} / ${esc(item.v)}</li>`).join('')}</ul>`:''}${work.excerpt?`<blockquote>${esc(work.excerpt)}</blockquote>`:''}${media}<div class="detail-links">${links.map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)} ↗</a>`).join('')}</div></div></div></div>`,'向下滚动，了解这个世界','project-detail');
+  return screen(esc(work.title),`PROJECT / ${esc(work.year)} / ${esc(work.type)}`,`<div class="surface-content"><div class="detail-layout"><div class="detail-media"><img class="detail-cover" loading="lazy" src="${esc(work.cover)}" alt="${esc(work.title)}封面"><div class="detail-meta"><span>${esc(work.status||work.year)}</span><span>${esc(workRole(work))}</span></div></div><div class="detail-copy"><span class="reading-kicker">关于作品 / OVERVIEW</span><div class="detail-subtitle">${esc(work.subtitle)}</div><p>${esc(work.desc)}</p><div class="responsibility"><span>我的职责</span><strong>${esc(workRole(work))}</strong></div>${work.contribution?`<section class="mission-record" aria-label="个人贡献"><div class="mission-record-heading"><span>CREATION LOG / 我的贡献</span><time>${esc(work.contribution.period)}</time></div><ol>${work.contribution.actions.map(item=>`<li>${esc(item)}</li>`).join('')}</ol><div class="mission-outcome"><span>交付与结果</span><p>${esc(work.contribution.outcome)}</p></div></section>`:''}<div class="tag-list">${(work.stack||[]).map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${work.highlights?.length?`<h3 class="reading-title">创作亮点</h3><ul>${work.highlights.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${work.specs?.length?`<ul>${work.specs.map(item=>`<li>${esc(item.k)} / ${esc(item.v)}</li>`).join('')}</ul>`:''}${work.excerpt?`<blockquote>${esc(work.excerpt)}</blockquote>`:''}${media}<div class="detail-links">${links.map(link=>`<a href="${esc(link.url)}" ${/^https?:/.test(link.url)?'target="_blank" rel="noopener noreferrer"':''}>${esc(link.label)} ↗</a>`).join('')}</div></div></div></div>`,'向下滚动，了解这个世界','project-detail');
 }
 function captain(){
   document.body.dataset.archiveChapter=profileTab;
   return `<section class="surface about-surface archive-surface"><h2 class="sr-only" tabindex="-1">Tem 创作者档案舱</h2>${renderProfile(data,profileTab)}</section>`;
 }
+// The instrument previews works on hover or focus. No "set course" button:
+// its entire sector is already the launch target.
+function sectorPreview(id){
+  const selected=sectors.find(s=>s.id===id);
+  const projects=data.works.filter(work=>work.sector===id);
+  const count=lang(projects.length+' 件作品',projects.length+(projects.length===1?' project':' projects'));
+  return `<div class="atlas-control-copy">
+    <span class="eyebrow">${selected.code} &nbsp; / &nbsp; ${count}</span>
+    <h3>${esc(selected.name)}</h3>
+    <p>${projects.slice(0,2).map(work=>esc(work.title)).join(' · ')}${projects.length>2?' …':''}</p>
+  </div>`;
+}
 function starMap(){
-  const selected=sectors.find(s=>s.id===atlasSelected)||sectors[0];
-  return `<section class="surface map-surface universe-map orbital-map"><header class="atlas-heading"><span class="eyebrow">THE WORLDS WITHIN</span><h2 tabindex="-1">创作星图</h2><p>选择一片星域，开始探索。</p><a class="atlas-quick-browse" href="${browseURL()}">直接浏览作品 →</a></header><div class="starmap-board">${sectors.map((s,i)=>`<button type="button" class="sector-node star-destination" data-world-anchor="${s.id}" data-atlas-select="${s.id}" data-value="${s.id}" data-node="${i}" aria-pressed="${s.id===selected.id}" style="--node:${s.color}"><span class="coordinate">${s.code}</span><strong>${s.name}</strong><small>${journey.hasScanned(s.id)?'已探索 · 再次访问':'选择航向 ↗'}</small></button>`).join('')}</div><div class="atlas-projection"><div class="atlas-control"><div class="atlas-control-copy"><span class="eyebrow">当前航向 / <b data-atlas-code>${selected.code}</b></span><h3 data-atlas-name>${selected.name}</h3><p>驶入星域，寻找承载作品的星舰。</p></div><div class="atlas-launch"><span>FLIGHT VECTOR<br>READY TO EXPLORE</span><button type="button" data-action="navigate" data-value="${selected.id}">设定航线 <b>↗</b></button></div></div></div></section>`;
+  return `<section class="surface map-surface universe-map orbital-map">
+    <header class="atlas-heading">
+      <span class="eyebrow">TEM / 04 SECTORS</span>
+      <h2 tabindex="-1">创作星图</h2>
+      <a class="atlas-quick-browse" href="${browseURL()}">${lang('浏览全部作品','All projects')} ↗</a>
+    </header>
+    <div class="starmap-board">${sectors.map((s,i)=>`
+      <button type="button" class="sector-node star-destination" data-world-anchor="${s.id}" data-atlas-select="${s.id}" data-value="${s.id}" data-node="${i}" aria-pressed="${s.id===atlasSelected}" style="--node:${s.color}">
+        <span class="coordinate">${s.code}</span><strong>${esc(s.name)}</strong>
+      </button>`).join('')}
+    </div>
+    <div class="atlas-projection" aria-hidden="true"><div class="atlas-control atlas-preview">${sectorPreview(atlasSelected)}</div></div>
+  </section>`;
 }
 function welcome(){
  const p=data.profile;
  return `<section class="surface welcome arrival-surface"><div class="archive-projection arrival-projection"><div class="archive-glass-panel arrival-glass-panel"><div class="optical-registration" aria-hidden="true"><span>A WORLD BY TEM</span><i></i><span>WELCOME / 01</span></div><div class="intro-copy arrival-copy"><span class="eyebrow">PERSONAL UNIVERSE / TEM</span><h1 tabindex="-1">我是 <span>Tem</span></h1><dl class="arrival-role role-track"><dt>DESIGN</dt><dd>游戏与 AI 产品策划</dd><dt>BUILD</dt><dd>原型开发 · 硬件实现</dd></dl><h2>${esc(p.tagline)}</h2><p>创作游戏、互动故事与 AI 驱动的体验。</p><div class="hero-actions" aria-label="选择你的旅程">${action('start','欣赏作品')}${action('captain','了解我')}</div><a class="quick-browse" href="${browseURL()}">直接浏览作品 →</a><small class="arrival-invitation">自由选择，从这里开始你的旅程。</small></div></div></div></section>`;
 }
-function chooseAtlas(id){
- if(journey.state.step!=='map'||!sectors.some(s=>s.id===id))return;atlasSelected=id;const selected=sectors.find(s=>s.id===id);
+function previewSector(id){
+ if(journey.state.step!=='map'||id===atlasSelected||!sectors.some(s=>s.id===id))return;
+ atlasSelected=id;
  ui.querySelectorAll('[data-atlas-select]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.atlasSelect===id)));
- ui.querySelector('[data-atlas-code]').textContent=selected.code;ui.querySelector('[data-atlas-name]').textContent=selected.name;ui.querySelector('.atlas-launch button').dataset.value=id;
- dispatchEvent(new CustomEvent('tem:atlas-select',{detail:{id}}));dispatchEvent(new CustomEvent('tem:ping',{detail:{source:'atlas'}}));
+ const panel=ui.querySelector('.atlas-preview');
+ if(panel)panel.innerHTML=sectorPreview(id);
+ dispatchEvent(new CustomEvent('tem:atlas-select',{detail:{id}}));
 }
-addEventListener('tem:atlas-choice',e=>chooseAtlas(e.detail.id));
-document.addEventListener('click',e=>{const button=e.target.closest('[data-atlas-select]');if(button)chooseAtlas(button.dataset.atlasSelect);});
+function enterSector(id){
+ if(opening.active)return;
+ previewSector(id);
+ if(navigate('explore',id)&&!reduced.matches)dispatchEvent(new CustomEvent('tem:ping',{detail:{source:'atlas'}}));
+}
+addEventListener('tem:atlas-choice',event=>enterSector(event.detail.id));
+addEventListener('tem:world-hover',event=>previewSector(event.detail.id));
+addEventListener('tem:hover',event=>previewSector(event.detail.id));
+addEventListener('tem:project-choice',event=>{
+ if(journey.state.step!=='signals')return;
+ // Use the same native URL for a picked mesh and its DOM counterpart.
+ const work=journey.signals.find(w=>w.id===event.detail.id);
+ if(work&&navigate('visit',work.id))location.assign(caseURL(work.id));
+});
 function signalMap(){
   const s=sector(),works=journey.signals;
-  return screen('深空有了回响。',`${s.code} / SIGNALS DECODED`,`<p class="map-subtitle">${works.length} 艘作品星舰已显现。选择一艘，驾驶飞船靠近。</p><div class="signal-constellation" data-count="${works.length}">${works.map((work,i)=>`<button type="button" class="signal-node" data-world-anchor="${esc(work.id)}" data-action="select" data-value="${esc(work.id)}" data-node="${i}" aria-pressed="${journey.work?.id===work.id}"><span class="signal-anchor" aria-hidden="true"><i></i></span><span class="signal-copy"><small>SIGNAL ${pad(i+1)} / ${journey.hasVisited(work.id)?'已探索':'待探索'}</small><strong>${esc(work.title)}</strong><span>靠近信号 ↗</span></span></button>`).join('')}</div>`,`${pad(works.filter(work=>journey.hasVisited(work.id)).length)} / ${pad(works.length)} 已探索 · 选择坐标`,'constellation-surface');
+  return screen(esc(s.name),`${s.code} / ${pad(works.length)} ${works.length===1?'PROJECT':'PROJECTS'}`,
+    `<div class="signal-constellation" data-count="${works.length}">${works.map((work,i)=>`
+      <a class="signal-node" data-world-anchor="${esc(work.id)}" href="${caseURL(work.id)}" data-value="${esc(work.id)}" data-node="${i}" aria-current="${journey.work?.id===work.id}">
+        <span class="signal-anchor" aria-hidden="true"><i></i></span>
+        <span class="signal-copy"><small>${pad(i+1)} ${journey.hasVisited(work.id)?'✓':'↗'}</small><strong>${esc(work.title)}</strong></span>
+      </a>`).join('')}</div>`,'','constellation-surface');
 }
 function updateSignalSelection(){
  const nodes=[...ui.querySelectorAll('.signal-node')],works=journey.signals;
  if(nodes.length!==works.length||nodes.some((node,index)=>node.dataset.value!==works[index].id))return false;
  // Keep the positioned buttons and keyboard focus through a gallery selection.
- nodes.forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.value===journey.work?.id)));
+ nodes.forEach(node=>node.setAttribute('aria-current',String(node.dataset.value===journey.work?.id)));
  return true;
 }
 function holdNewWorldSurfaces(){
@@ -85,8 +137,8 @@ function render(){
   clearTimeout(timer);ui.querySelectorAll('video').forEach(video=>video.pause());
   const {step}=journey.state,s=sector(),sameStep=step===lastStep;lastStep=step;
   document.body.dataset.step=step;document.body.dataset.sector=s?.id||'';document.body.style.setProperty('--accent',s?.color||'#a2e2e9');
-  document.getElementById('backButton').hidden=step==='bridge';
-  document.getElementById('backButton').textContent=step==='docked'?'← 返回信号星图':step==='map'?'← 认识 Tem':journey.busy?'← 取消':'← 返回';
+  document.getElementById('backButton').hidden=['bridge','map','signals'].includes(step);
+  document.getElementById('backButton').textContent=step==='docked'?'← 返回信号星图':journey.busy?'← 取消':'← 返回';
   document.getElementById('mapButton').hidden=!['travel','arrival','scanning','signals','target','docking','docked'].includes(step);
   document.getElementById('captainButton').hidden=step==='captain'||journey.busy;
   document.getElementById('stageLabel').textContent=labels[step];document.getElementById('sectorLabel').textContent=s?.en||'THE WORLDS WITHIN';
@@ -111,10 +163,10 @@ function render(){
   if(step==='captain')archiveDevices.restore();else archiveDevices.leave();
   if(nextActions[step]){const revision=getRevision();timer=setTimeout(()=>{if(getRevision()===revision)navigate(nextActions[step]);},reduced.matches?100:document.body.classList.contains('webgl-ready')?transitionDurations[step]+5000:transitionDurations[step]);}
   document.getElementById('worldLocation').textContent=s?`${s.code} / ${s.en}`:'EARTH ORBIT / TEM—01';
-  document.getElementById('worldInstruction').textContent=step==='map'?'选择一个星域，驶向未知。':step==='signals'?'点击星舰或信号 · 靠近作品':step==='arrival'?'发出扫描，寻找作品坐标。':step==='target'?'目标近在眼前 · 等待停靠':step==='docked'?'作品连接已建立':step==='bridge'?'欣赏作品，或进入我的个人空间。':'航行中 · 随时可以返回';
+  document.getElementById('worldInstruction').textContent=step==='map'?'选择一个星域，驶向未知。':step==='signals'?lang('选择作品，查看详情','Choose a project to open it'):step==='arrival'?'发出扫描，寻找作品坐标。':step==='target'?'目标近在眼前 · 等待停靠':step==='docked'?'作品连接已建立':step==='bridge'?'欣赏作品，或进入我的个人空间。':'航行中 · 随时可以返回';
   // Cache new world labels before the browser can paint them at an unprojected position.
   dispatchEvent(new CustomEvent('tem:surface'));
-  requestAnimationFrame(()=>{if(sameStep&&step==='signals')ui.querySelector('.signal-node[aria-pressed="true"]')?.focus({preventScroll:true});else if(step!=='bridge')ui.querySelector('h2')?.focus({preventScroll:true});});
+  requestAnimationFrame(()=>{if(sameStep&&step==='signals')ui.querySelector('.signal-node[aria-current="true"]')?.focus({preventScroll:true});else if(step!=='bridge')ui.querySelector('h2')?.focus({preventScroll:true});});
 }
 addEventListener('tem:arrived',event=>completeTransition(event.detail));
 addEventListener('tem:echo',event=>{const panel=ui.querySelector('.scan-echoes');if(!panel)return;const label=document.createElement('span');label.textContent=event.detail.title+' / 信号已解码';panel.append(label);});
@@ -162,8 +214,36 @@ let evidenceReturnFocus;
 document.addEventListener('click',event=>{const button=event.target.closest('[data-read-work]');if(!button)return;const work=data.works.find(w=>w.id===button.dataset.readWork);if(!work)return;evidenceReturnFocus=button;evidenceDialog.innerHTML=`<div class="reader-toolbar"><button type="button" data-evidence-close>返回实践与能力 ×</button></div><div class="project-preview">${detail(work)}</div>`;document.body.dataset.reading='work';evidenceDialog.showModal();evidenceDialog.querySelector('h2')?.focus({preventScroll:true});});
 evidenceDialog.addEventListener('click',event=>{if(event.target.closest('[data-evidence-close]'))evidenceDialog.close();});
 evidenceDialog.addEventListener('close',()=>{evidenceDialog.querySelectorAll('video').forEach(v=>v.pause());delete document.body.dataset.reading;evidenceReturnFocus?.isConnected&&evidenceReturnFocus.focus({preventScroll:true});});
-document.addEventListener('click',event=>{if(event.target.closest('[data-skip-transit]')){const next=nextActions[journey.state.step];if(next)navigate(next);return;}if(performance.now()<suppressClickUntil){event.preventDefault();return;}const arrow=event.target.closest('[data-gallery]');if(arrow){shiftSignal(Number(arrow.dataset.gallery));return;}const control=event.target.closest('[data-action]');if(!control)return;event.preventDefault();if(opening.active)return;if(navigate(control.dataset.action==='back'&&journey.state.step==='map'?'captain':control.dataset.action,control.dataset.value)&&!reduced.matches&&['start','navigate','scan','select','dock'].includes(control.dataset.action))dispatchEvent(new CustomEvent('tem:ping',{detail:{source:control.dataset.action}}));});
-document.addEventListener('keydown',event=>{if(event.defaultPrevented||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey||inputOwnsNavigation(event)||document.querySelector('dialog[open]'))return;if(event.key==='Escape')navigate(journey.state.step==='map'?'captain':'back');if(journey.state.step==='signals'&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();shiftSignal(event.key==='ArrowLeft'?-1:1);}});
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented)return;
+ if(event.target.closest('[data-skip-transit]')){
+   const next=nextActions[journey.state.step];if(next)navigate(next);return;
+ }
+ if(performance.now()<suppressClickUntil){event.preventDefault();return;}
+ const arrow=event.target.closest('[data-gallery]');
+ if(arrow){shiftSignal(Number(arrow.dataset.gallery));return;}
+ if(opening.active)return;
+ const destination=event.target.closest('[data-atlas-select]');
+ if(destination){enterSector(destination.dataset.atlasSelect);return;}
+ const link=event.target.closest('a.signal-node');
+ if(link){navigate('visit',link.dataset.value);return;}
+ const control=event.target.closest('[data-action]');
+ if(!control)return;
+ event.preventDefault();
+ const action=control.dataset.action==='start'?'atlas':control.dataset.action;
+ if(navigate(action,control.dataset.value)&&!reduced.matches&&['atlas','navigate','scan','select','dock'].includes(action))
+    dispatchEvent(new CustomEvent('tem:ping',{detail:{source:action}}));
+});
+document.addEventListener('keydown',event=>{
+ if(opening.active||event.defaultPrevented||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey||inputOwnsNavigation(event)||document.querySelector('dialog[open]'))return;
+ if(event.key==='Escape'){
+   if(journey.state.step==='map')location.assign(leave.href);
+   else navigate('back');
+ }
+ if(journey.state.step==='signals'&&['ArrowLeft','ArrowRight'].includes(event.key)){
+   event.preventDefault();shiftSignal(event.key==='ArrowLeft'?-1:1);
+ }
+});
 addEventListener('wheel',event=>{if(opening.active||inputOwnsNavigation(event)||document.querySelector('dialog[open]')||Math.abs(event.deltaY)<16||performance.now()-lastWheel<700)return;if(journey.state.step==='signals'){lastWheel=performance.now();shiftSignal(event.deltaY>0?1:-1);}},{passive:true});
 ui.addEventListener('pointerdown',event=>{if(journey.state.step==='signals'&&!event.target.closest('button,a,summary'))dragStart={x:event.clientX,y:event.clientY};});
 ui.addEventListener('pointerup',event=>{if(!dragStart)return;const dx=event.clientX-dragStart.x,dy=event.clientY-dragStart.y;dragStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=performance.now()+350;shiftSignal(dx<0?1:-1);}});
@@ -179,7 +259,7 @@ document.getElementById('contactLinks').innerHTML=data.profile.links.map(link=>`
 document.getElementById('contactButton').addEventListener('click',()=>contactDialog.showModal());
 contactDialog.querySelector('.contact-close').addEventListener('click',()=>contactDialog.close());
 contactDialog.addEventListener('click',event=>{if(event.target!==contactDialog)return;const r=contactDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)contactDialog.close();});
-for(const button of document.querySelectorAll('[data-explore]'))button.addEventListener('click',()=>{if(opening.active)return;if(['bridge','captain'].includes(journey.state.step))navigate('start');else if(journey.state.step!=='map'&&journey.state.step!=='boot')navigate('map');});
+for(const button of document.querySelectorAll('[data-explore]'))button.addEventListener('click',()=>{if(opening.active)return;if(['bridge','captain'].includes(journey.state.step))navigate('atlas');else if(journey.state.step!=='map'&&journey.state.step!=='boot')navigate('map');});
 
 
 

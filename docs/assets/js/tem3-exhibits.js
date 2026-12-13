@@ -22,6 +22,18 @@ const objects = {
     controls:[tr('展开网络','Expand graph'),tr('环绕','Orbit')],
     note:tr('记忆关联的概念可视化，不含用户数据。','Illustrative connections, not user data.')
   },
+  'esp32-learn': {
+    name:tr('ESP32 · 实训平台','ESP32 · Learning platform'),
+    color:'#80e3d5', view:[.91,-.35], radius:3.22,
+    controls:[tr('分层展示','Separate layers'),tr('点亮信号','Signal lights')],
+    note:tr('围绕实训平台设计的电路板概念模型，非实物布线图。','Illustrative learning board, not a physical wiring diagram.')
+  },
+  poetry: {
+    name:tr('乾元诗集 · 星图装帧','Qianyuan Poetry · Celestial binding'),
+    color:'#ffda98', view:[1.22,-.15], radius:2.55,
+    controls:[tr('打开书封','Open cover'),tr('翻页','Turn page')],
+    note:tr('原创诗集的装帧设计。打开书封，翻一页。','A binding study for my poetry. Open the cover and turn a page.')
+  },
   observatory: {
     name:tr('环轨观测站','Orbital observatory'),
     color:'#ffd0a0', view:[.69,-.49], radius:3.96,
@@ -30,7 +42,7 @@ const objects = {
   }
 };
 const enter = tr('查看 3D 模型','Explore in 3D');
-const page = location.pathname.match(/\/work\/(anyao|yuanmo|dafeiyu)(?:\/|$)/)?.[1];
+const page = location.pathname.match(/\/work\/(anyao|yuanmo|dafeiyu|esp32-learn|poetry)(?:\/|$)/)?.[1];
 const actions=document.querySelector('.case-hero-actions');
 if (page && actions && window.HTMLDialogElement) {
   const trigger=document.createElement('button');
@@ -116,7 +128,7 @@ function openViewer(trigger,id) {
     if(stopped) return;
     dispose();
     const picture=document.createElement('img');
-    picture.src=new URL(id+'.webp',root);
+    picture.src=new URL(id+'.webp?v=4',root);
     picture.alt=md.name;
     stage.prepend(picture);
     status.textContent=tr('静态预览','Still preview');
@@ -135,7 +147,7 @@ function openViewer(trigger,id) {
     const [T, {GLTFLoader}, data]=await Promise.all([
       import('three'),
       import('../vendor/three-0.161.0/examples/jsm/loaders/GLTFLoader.js'),
-      fetch(new URL(id+'-'+level+'.glb',root),{signal}).then(r=>{
+      fetch(new URL(id+'-'+level+'.glb?v=4',root),{signal}).then(r=>{
         if(!r.ok) throw Error('Mesh HTTP '+r.status);
         return r.arrayBuffer();
       })
@@ -221,6 +233,17 @@ function openViewer(trigger,id) {
           attr.setXYZ(i,1.348*Math.cos(angle)*t,.54*Math.sin(3*angle)*t,-1.348*Math.sin(angle)*t);
         }
         attr.needsUpdate=true;
+      } else if(id==='esp32-learn'){
+        node('ChipShield').position.y=.68*a;
+        node('Carrier').position.y=.26*a;
+        node('PulseLights').visible=b>.5;
+        model.position.y=-.24*a;
+      } else if(id==='poetry'){
+        const open=Math.max(a,b);
+        node('FrontLeaf').rotation.z=2.65*open;
+        node('PoemLeaf').rotation.z=2.42*b;
+        model.position.x=.8*open;
+        model.scale.setScalar(1-.25*open);
       } else {
         node('Habitat').rotation.y=spin;
         node('Solar').rotation.x=.72*a;
@@ -243,7 +266,7 @@ function openViewer(trigger,id) {
           target[1]=spin=0;
         }else{
           target[i]=1-target[i];
-          if(id==='anyao'){
+          if(id==='anyao'||id==='poetry'){
             if(!i&&!target[0])target[1]=0;
             if(i&&target[1])target[0]=1;
           }

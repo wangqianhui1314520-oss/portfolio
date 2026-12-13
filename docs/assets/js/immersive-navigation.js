@@ -64,7 +64,7 @@ export function createNavigation({scene,camera,interaction}){
    // A choice continues from the rendered pose instead of the pre-orbit bookkeeping pose.
    if(!opening.active&&navigationInitialized){const distance=Math.max(1,base.distanceTo(look));base.copy(camera.position);camera.getWorldDirection(introLook);look.copy(camera.position).addScaledVector(introLook,distance);}
    step=s.step;revision=getRevision();const pose=poseFor(s);from.copy(base);to.copy(pose.position);lookFrom.copy(look);lookTo.copy(pose.look);
-   age=0;duration=(transitionDurations[step]||(step==='captain'?2250:['target','signals'].includes(step)?1600:1100))/1000;
+   age=0;duration=(transitionDurations[step]||(step==='captain'?680:['map','signals'].includes(step)?460:1100))/1000;
    if(from.distanceToSquared(to)<.000001&&lookFrom.distanceToSquared(lookTo)<.000001)duration=.001;
    fromFov=camera.fov;targetFov=pose.fov;shotPath=composeShot();finished=false;resetOrbit();
    // The captured pose already contains these offsets. Reapplying them would

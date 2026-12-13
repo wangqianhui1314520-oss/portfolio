@@ -225,3 +225,88 @@ body:is([data-step='map'],[data-step='boot'],[data-step='travel'],[data-step='ar
 @media(prefers-reduced-motion:reduce){.hud-reticle::before,.hud-lock .o,.hud-lock .m{animation:none!important}.hud-reticle,.hud-lock{transition:none}}
 .scene-fallback :is(.hud-lock,.hud-reticle){display:none}
 }
+
+
+/* TEM 4. The map is optional: project labels are direct links, and there
+   is always one clear way back. Keep legacy flight instruments off the map. */
+.bridge-header .flight-exit{
+ display:inline-flex;align-items:center;min-height:42px;text-decoration:none;
+ font-family:inherit!important;font-size:14px!important;letter-spacing:.03em!important;
+ color:#ffe0bb!important;border-color:#ffcd8c65!important;background:#151117bf!important
+}
+.bridge-header .flight-exit:is(:hover,:focus-visible){background:#593818c9!important;outline-offset:-4px}
+body[data-step=map] .journey-dock,
+body:is([data-step=map],[data-step=signals]) :is(.hud-rail,.header-readout,.header-tools [data-explore],.world-coordinate,.screen-footer,.stage-line){display:none!important}
+body[data-step=signals] .journey-dock{justify-content:center}
+body[data-step=signals] #mapButton{min-height:44px;min-width:144px}
+body[data-step=map] #expeditionUI .atlas-heading{
+ position:fixed;top:12vh;left:5.5vw;width:max-content;max-width:42vw;
+ padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+ backdrop-filter:none!important;text-shadow:0 2px 18px #000;pointer-events:auto
+}
+body[data-step=map] .atlas-heading:before{display:none!important}
+body[data-step=map] .atlas-heading h2{margin:9px 0 2px;letter-spacing:.03em;font-family:inherit;font-size:clamp(28px,3vw,46px);font-weight:500;line-height:1.15}
+body[data-step=map] #expeditionUI .atlas-preview{pointer-events:none!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
+.atlas-preview .atlas-control-copy{width:100%;max-width:100%;padding-inline:4%}
+.atlas-preview h3{color:#fff}
+.atlas-preview p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+body[data-step=signals] #expeditionUI .signal-node{
+ text-decoration:none;min-height:44px;justify-content:center!important;
+ background:linear-gradient(120deg,#050b14d9,#0a152488)!important;
+ border:1px solid #accbe33b!important;border-radius:8px;padding:9px 10px!important;gap:0
+}
+body[data-step=signals] #expeditionUI .signal-node:is(:hover,:focus-visible,[aria-current=true]){
+ background:linear-gradient(120deg,#38271cec,#1b1a20bf)!important;border-color:#ffce92a6!important
+}
+#expeditionUI .signal-node .signal-anchor,#expeditionUI .signal-copy:before{display:none!important}
+#expeditionUI .signal-node .signal-copy{width:100%;gap:4px;padding:0}
+#expeditionUI .signal-node .signal-copy :is(small,strong){margin:0;line-height:1.35}
+#expeditionUI .signal-node .signal-copy strong{font-size:14px;color:#f3f7fc}
+
+/* A normal document grid also works before or without WebGL. */
+body:not(.world-anchored) #expeditionUI :is(.starmap-board,.signal-constellation){
+ position:fixed;inset:36% 7% auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;max-height:46dvh;overflow:auto;pointer-events:auto
+}
+body:not(.world-anchored) #expeditionUI :is(.starmap-board,.signal-constellation) [data-world-anchor]{
+ position:static;transform:none;width:auto;min-height:60px;height:auto;max-height:none;justify-content:center
+}
+body:not(.world-anchored) #expeditionUI .atlas-projection{display:none}
+@media(max-width:1000px),(max-height:650px){
+ body[data-step=map] #expeditionUI .atlas-heading,
+ body[data-step=signals] #expeditionUI .screen-heading{
+  position:fixed;top:110px;left:5%;width:90%;max-width:90%;text-align:center;
+  display:block;border:0!important
+ }
+ body[data-step=signals] #expeditionUI .screen-heading h2,body[data-step=map] .atlas-heading h2{
+  font-size:clamp(23px,5vw,32px);margin:10px 0 0;letter-spacing:0
+ }
+ body[data-step=signals] .screen-heading small{display:none}
+ body #expeditionUI :is(.starmap-board,.signal-constellation){
+  position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+  bottom:13dvh!important;transform:translateX(-50%);display:grid!important;align-content:start;
+  width:min(91%,610px);grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:8px;
+  max-height:calc(87dvh - 188px)!important;overflow:auto;pointer-events:auto;
+  overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin
+ }
+ body #expeditionUI .starmap-board{bottom:43dvh!important;max-height:calc(57dvh - 210px)!important}
+ body #expeditionUI :is(.starmap-board,.signal-constellation) [data-world-anchor]{
+  position:static!important;transform:none!important;width:auto!important;min-width:0;
+  padding:8px!important;min-height:58px!important;height:auto!important;max-height:none!important;
+  align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere;
+  touch-action:pan-y
+ }
+ #expeditionUI .signal-constellation[data-count='1'] .signal-node {grid-column:1/-1}
+ #expeditionUI .signal-node .signal-copy strong{font-size:13px}
+ #expeditionUI .star-destination strong{margin:0;font-size:14px!important;line-height:1.3}
+ #expeditionUI .atlas-preview p{font-size:26px!important}
+}
+@media (max-height:690px){
+ body[data-step=map] .atlas-projection{display:none}
+ body #expeditionUI .starmap-board{bottom:14dvh!important;max-height:calc(86dvh - 210px)!important}
+}
+@media (max-height:530px){
+ body[data-step=map] #expeditionUI .atlas-heading,body[data-step=signals] #expeditionUI .screen-heading{display:none}
+ body #expeditionUI :is(.starmap-board,.signal-constellation){top:100px!important;bottom:auto!important;max-height:calc(100dvh - 168px)!important}
+ body[data-step=signals] .journey-dock{bottom:20px!important}
+}

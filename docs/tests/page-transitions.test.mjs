@@ -120,6 +120,19 @@ test('Back/Forward keep native restoration without an explicit return token', as
   assert.equal(h.scrolls.length, 0);
 });
 
+test('paging between cases morphs back to the original archive card, not the last case', async () => {
+  const active = '/zh/work/dafeiyu/';
+  const saved = new Map([['tem:archive-context:zh', JSON.stringify(state({activeCase:active}))]]);
+  const h = harness(archive, saved), original = h.media(), last = h.media();
+  h.window.navigation.activation = {from:{url:origin+active},navigationType:'traverse'};
+  h.items.push({dataset:{projectId:'anyao'},querySelector:()=>original},{dataset:{projectId:'dafeiyu'},querySelector:()=>last});
+  h.emit('pagereveal',{viewTransition:{ready:Promise.resolve(),finished:Promise.resolve()}});
+  assert.equal(original.style.viewTransitionName,'tem-project-media');
+  assert.equal(last.style.viewTransitionName,undefined);
+  await Promise.resolve();
+  assert.equal(original.style.viewTransitionName,'');
+});
+
 test('one visible media representation gets the shared name, then bfcache cleanup releases it', async () => {
   const h = harness(archive), hidden = h.media(false), shown = h.media();
   h.items.push({dataset: {projectId: 'anyao'}, querySelector: () => hidden});
