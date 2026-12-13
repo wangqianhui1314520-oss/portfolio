@@ -33,7 +33,7 @@ test('the launch gallery exposes three lazy project posters and no independent 3
 });
 test('panoramas are local, opt-in after the initial panorama and use versioned assets',()=>{
   const html=read('index.html');
-  assert.match(html,/rel="preload" as="image" href="assets\/models\/tem3\/core.webp"/);
+  assert.match(html,/rel="preload" as="image" href="assets\/images\/tem5-field.webp"/);
   assert.match(html,/src="assets\/images\/aurora-gate.webp"[^>]* loading="lazy"/);
   assert.doesNotMatch(html,/aurora-(tide|ember)\.webp/);
   for(const file of ['gate','tide','ember']){

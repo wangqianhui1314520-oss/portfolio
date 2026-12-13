@@ -1,0 +1,6 @@
+*
+!.gitignore
+!check.cjs
+!qa.py
+!poster.py
+!record.py

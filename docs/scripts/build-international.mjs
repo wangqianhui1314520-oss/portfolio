@@ -262,7 +262,7 @@ export function buildInternational({outDir = workspace, origin = 'https://wqh-te
   const helixTemplate=readFileSync(resolve(workspace,'templates/helix.html'),'utf8');
   // First paint does not depend on scene CSS, the optional flight or Three.
   const critical='*{box-sizing:border-box}body{margin:0;background:#03050a;color:#fff}body.expedition:has(#openingLaunch:not([hidden])){overflow:hidden}button,a{cursor:pointer}button{font:inherit}a{color:inherit}'+
-    ['landing-polish','tem3'].map(name=>readFileSync(resolve(workspace,'assets/css/'+name+'.css'),'utf8')).join('')
+    ['landing-polish','tem3','tem5'].map(name=>readFileSync(resolve(workspace,'assets/css/'+name+'.css'),'utf8')).join('')
     .replaceAll('../images/','assets/images/').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ');
   const orbitalTemplate=readFileSync(resolve(workspace,'templates/orbital-deck.html'),'utf8');
   const orbitalLabels={
@@ -284,7 +284,7 @@ export function buildInternational({outDir = workspace, origin = 'https://wqh-te
       const visual=work.evidence?.type==='image'?work.evidence.src:work.cover;
       const preview=previewFile(work.id);
       const sculpted=id==='poetry'||id==='esp32-learn';
-      const cover=sculpted?`<img class="t4-edition" loading="lazy" src="${asset('assets/models/exhibits3/'+id+'.webp')}?v=4" width="940" height="738" alt="">`:picture(visual,{alt:'',sizes:i<3?'(max-width:610px) 93vw, (max-width:1040px) 47vw, 32vw':'(max-width:610px) 93vw, 54vw',loading:i<3?'eager':'lazy'});
+      const cover=sculpted?`<img class="t4-edition" loading="lazy" src="${asset('assets/models/exhibits3/'+id+'.webp')}?v=4" width="940" height="738" alt="">`:picture(visual,{alt:'',sizes:i<3?'(max-width:610px) 93vw, (max-width:1040px) 47vw, 32vw':'(max-width:610px) 93vw, 54vw',loading:'lazy'});
       const media=preview?` data-preview="${asset(preview)}"`:'';
       const accent=({forge:'#ffd19d',lumen:'#ff9d79',echo:'#c7acff',nexus:'#8fe1ff'})[work.sector];
       const extra=['anyao','dafeiyu'].includes(id)?`<img class="t4-study" data-study="${asset('assets/models/exhibits3/'+id+'.webp')}?v=4" loading="lazy" alt="">`:'';

@@ -19,7 +19,7 @@ const manifest = [
   ['immersive-orbital.css'], ['immersive-optical.css'], ['international-universe.css'],
   ['immersive-refinement.css'], ['immersive-cinematic-models.css'], ['immersive-hud.css'],
   ['landing-polish.css'], ['orbital-deck.css'], ['page-transitions.css'],
-  ['tem3.css'], ['tem3-exhibits.css'],
+  ['tem3.css'], ['tem3-exhibits.css'], ['tem5.css'],
 ];
 const deferredQuery = 'print and (min-width: 0px)';
 const observed = [...template.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)].flatMap(([link]) => {

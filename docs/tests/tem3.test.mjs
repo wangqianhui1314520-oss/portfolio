@@ -12,7 +12,7 @@ test('TEM4: direct links and every scene are present before WebGL',()=>{
       assert.equal(html.split('id="'+id+'"').length,2,id);
     }
     assert.match(html,/data-exhibit="observatory"/);
-    assert.ok(html.includes('assets/models/tem3/core-mobile.webp'));
+    assert.ok(html.includes('assets/images/tem5-portrait.webp'));
     const ids=[...html.matchAll(/data-t4-id="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(ids.length,14);assert.equal(new Set(ids).size,14);
     assert.ok(html.includes('id="works"')&&html.includes('id="t4-gallery" data-layout="grid"'));

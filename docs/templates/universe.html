@@ -3,11 +3,12 @@
 <head>
   {{META}}
   <base href="{{BASE}}">
-  <link rel="preload" as="image" href="assets/models/tem3/core.webp" imagesrcset="assets/models/tem3/core-mobile.webp?v=4 518w, assets/models/tem3/core.webp?v=4 960w" imagesizes="(max-width:760px) 45vw, 23vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/tem5-field.webp" media="(aspect-ratio > 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/tem5-portrait.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
   <style data-critical>{{HELIX_CSS}}</style>
   <link rel="stylesheet" href="assets/css/tem-launch-v21-24.css?v={{ASSET_VERSION}}&amp;design={{SKIN_HASH}}" media="print" data-immersive-style-bundle onload="this.onload=null;this.media='all'">
   <noscript><style>
-    #openingLaunch :is(button,.t4-config,.t4-layout,.t4-filters,.t4-drag,#lab),#space,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}
+    #openingLaunch :is(button,.t4-config,.t4-layout,.t4-filters,.t5-hud,.t5-passage,#lab),#space,#expeditionUI,.bridge-header,.journey-dock,.skip-opening{display:none!important}
     #openingLaunch .t4-head h2{margin-bottom:12px}
   </style></noscript>
   <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.161.0/build/three.module.js","./assets/js/immersive-journey.js?v=cinematic-v21.25":"./assets/js/immersive-journey.js?v=tem4-1","./assets/js/immersive-spatial.js?v=cinematic-v21.25":"./assets/js/immersive-spatial.js?v=tem4-1","./assets/js/immersive-intro.js?v=cinematic-v21.25":"./assets/js/immersive-intro.js?v=tem4-1","./assets/js/immersive-navigation.js?v=cinematic-v21.25":"./assets/js/immersive-navigation.js?v=tem4-1"}}</script>

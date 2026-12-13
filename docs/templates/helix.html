@@ -2,22 +2,26 @@
   <section id="t3-track" aria-labelledby="launchTitle">
     <div id="t3-stage" data-quality="lite">
       <div class="t3-sky" aria-hidden="true">
-        <img class="t4-land" src="assets/images/aurora-gate.webp" width="1924" height="818" fetchpriority="high" alt="">
-        <div class="t4-atmos"></div>
-        <img class="t3-poster" src="assets/models/tem3/core.webp?v=4" srcset="assets/models/tem3/core-mobile.webp?v=4 518w, assets/models/tem3/core.webp?v=4 960w" sizes="(max-width:760px) 45vw, 23vw" alt="">
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/images/tem5-portrait.webp"><img class="t3-poster" src="assets/images/tem5-field.webp" fetchpriority="high" alt=""></picture>
       </div>
-      <div class="au-wrap t4-lead">
-        <div class="t4-copy">
-          <div class="t4-over"><i></i> CREATIVE PORTFOLIO <span>/</span> 2026</div>
-          <h1 id="launchTitle"><span>[[王乾辉|Wang Qianhui]]</span> <em>Tem</em></h1>
-          <div class="t4-role">[[游戏设计 · AI 产品 · 硬件创造|Game Design · AI Products · Hardware]]</div>
-          <p>[[把想象中的世界，做成可以体验的作品。|I make playable worlds and build working prototypes.]]</p>
-          <a href="{{HOME}}#works" class="t4-cta" data-jump="works" data-all>[[浏览全部作品|Explore all work]]<span>{{COUNT}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <button id="t3-core" type="button" aria-label="[[左右拖动旋转星核，点击穿过星环|Drag to rotate the core, click to enter the orbit]]"></button>
+      <div class="t5-intro">
+        <h1 id="launchTitle">[[王乾辉|Wang Qianhui]] <span>[[Wang Qianhui|Tem]]</span></h1>
+        <p>[[游戏设计 · AI 产品 · 硬件创造|Game Design · AI Products · Hardware]]</p>
+      </div>
+      <button id="t5-dive" type="button"><span>[[滚动探索|Scroll to explore]]</span><svg aria-hidden="true" viewBox="0 0 22 24"><path d="M11 1v20m-8-8 8 8 8-8"/></svg></button>
+      <div class="t5-passage" aria-hidden="true">WANG<br>QIANHUI</div>
+      <div id="t5-orbit" aria-label="[[三维作品轨道|Project orbit]]" role="region" inert></div>
+      <div class="t5-hud" inert>
+        <div class="t5-step">
+          <button type="button" data-slide="-1" aria-label="[[上一件作品|Previous project]]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M11 4l-8 8 8 8"/></svg></button>
+          <span><b>01</b> / {{COUNT}}</span>
+          <button type="button" data-slide="1" aria-label="[[下一件作品|Next project]]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
         </div>
+        <div class="t5-ticks" role="group" aria-label="[[选择作品|Select project]]"></div>
+        <span class="au-sr" aria-live="polite"></span>
       </div>
-      <button id="t3-core" type="button" aria-label="[[左右拖动旋转星核，点击展开作品|Drag to rotate the core, click to reveal projects]]"></button>
-      <div class="t4-drift" aria-hidden="true"></div>
-      <div class="t4-drag" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M6 2 1 7l5 5m16-10 5 5-5 5M9 7h10"/></svg>[[拖动星核|Drag the core]]</div>
+      <a href="{{HOME}}#works" class="t5-all" data-jump="works" data-all>[[全部作品|All work]] <sup>{{COUNT}}</sup> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
   </section>
   <section id="works" class="au-wrap t4-block" aria-labelledby="t4-title" tabindex="-1">
@@ -25,6 +29,7 @@
       <h2 id="t4-title">[[作品集|Projects]] <sup aria-live="polite">{{COUNT}}</sup></h2>
       <div class="t4-filters" role="group" aria-label="[[作品分类|Project category]]">{{FILTERS}}</div>
       <div class="t4-layout" role="group" aria-label="[[展示方式|Layout]]">
+        <button type="button" id="t5-resume" aria-label="[[三维作品轨道|Project orbit]]" title="[[三维作品轨道|Project orbit]]"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11.5" ry="3.4" transform="rotate(-33 12 12)"/></svg></button>
         <button type="button" data-grid="grid" aria-label="[[作品画廊|Gallery]]" title="[[作品画廊|Gallery]]" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
         <button type="button" data-grid="index" aria-label="[[作品索引|Project index]]" title="[[作品索引|Project index]]" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m3 0h13M3 12h2m3 0h13M3 19h2m3 0h13"/></svg></button>
       </div>
