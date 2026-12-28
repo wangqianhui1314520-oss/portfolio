@@ -1,0 +1,50 @@
+/* Dated results and stand-alone evidence. No gallery lightbox or JavaScript required. */
+body.about-page .page-intro .saig-bylink{display:inline-flex;gap:.75em;align-items:center;min-height:44px;font-size:clamp(16px,1.47vw,23px);font-weight:550;color:#ffca8c;text-decoration:none;margin-top:12px}
+body.about-page #recognition #saig{display:block;position:relative;margin:0 0 20px;scroll-margin-top:9px;border:0;border-block:1px solid #ffc28a59;padding:clamp(13px,2.35vw,32px) 0;min-width:0}
+body.about-page #saig:focus{outline:none}
+body.about-page #saig .saig-header .saig-meta,body.about-page #saig .saig-header time{font:500 clamp(12px,1.1vw,14px)/1.55 var(--mono,monospace);color:#d4dae2;letter-spacing:.025em;text-wrap:balance}
+body.about-page #saig h3{color:var(--ink,#fff);font:550 clamp(19px,1.9vw,28px)/1.44 var(--sans,system-ui);margin:10px 0 8px;letter-spacing:-.025em;text-wrap:balance}
+body.about-page #saig .saig-result{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 19px;color:#ffca8c}
+body.about-page #saig .saig-result strong{font-size:clamp(25px,2.46vw,39px);line-height:1.32;font-weight:600;letter-spacing:-.028em;text-wrap:balance}
+body.about-page #saig .saig-result b{font:500 clamp(17px,1.42vw,22px)/1.5 var(--mono,monospace);white-space:nowrap;color:#ffce99;letter-spacing:0}
+body.about-page #saig .saig-columns{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:start;gap:clamp(20px,2.6vw,40px);margin-top:24px}
+body.about-page #saig .saig-copy{min-width:0}
+body.about-page #saig .saig-copy p{margin:0;font-size:16px;line-height:1.8;color:#d6e0ed;overflow-wrap:anywhere}
+body.about-page #saig .saig-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:18px 0 5px;padding:14px 0;border-block:1px solid #aabcc330}
+body.about-page #saig .saig-stats div{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px}
+body.about-page #saig .saig-stats dd{font:500 clamp(21px,1.7vw,27px)/1.2 var(--mono,monospace);margin:0;color:#f3f6fa}
+body.about-page #saig .saig-stats dt{font-size:13px;color:#bdccdb;line-height:1.5}
+body.about-page #saig .saig-copy .saig-roster a{font-size:13px;color:#bbcee0}
+body.about-page #saig .saig-references{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;margin:0}
+body.about-page #saig a,body.about-page .record-certificate{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:510 14px/1.45 var(--sans,system-ui);color:#ffca8c;text-decoration:none}
+body.about-page #saig a span,body.about-page .record-certificate span{font:inherit;color:inherit;letter-spacing:inherit}
+body.about-page #saig a:is(:hover,:focus-visible),body.about-page .saig-bylink:hover,body.about-page .record-certificate:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:5px}
+body.about-page #saig figure{margin:0}
+body.about-page #saig a.saig-pdf,body.about-page .record-certificate{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%}
+body.about-page #saig img,body.about-page .record-certificate img{display:block;width:100%;max-width:100%;height:auto;margin:0;border:1px solid #e1b58552;border-radius:4px}
+body.about-page #saig .saig-pdf>span,body.about-page .record-certificate span{display:inline-flex;align-items:center;min-height:44px;gap:7px}
+body.about-page #saig figcaption{margin:0;font-size:13px;line-height:1.65;text-align:left;color:#afbbcb}
+body.about-page .record-certificate{max-width:225px;margin-top:18px}
+@media(max-width:1100px) and (min-width:801px),(max-width:650px){
+  body.about-page #saig .saig-columns{display:flex;flex-direction:column;gap:18px;margin-top:17px}
+  body.about-page #saig figure{display:flex;flex-direction:column;max-width:450px;width:100%}
+  body.about-page #saig .saig-references{gap:0 15px}
+}
+@media(max-width:650px){
+  body.about-page #saig .saig-copy p{font-size:15px;line-height:1.68}
+  body.about-page #saig .saig-header time,body.about-page #saig .saig-copy .saig-roster{font-size:13px}
+  body.about-page #saig .saig-stats{padding:9px 0;margin:13px 0 4px}
+  body.about-page #saig .saig-columns{gap:9px;margin-top:12px}
+  body.about-page #saig .saig-header h3{margin:6px 0 5px}
+  body.about-page #saig .saig-stats dt{font-size:12px}
+  body.about-page #saig .saig-references{gap:0 12px}
+}
+@media(max-width:370px){
+  body.about-page #saig .saig-references{gap:0 10px}
+  body.about-page #saig .saig-references a{font-size:13px;gap:2px}
+}
+@media print{
+  body.about-page #saig{break-inside:avoid}
+  body.about-page #recognition #saig *,body.about-page .record-certificate span,body.about-page .saig-bylink{color:#111!important}
+  body.about-page #saig .saig-columns{display:grid;grid-template-columns:1.3fr 1fr}
+}

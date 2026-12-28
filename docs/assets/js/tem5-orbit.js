@@ -112,6 +112,9 @@ export function createOrbit({stage,launch,core,cards,open,preview,stop}){
       root.inert=hud.inert=mode!=='orbit';
     }
     name.style.opacity=dive.style.opacity=1-smooth(.025,.27,p);
+    // Keep the glass core and its pointer target in lockstep during the approach.
+    const offset=(1-smooth(.015,.43,p)).toFixed(4);
+    if(stage.style.getPropertyValue('--intro-weight')!==offset)stage.style.setProperty('--intro-weight',offset);
     const wording=smooth(.15,.38,p)*(1-smooth(.55,.77,p));
     passage.style.opacity=wording;
     if(wording)passage.style.transform='translate(-50%,-50%) translateY('+((.45-p)*port*.92)+'px) scale('+(1.38-p*.8)+')';

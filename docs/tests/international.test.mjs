@@ -95,7 +95,11 @@ test('every generated page has reciprocal language metadata and existing local d
   assert.equal(pages.length,38);
   for(const path of pages){
    const html=readFileSync(resolve(output,path),'utf8');
-   assert.doesNotMatch(html,/\{\{|href="[^\"]*(?:resume\.html|\.pdf)"/);
+   assert.doesNotMatch(html,/\{\{|href="[^"]*(?:resume\.html|docs\/source\/|resume\.pdf)/i);
+   for(const [,link] of html.matchAll(/href="([^"]*\.pdf(?:[?#][^"]*)?)"/gi)){
+    assert.match(path,/^(?:zh|en)\/about\/index\.html$/);
+    assert.match(link,/^\/portfolio\/assets\/certificates\/(?:gsea-top50|saig-2026-wang-qianhui)\.pdf$/);
+   }
    for(const lang of ['en','zh-CN','x-default'])assert.ok(html.includes(`hreflang="${lang}"`),path+': '+lang);
    assert.match(html,/<link rel="canonical" href="https:\/\/example.test\/portfolio\//);
    assert.match(html,/<meta property="og:image"/);assert.match(html,/<meta name="twitter:card"/);
@@ -165,11 +169,16 @@ test('every generated page has reciprocal language metadata and existing local d
    assert.match(aboutViewer,/<canvas\b[^>]*\btabindex="0"[^>]*\baria-label="[^"]+"/);
    assert.ok(about.includes('<script type="importmap">')&&about.indexOf('<script type="importmap">')<about.indexOf('<script type="module"'),'The viewer resolves Three through an import map declared before its module.');
    assert.doesNotMatch(about,/identity-mark/,'The flat letter is gone.');
-   // Featured records stand out and link to their evidence on a case page.
-   const featured=[...about.matchAll(/<article class="recognition-item" data-featured>[\s\S]*?<\/article>/g)].map(match=>match[0]);
+   // A featured record must resolve to a case evidence section or the published SAIG result.
+   const featured=[...about.matchAll(/<article class="recognition-item" data-featured[^>]*>[\s\S]*?<\/article>/g)].map(match=>match[0]);
    assert.equal(featured.length,original.profile.resume.recognition.filter(entry=>entry.featured).length);
    assert.ok(featured.length>=1);
    for(const item of featured){
+    if(item.includes('id="saig"')){
+     assert.match(item,/href="\/portfolio\/assets\/certificates\/saig-2026-wang-qianhui\.pdf"/);
+     assert.match(item,/SAIG-OFF-003/);
+     continue;
+    }
     const target=item.match(new RegExp(`<a class="text-link" href="/portfolio/${locale}/work/([\\w-]+)/#evidence">`))?.[1];
     assert.ok(target,'A featured record links to its evidence.');
     assert.match(readFileSync(resolve(output,locale+'/work/'+target+'/index.html'),'utf8'),/<section id="evidence"/,'The evidence link lands on a real section.');

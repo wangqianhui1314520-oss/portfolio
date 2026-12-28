@@ -34,7 +34,6 @@ window.PORTFOLIO_DATA = {
       { title: "回到行动", books: ["毛选"], summary: "梳理思路，把理解带入实践。", reflection: "阅读《毛选》让我逐渐摒弃过去的杂念，尝试融会贯通，把理解与实际行动连接起来，践行知行合一。" }
     ],
     avatar: "",
-    award: "腾讯云黑客松大赛 · 华东赛区优胜奖",
     // 提炼自《王乾辉简历.pdf》（2026-09-27 版本），用于沉浸式创作者档案。
     resume: {
       focus: "游戏系统策划 / AI 产品策划 / 原型开发",
@@ -58,8 +57,9 @@ window.PORTFOLIO_DATA = {
         { kind: "获奖", title: "腾讯云黑客松 · 华东赛区第 5 名", text: "2026 /《元末逐鹿》团队作品 · 华东赛区优胜奖" },
         { kind: "讲师", title: "COSCon'26 第十一届中国开源年会 · 特邀讲师", text: "2026.11 / AI for Healthcare 专题论坛 ·《安药智能药盒》· 兼谈 AI 时代下的 FDE 工程与开源精神", featured: true, evidence: { work: "anyao", label: "查看讲师证书与议程" } },
         { kind: "完赛", title: "翌光计划 Game Jam · 通关双证", text: "2026 / 团队作品 ReBirth ＋ 独立作品《生长档案》· 均已上传 Global Game Jam 官网" },
+        { kind: "入围", title: "全球学生创业者大奖（GSEA）· 中国区 50 强", text: "2026.11 / 王乾辉 · 学生创业者", evidence: { file: "assets/certificates/gsea-top50.pdf", preview: "assets/certificates/gsea-top50.webp", label: "查看 GSEA 证书（PDF）" } },
         { kind: "社区", title: "K-Hub 罕见病开源社区 · 共建者", text: "以个人身份参与社区共建；安药已在 K-Hub 社区应用，并获得义务供应链支持。" },
-        { kind: "参赛", title: "WaytoAGI 1024 超能 Coding 周末 · 游戏赛道", text: "2026.10 /《鲸鱼魔盗团》独立开发 · 参赛证书 · 同为 WorkBuddy 1024 程序员节作品" },
+        { kind: "参赛", title: "WaytoAGI 1024 超能 Coding 周末 · 游戏赛道", text: "2026.10 /《鲸鱼魔盗团》独立开发 · 参赛证书 · 同为 WorkBuddy 1024 程序员节作品", evidence: { work: "whale-heist", label: "查看参赛证书" } },
         { kind: "参赛", title: "知乎黑客松 · 校园新锐季", text: "2026.09 /《求真档案局·看山失踪夜》参赛凭证" },
         { kind: "参赛", title: "AdventureX 2026", text: "2026.07 / 情感智能体框架《秘境引擎》· 5 天独立原型" },
         { kind: "认证", title: "阿里云 ACA · 大模型认证", text: "2026 / Alibaba Cloud Certified Associate · LLM" }
@@ -213,7 +213,8 @@ window.PORTFOLIO_DATA = {
       ],
       specs: [],
       video: "assets/videos/yuanmo.mp4",
-      play: { type: "external", url: "https://qiankuntokenyun.cn" },
+      // Previous demo host is not a verified game deployment. Restore only after a new playable URL is confirmed.
+      play: { type: "none", url: "" },
       links: [],
       images: [
         { src: "assets/certificates/tencent-hackathon-ec.jpg", caption: "腾讯云黑客松游戏开发挑战赛（华东区）· 优胜奖证书 · 王乾辉（2026.08）" }
@@ -722,7 +723,7 @@ window.PORTFOLIO_DATA = {
       videoPoster: "assets/videos/whale-heist-poster.jpg",
       // The contest entry was registered as 《鲸天魔盗团》; the game's own title screen and cover read 《鲸鱼魔盗团》.
       images: [
-        { src: "assets/certificates/whale-heist-cert.jpg", caption: "WaytoAGI 全国 AI 切磋大会 · 1024 切磋大会参赛证书 · tem（tem的单人队）· 线上赛区 · 参赛登记名《鲸天魔盗团》（2026 年 10 月 25 日）" }
+        { src: "assets/certificates/whale-heist-cert.jpg", original: "assets/certificates/waytoagi-1024.png", caption: "WaytoAGI 全国 AI 切磋大会 · 1024 切磋大会参赛证书 · tem（tem的单人队）· 线上赛区 · 参赛登记名《鲸天魔盗团》（2026 年 10 月 25 日）" }
       ],
       play: { type: "external", url: "https://whale-pirate-crew.app.workbuddy.host/?sharecode=KY5SOZXVTD" },
       links: [
@@ -758,8 +759,8 @@ window.PORTFOLIO_DATA.international = {
   // no diagram is presented as a runtime trace, hardware test, or user result.
   caseNarratives: {
     yuanmo: {
-      zh: {title:'从一句指令，到一个策略回合',note:'设计流程示意；请结合视频或试玩查看实际反馈。',steps:[{title:'表达意图',text:'玩家以自然语言提出行动，而不是只能从固定对话选项中选择。'},{title:'回到规则',text:'局势推演把意图放回多派系关系与数值框架，形成行动反馈。'},{title:'承担后果',text:'国策路径与双结局承接长期方向，让决策不止停留在一句回复。'}],verify:'在现有视频或试玩中，沿一条自然语言指令查看行动反馈，再比较三条国策路径的取舍。',evidence:'现有作品视频'},
-      en: {title:'From an intention to a strategy turn',note:'Design-flow illustration. View the existing video or playable release for actual feedback.',steps:[{title:'Express an intention',text:'Players describe an action in natural language instead of choosing only from fixed dialogue options.'},{title:'Apply the rules',text:'The simulation places that intention within faction relationships and balancing systems to produce action feedback.'},{title:'Carry the consequences',text:'Policy paths and two endings give decisions a longer-term direction beyond a single reply.'}],verify:'Watch the existing video or open the game. Follow one natural-language instruction through its feedback, then compare the trade-offs between the three policy paths.',evidence:'Existing project video'}
+      zh: {title:'从一句指令，到一个策略回合',note:'以下是设计流程示意，实际游戏画面见上方演示视频。',steps:[{title:'表达意图',text:'玩家以自然语言提出行动，而不是只能从固定对话选项中选择。'},{title:'回到规则',text:'局势推演把意图放回多派系关系与数值框架，形成行动反馈。'},{title:'承担后果',text:'国策路径与双结局承接长期方向，让决策不止停留在一句回复。'}],verify:'观看演示，留意玩家下达指令后各派系的局势变化。',evidence:'现有作品视频'},
+      en: {title:'From an intention to a strategy turn',note:'Design-flow illustration. The demo video above shows the game in action.',steps:[{title:'Express an intention',text:'Players describe an action in natural language instead of choosing only from fixed dialogue options.'},{title:'Apply the rules',text:'The simulation places that intention within faction relationships and balancing systems to produce action feedback.'},{title:'Carry the consequences',text:'Policy paths and two endings give decisions a longer-term direction beyond a single reply.'}],verify:'Watch the demo and follow how the balance between factions changes after a player gives an instruction.',evidence:'Existing project video'}
     },
     anyao: {
       zh: {title:'把取药、确认与同步分开设计',note:'产品已在 K-Hub 社区应用。以下为交互状态示意，不是实物测试记录；流程可查看线上演示。',steps:[{title:'开盖 / 取药',text:'独立药格对应具体动作；开盖与取出不直接等同于已经服药。'},{title:'本人确认',text:'用户显式确认后再生成记录，保留「已取出未确认」的区别。'},{title:'三端同步',text:'手机、药盒与手表共同呈现处理后的状态，结束重复提醒。'}],verify:'在三端联动演示中查看：取药后未确认时如何显示、本人确认后哪些状态同步、提醒何时结束。',evidence:'现有三端联动演示'},
@@ -914,7 +915,6 @@ window.PORTFOLIO_DATA.locales = {en:{
     tagline:'Understand the past. Live in the present. Imagine the future.',
     location:'Jiangsu, China · UTC+8',
     intro:'I’m Tem. History helps me understand people; literature connects me to everyday life; science fiction lets me imagine what comes next. I write poetry, design games, and explore AI and interactive technology, turning curiosity into things people can read and experience.',
-    award:'Tencent Cloud Hackathon · East China regional award',
     persona:{
       origin:'The name Tem draws on Atum, the ancient Egyptian creator deity. To me, it expresses the wish to bring something into being and find a sense of wholeness and independence.',
       motto:'Do what is within your power; meet what comes with calm.',
@@ -950,8 +950,9 @@ window.PORTFOLIO_DATA.locales = {en:{
         {kind:'Award',title:'Tencent Cloud Hackathon · 5th, East China',text:'2026 / Team project: Contenders of the Late Yuan · Regional award'},
         {kind:'Speaker',title:'COSCon’26 · 11th China Open Source Conference · Invited speaker',text:'Nov 2026 / AI for Healthcare forum · “AnYao Smart Pillbox,” with forward-deployed engineering (FDE) and the open-source spirit in the AI era',featured:true,evidence:{work:'anyao',label:'View the certificate and agenda'}},
         {kind:'Completion',title:'Yiguang Game Jam · Two completion certificates',text:'2026 / Team project: ReBirth + solo project: Growth Archive · Both submitted to the Global Game Jam site'},
+        {kind:'Semifinalist',title:'Global Student Entrepreneur Awards (GSEA) · China Top 50',text:'Nov 2026 / Wang Qianhui was named a GSEA China semifinalist.',evidence:{file:'assets/certificates/gsea-top50.pdf',preview:'assets/certificates/gsea-top50.webp',label:'View GSEA certificate (PDF)'}},
         {kind:'Community',title:'K-Hub Rare Disease Open Source Community · Co-builder',text:'Co-building the community in a personal capacity. AnYao is in use in the K-Hub community and has received pro bono supply-chain support.'},
-        {kind:'Participation',title:'WaytoAGI 1024 Coding Weekend · Game track',text:'Oct 2026 / Whale Heist · Solo development · Certificate of participation · Also a WorkBuddy 1024 Programmer’s Day project'},
+        {kind:'Participation',title:'WaytoAGI 1024 Coding Weekend · Game track',text:'Oct 2026 / Whale Heist · Solo development · Certificate of participation · Also a WorkBuddy 1024 Programmer’s Day project',evidence:{work:'whale-heist',label:'View participation certificate'}},
         {kind:'Participation',title:'Zhihu Hackathon · Campus Rising Stars',text:'Sep 2026 / Truth Archive Bureau · Participation certificate'},
         {kind:'Participation',title:'AdventureX 2026',text:'Jul 2026 / Emotional-agent framework · Five-day solo prototype'},
         {kind:'Certification',title:'Alibaba Cloud Certified Associate · LLM',text:'2026 / ACA large-language-model certification'}
@@ -996,7 +997,7 @@ window.PORTFOLIO_DATA.locales = {en:{
     value:{features:['On-device conclusion card: the home screen states “everything is fine at home” or “I am not sure” instead of a motion alert','Multi-camera capture and HomeBase edge inference: judgment completes inside the home network','Cross-camera handoff: a single target is tracked across cameras and is not lost between frames','Confidence mechanism: an explicit “I am not sure” when the system is not sure','Privacy by design: no disease labels, no face recognition'],scenarios:['Pet care while at work or traveling: confirm the cat or dog is fine remotely','Homes with several eufy cameras: living room, balcony, feeding area','Everyday reassurance about elderly or young family members — explicitly not medical diagnosis','Quick outings: a glance that confirms the home is all right'],needs:['Users want “I know everything is fine at home,” not “motion detected”','Alert noise and false positives train users to ignore notifications — they need conclusions','Cloud recognition raises privacy concerns; edge inference keeps data at home','Cameras work in isolation, with no continuous state across screens'],business:['Reuses installed hardware: no new camera purchases, activating sold devices and HomeBase compute','Shifts value from hardware margin to service: the conclusion card supports a subscription narrative','Differentiation through scenario innovation: a verifiable conclusion versus the motion-alert red ocean','Privacy as a selling point: on-device processing fits the sensitivity of home security data']},
     contribution:{period:'Oct 2026',role:'Team project · Edge hardware & inference',actions:['Owned eufy multi-camera stream capture and the HomeBase on-device inference pipeline, so the conclusion card is decided entirely inside the home network.','Built the decision service and cross-camera handoff: a single target is tracked across cameras, and conclusions carry confidence — “I am not sure” when it is not sure.'],outcome:'Anker Hackathon entry in the smart-security scenario-innovation track.'}},
     anyao:{type:'Smart hardware / Accessibility',title:'AnYao',subtitle:'K-Hub community application · Smart pillbox and three-device sync',role:'Team hardware design & development · Engineer',status:'In use in the K-Hub community · Open source',desc:'A smart pillbox system in use in the K-Hub community, designed for people with narcolepsy and other sleep disorders. Independent compartments, explicit confirmation, and three-device sync make dose records verifiable. The product was shown at the 11th Open Source Conference and has received pro bono supply-chain support.',stack:['Android','BLE','Node.js / WebSocket','three.js','Electron'],highlights:['In use in the K-Hub community · Pro bono supply-chain support','Rare & Boundless open-source hackathon · 5th nationally (top-ten team)','Presented at COSCon’26, the 11th China Open Source Conference · AI for Healthcare forum (invited speaker)','Four independent lids plus a reminder terminal · removing a pill is not taking it; only the patient’s confirmation creates a record','Phone, pillbox, and watch synchronize · handling any one ends all three','Offline barcode registration · runs locally and on the LAN, no cloud','Apache-2.0 open source · public three-device live demo'],specs:[{k:'Community use',v:'AnYao is in use in the K-Hub community'},{k:'Supply-chain support',v:'Pro bono supply-chain support'},{k:'Event',v:'Rare & Boundless open-source hackathon'},{k:'Result',v:'5th nationally · Top-ten hacker team'},{k:'Organizers',v:'Illness Challenge Foundation (Beijing); co-organized by the K-Hub Rare Disease Open Source Community and CHANGE Foundation'},{k:'Date & venue',v:'Oct 15–17, 2026 · Nanhu Future Science Park, Hangzhou'},{k:'Community',v:'I am one of the K-Hub community’s co-builders'},{k:'Conference talk',v:'COSCon’26, the 11th China Open Source Conference · AI for Healthcare forum · “AnYao Smart Pillbox” (Nov 14, 2026 · Hangzhou)'},{k:'Team',v:'Chongchong Miwu · Medical Realm Studio'},{k:'My role',v:'Hardware design & development / BLE protocol / Three-device sync and 3D mirror'},{k:'License',v:'Apache-2.0'}],links:[{label:'Live demo · three-device sync',url:'https://anyao-link.app.workbuddy.host/'},{label:'GitHub repository',url:'https://github.com/wangqianhui1314520-oss/anyao'}],contribution:{period:'Oct 2026',role:'Team hardware design & development · Engineer',actions:['Owned the hardware side: four independent inner lids, the reminder terminal with screen and confirm button, BLE protocol integration, and low-battery alerts — so open, remove, and confirm form a traceable record in hardware.','Contributed to the device side of three-device synchronization: pillbox light, vibration, ring, and screen alert alongside phone and watch; built the three.js real-time mirror of pillbox and watch so the full flow can be demonstrated without physical hardware.'],outcome:'AnYao is in use in the K-Hub community, was shown at the 11th Open Source Conference, and has received pro bono supply-chain support. The team placed 5th nationally at the Rare & Boundless hackathon, among the top-ten teams; the code is open source under Apache-2.0.'},images:[{src:'assets/certificates/anyao-cert-player.jpg',caption:'Rare & Boundless open-source hackathon · Participant certificate · Wang Qianhui (Oct 2026)'},{src:'assets/certificates/anyao-cert-top10.jpg',caption:'Top-ten hacker team certificate · Team Chongchong Miwu (the original photo is slightly cropped on the right)'},{src:'assets/certificates/coscon26-lecturer-cert.jpg',caption:'COSCon’26, the 11th China Open Source Conference · Lecturer certificate · Wang Qianhui (Nov 14–15, 2026)'},{src:'assets/certificates/coscon26-agenda.jpg',caption:'AI for Healthcare forum agenda (excerpt) · Nov 14, 15:00–15:30 · “AnYao Smart Pillbox” · Wang Qianhui, K-Hub smart-pillbox project group'}]},
-    'whale-heist':{type:'Game',title:'Whale Heist',subtitle:'1024 Coding Weekend · Side-scrolling squad action puzzle',role:'Solo developer · Design / Systems / AI-assisted development',status:'Released · Playable online',desc:'A side-scrolling squad action-puzzle game for the browser that turns talking to AI into play. As DeepSeek, a whale-tailed heroine, you lead Grok, Claude, and GLM into an undersea server vault: dash through barriers and haul data yourself, and give your crew orders. A default order saves resources but can reach more than you meant; a precise qualifier keeps control but is limited. Five chapters end with a sixty-second evacuation.',stack:['Vanilla JavaScript','Canvas 2D','Web Audio','AI-generated art & audio','Codex / WorkBuddy'],highlights:['WaytoAGI 1024 Coding Weekend · Game-track entry','WorkBuddy 1024 Programmer’s Day project · Playable in the browser','Prompts as tactics: default orders, precise qualifiers, echo previews','5 chapters / 13 rooms · a three-slot pack · a 60-second evacuation','Vanilla JavaScript with no runtime dependencies · keyboard or landscape touch'],specs:[{k:'Event',v:'WaytoAGI National AI Sparring Contest · 1024 Coding Weekend · Game track (online division)'},{k:'Program',v:'WorkBuddy 1024 Programmer’s Day project'},{k:'Platform',v:'Web browser · keyboard and mouse / landscape touch'},{k:'Stack',v:'Vanilla JavaScript ES modules / layered Canvas 2D / Web Audio'},{k:'Content',v:'5 chapters · 13 rooms · 3 AI crewmates · 51 artworks · 46 audio clips'},{k:'Verification',v:'All 32 scripted regression checks and 13 browser checks pass'}],links:[{label:'Play online · WorkBuddy (Chinese)',url:'https://whale-pirate-crew.app.workbuddy.host/?sharecode=KY5SOZXVTD'},{label:'Full development log (Chinese)',url:'https://wangqianhui1314520-oss.github.io/whale-heist-1024-devlog/'}],contribution:{period:'Oct 2026',role:'Solo development · Game design / Systems / AI-assisted development',actions:['Took the project from concept and design to a playable version within the two-day, 1,024-minute event, making “giving orders to AI” the core mechanic: default orders versus precise qualifiers, free echo previews, an AI-token budget, and planning the way back.','Built, tested, and released it with Codex and WorkBuddy: five chapters and thirteen rooms in vanilla JavaScript with layered Canvas 2D, 51 AI-generated artworks, and 46 audio clips. After the event, I fixed input and mobile issues and cut the deployed build from 114 MB to 26 MB.'],outcome:'Game-track entry for WaytoAGI’s 1024 Coding Weekend, with a certificate of participation, and a WorkBuddy 1024 Programmer’s Day project. Released online; all 32 scripted regression checks and 13 browser checks pass.'},images:[{src:'assets/certificates/whale-heist-cert.jpg',caption:'WaytoAGI National AI Sparring Contest · 1024 contest certificate of participation · tem (solo team) · Online division · Entered under the name 鲸天魔盗团 (Oct 25, 2026)'}]},
+    'whale-heist':{type:'Game',title:'Whale Heist',subtitle:'1024 Coding Weekend · Side-scrolling squad action puzzle',role:'Solo developer · Design / Systems / AI-assisted development',status:'Released · Playable online',desc:'A side-scrolling squad action-puzzle game for the browser that turns talking to AI into play. As DeepSeek, a whale-tailed heroine, you lead Grok, Claude, and GLM into an undersea server vault: dash through barriers and haul data yourself, and give your crew orders. A default order saves resources but can reach more than you meant; a precise qualifier keeps control but is limited. Five chapters end with a sixty-second evacuation.',stack:['Vanilla JavaScript','Canvas 2D','Web Audio','AI-generated art & audio','Codex / WorkBuddy'],highlights:['WaytoAGI 1024 Coding Weekend · Game-track entry','WorkBuddy 1024 Programmer’s Day project · Playable in the browser','Prompts as tactics: default orders, precise qualifiers, echo previews','5 chapters / 13 rooms · a three-slot pack · a 60-second evacuation','Vanilla JavaScript with no runtime dependencies · keyboard or landscape touch'],specs:[{k:'Event',v:'WaytoAGI National AI Sparring Contest · 1024 Coding Weekend · Game track (online division)'},{k:'Program',v:'WorkBuddy 1024 Programmer’s Day project'},{k:'Platform',v:'Web browser · keyboard and mouse / landscape touch'},{k:'Stack',v:'Vanilla JavaScript ES modules / layered Canvas 2D / Web Audio'},{k:'Content',v:'5 chapters · 13 rooms · 3 AI crewmates · 51 artworks · 46 audio clips'},{k:'Verification',v:'All 32 scripted regression checks and 13 browser checks pass'}],links:[{label:'Play online · WorkBuddy (Chinese)',url:'https://whale-pirate-crew.app.workbuddy.host/?sharecode=KY5SOZXVTD'},{label:'Full development log (Chinese)',url:'https://wangqianhui1314520-oss.github.io/whale-heist-1024-devlog/'}],contribution:{period:'Oct 2026',role:'Solo development · Game design / Systems / AI-assisted development',actions:['Took the project from concept and design to a playable version within the two-day, 1,024-minute event, making “giving orders to AI” the core mechanic: default orders versus precise qualifiers, free echo previews, an AI-token budget, and planning the way back.','Built, tested, and released it with Codex and WorkBuddy: five chapters and thirteen rooms in vanilla JavaScript with layered Canvas 2D, 51 AI-generated artworks, and 46 audio clips. After the event, I fixed input and mobile issues and cut the deployed build from 114 MB to 26 MB.'],outcome:'Game-track entry for WaytoAGI’s 1024 Coding Weekend, with a certificate of participation, and a WorkBuddy 1024 Programmer’s Day project. Released online; all 32 scripted regression checks and 13 browser checks pass.'},images:[{src:'assets/certificates/whale-heist-cert.jpg',original:'assets/certificates/waytoagi-1024.png',caption:'WaytoAGI National AI Sparring Contest · 1024 contest certificate of participation · tem (solo team) · Online division · Entered under the name 鲸天魔盗团 (Oct 25, 2026)'}]},
     'coscon26-lecturer-cert':{type:'Project certificate',title:'COSCon’26 Lecturer Certificate',subtitle:'11th China Open Source Conference · Open Source: The Next Generation',role:'Invited speaker',status:'Lecturer certificate',stack:['COSCon’26','AnYao'],desc:'Lecturer certificate from COSCon’26, the 11th China Open Source Conference (Nov 14–15, 2026, Hangzhou). I presented “AnYao Smart Pillbox” in the AI for Healthcare forum, along with forward-deployed engineering (FDE) and the open-source spirit in the AI era.',highlights:['Invited speaker · “AnYao Smart Pillbox”','AI for Healthcare forum · Nov 14, 2026'],specs:[{k:'Conference',v:'COSCon’26, the 11th China Open Source Conference · Hosted by KAIYUANSHE and Datawhale'},{k:'Record',v:'Lecturer certificate (Nov 2026)'}],images:[{src:'assets/certificates/coscon26-lecturer-cert.jpg',caption:'COSCon’26 · Lecturer certificate · Wang Qianhui'},{src:'assets/certificates/coscon26-agenda.jpg',caption:'AI for Healthcare forum agenda (excerpt) · 15:00–15:30 · “AnYao Smart Pillbox” · Wang Qianhui'}]},
     'yiguang-cert':{type:'Project certificate',title:'Yiguang Game Jam Completion Certificates',subtitle:'Wuhan global university game-creation challenge',role:'Participant / Developer',status:'Completed',stack:['Game Jam','Yiguang'],desc:'Two completion certificates for team project ReBirth and solo project Growth Archive.',highlights:['ReBirth · Team project','Growth Archive · Solo project'],specs:[{k:'Event',v:'2026 Yiguang game-creation challenge'},{k:'Record',v:'2 completion certificates'}],images:[{src:'assets/certificates/cert-rebirth.jpg',caption:'ReBirth · Team completion certificate'},{src:'assets/certificates/cert-growth.jpg',caption:'Growth Archive · Solo completion certificate'}]},
     'tencent-hackathon-ec':{type:'Project certificate',title:'Tencent Cloud Hackathon: East China Regional Award',subtitle:'Game-development challenge · East China',role:'Awarded team',status:'Regional award',stack:['Tencent Cloud Hackathon','Contenders of the Late Yuan'],desc:'Regional award for team project Contenders of the Late Yuan in the Tencent Cloud Hackathon game-development challenge.',highlights:['Team project: Contenders of the Late Yuan','East China regional award'],specs:[{k:'Event',v:'Tencent Cloud Hackathon · East China'},{k:'Record',v:'Regional award'}],images:[{src:'assets/certificates/tencent-hackathon-ec.jpg',caption:'Tencent Cloud Hackathon · East China regional award'}]},
@@ -1004,3 +1005,54 @@ window.PORTFOLIO_DATA.locales = {en:{
   }
 }};
 
+// SAIG is an individual points result, not an award for a single case study.
+// Keep the entrant number, registration work and certificate ID distinct.
+(function addSAIG(data) {
+  const result = {
+    id: 'saig', featured: true, date: '2026-12-20', score: 1141.7, place: 3,
+    entrant: 'SAIG-044', certificate: 'SAIG-OFF-003', listedWork: '江城来信',
+    totals: {competitors: 108, orders: 32, submissions: 1115},
+    evidence: {
+      file: 'assets/certificates/saig-2026-wang-qianhui.pdf',
+      preview: 'assets/certificates/saig-2026-wang-qianhui.png',
+      sources: {
+        players: 'https://www.dlife.love/players/',
+        results: 'https://www.rmzxw.com.cn/c/2026-12-23/4029719.shtml',
+        event: 'https://tc.wuhan.gov.cn/sy/gzdt/202612/t20261221_2899392.shtml',
+        entries: 'https://www.cnfin.com/hg-lb/detail/20261222/4512315_1.html'
+      }
+    }
+  };
+  const zh = {
+    kind: '获奖', short: 'SAIG 线下赛季军',
+    competition: '首届数命SPU全球AI大赛（SAIG）',
+    rank: '线下赛积分第三名', scoreLabel: result.score + ' 分',
+    period: '2026.12.18–20 · 武汉江岸',
+    text: `2026 年 12 月，我在武汉参加首届数命SPU全球AI大赛，以 ${result.score} 分获线下赛积分第三名。`,
+    context: '在武汉平和打包厂，我从真实订单中自主选题，在两天共 16 小时的赛程内独立开发并交付。线下赛按订单累计积分排名。',
+    statLabels: {competitors:'参赛选手',orders:'真实订单',submissions:'全场作品'},
+    registration: `官网登记作品《${result.listedWork}》 · 选手编号 ${result.entrant}`,
+    detail: '证书为个人电子转录件，按纸质原件整理。',
+    label: '查看证书 PDF', alt: '王乾辉的 SAIG 线下赛积分第三名荣誉证书，个人电子转录件',
+    labels: {players:'官网选手名单',results:'赛果报道',event:'武汉市赛事简报',entries:'新华财经'}
+  };
+  const en = {
+    kind: 'Award', short: 'SAIG · 3rd Place (On-site)',
+    competition: 'Digital Life SPU AI International Games (SAIG)',
+    rank: '3rd in the on-site points standings', scoreLabel: result.score + ' points',
+    period: '18–20 Dec 2026 · Wuhan, China',
+    text: `I placed third in the on-site round of the inaugural Digital Life SPU AI International Games in Wuhan with ${result.score} points.`,
+    context: 'At Wuhan’s Pinghe Packing Factory, I worked independently on real client briefs. I had 16 hours over two days to build and deliver my solutions. Points from each order counted toward my ranking.',
+    statLabels: {competitors:'Competitors',orders:'Client briefs',submissions:'Total entries'},
+    registration: `Roster entry: ${result.listedWork} · Competitor ${result.entrant}`,
+    detail: 'Personal transcription of the original paper certificate.',
+    label: 'View certificate PDF', alt: 'Personal transcription of Wang Qianhui’s SAIG certificate for third place in the on-site round',
+    labels: {players:'Official roster',results:'Results report',event:'Wuhan city brief',entries:'Xinhua Finance'}
+  };
+  for (const [locale,profile,copy] of [['zh',data.profile,zh],['en',data.locales.en.profile,en]]) {
+    const title = locale==='zh' ? copy.competition+copy.rank : 'SAIG 2026 · 3rd place in the on-site points standings';
+    profile.resume.recognition.unshift({...result,...copy,title});
+    profile.award = title + ' · ' + copy.scoreLabel;
+    data.international.intro[locale].proof.unshift(copy.short);
+  }
+})(window.PORTFOLIO_DATA);

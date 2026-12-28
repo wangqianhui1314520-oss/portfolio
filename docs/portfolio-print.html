@@ -118,11 +118,33 @@
     font-size: 12pt; color: #d6f4ff; text-decoration: none;
     border-bottom: .25mm solid rgba(0,240,255,.35); width: fit-content; padding-bottom: 1mm;
   }
+  .cover-award a { color: inherit; text-underline-offset: 1mm; }
+  .proof-sheet h1 { margin: 5mm 0 3mm; font-size: 22pt; }
+  .proof-sheet .result { color: #ffc184; font-size: 19pt; font-weight: 600; margin: 0 0 5mm; }
+  .proof-sheet figure { margin: 7mm 0 8mm; }
+  .proof-sheet img { width: 100%; height: 127mm; object-fit: contain; display: block; }
+  .proof-sheet figcaption { margin-top: 3mm; font-size: 9pt; line-height: 1.6; color: #a8cee2; }
+  .proof-sheet a { color: #ffd099; text-underline-offset: 1mm; }
+  .proof-sheet .proof-sources { margin-top: 6mm; display: flex; gap: 6mm; flex-wrap: wrap; font-size: 10pt; }
+  .proof-sheet .meta { margin-bottom: 5mm; }
+  .proof-sheet .kicker { margin-bottom: 3mm; }
+  .evidence-page .cover { height: 100mm; }
+  .evidence-page .cover img { object-fit: contain; }
+  /* Reserve the running footer even when a case has a long specification table. */
+  .work-page:has(.specs tr:nth-child(6)) .cover { height: 73mm; margin-bottom: 5mm; }
+  .work-page:has(.specs tr:nth-child(6)) .cover img { object-fit: contain; }
+  .work-page:has(.specs tr:nth-child(6)) .specs td { padding: 1.6mm 0; }
+  .work-page:has(.specs tr:nth-child(10)) .cover { height: 55mm; margin-bottom: 4mm; }
+  .work-page:has(.specs tr:nth-child(10)) .specs td { padding: .95mm 0; }
+  .work-page:has(.specs tr:nth-child(10)) .hl li { line-height: 1.52; }
+  .work-page:has(.specs tr:nth-child(10)) .sec-label { margin: 3mm 0 1.8mm; }
+  .work-page:has(.specs tr:nth-child(10)) .desc { line-height: 1.65; margin-bottom: 3mm; }
+  .work-page:has(.specs tr:nth-child(10)) :is(.meta,.sub) { margin-bottom: 3.5mm; }
 </style>
 </head>
 <body>
 <div id="pages"></div>
-<script src="assets/js/data.js"></script>
+<script src="assets/js/data.js?v=b5a796bdcc"></script>
 <script>
 (function () {
   var D = window.PORTFOLIO_DATA;
@@ -133,11 +155,19 @@
   };
   var pad = function (v) { return v < 10 ? "0" + v : String(v); };
   var p = D.profile || {};
-  var works = D.works || [];
+  var catalog = D.works || [];
+  var works = D.international.order.map(function (id) {
+    return catalog.find(function (w) { return w.id === id; });
+  }).filter(Boolean);
+  var certs = catalog.filter(function (w) { return w.type === "作品证书"; });
+  var recognition = p.resume.recognition;
+  var saig = recognition.find(function (r) { return r.id === "saig"; });
+  var gsea = recognition.find(function (r) { return r.evidence && r.evidence.file === "assets/certificates/gsea-top50.pdf"; });
+  var pageCount = works.length + certs.length + 4; // cover, SAIG, GSEA and contact
 
   function foot(i) {
     return '<div class="pfoot"><span>' + esc(p.name || "") + ' · PORTFOLIO</span><span>' +
-      pad(i) + ' / ' + pad(works.length + 2) + '</span></div>';
+      pad(i) + ' / ' + pad(pageCount) + '</span></div>';
   }
 
   var html = "";
@@ -149,7 +179,7 @@
       '<h1>' + esc(p.name || "") + '<br><em>' + esc(p.tagline || "") + '</em></h1>' +
       '<div class="cover-tag">' + esc(p.location || "") + '</div>' +
       '<p class="cover-intro">' + esc(p.intro || "") + '</p>' +
-      (p.award ? '<div class="cover-award">&#9733; ' + esc(p.award) + '</div>' : '') +
+      (p.award ? '<div class="cover-award"><a href="#saig">&#9733; ' + esc(p.award) + '</a></div>' : '') +
       '<div class="cover-stats">' +
         '<div class="cstat"><b>' + pad(works.length) + '</b><span>WORKS</span></div>' +
         '<div class="cstat"><b>' + works.filter(function (w) { return w.type === "游戏"; }).length + '</b><span>GAMES</span></div>' +
@@ -159,8 +189,25 @@
     '<div class="cover-foot">' + esc(p.enName || "").toUpperCase() + ' · 2026 · GENERATED FROM PORTFOLIO DATA</div>' +
     foot(1) + '</div>';
 
+  /* ---------- 线下赛积分与证书，独立于作品编号 ---------- */
+  var proof = saig.evidence;
+  var sourceLinks = ["players","results","event","entries"].map(function (key) {
+    return '<a href="' + esc(proof.sources[key]) + '">' + esc(saig.labels[key]) + ' ↗</a>';
+  }).join("");
+  html += '<div class="page proof-sheet" id="saig">' +
+    '<div class="kicker">SAIG  /  2026  /  WUHAN</div>' +
+    '<h1>' + esc(saig.competition) + '</h1>' +
+    '<div class="result">' + esc(saig.rank) + ' · ' + esc(saig.scoreLabel) + '</div>' +
+    '<div class="meta"><b>' + esc(p.cnName || "王乾辉") + '</b><span>' + esc(saig.period) + '</span><span>数命SPU社区</span></div>' +
+    '<figure><a href="' + esc(proof.file) + '"><img alt="' + esc(saig.alt) + '" src="' + esc(proof.preview) + '"></a>' +
+    '<figcaption>' + esc(saig.detail) + '　' + esc(saig.certificate) + '</figcaption></figure>' +
+    '<p class="desc">' + esc(saig.context) + '全场 ' + saig.totals.competitors + ' 名选手围绕 ' + saig.totals.orders + ' 个真实订单，提交了 ' + saig.totals.submissions + ' 份作品。</p>' +
+    '<p class="desc">' + esc(saig.registration) + '</p>' +
+    '<div class="proof-sources">' + sourceLinks + '</div>' + foot(2) + '</div>';
+
   /* ---------- 作品页 ---------- */
-  works.forEach(function (w, idx) {
+  function appendRecord(w, idx, isCertificate) {
+    var pageNumber = isCertificate ? works.length + idx + 4 : idx + 3;
     var play = w.play || {};
     var specs = (w.specs || []).map(function (s) {
       return '<tr><td>' + esc(s.k) + '</td><td>' + esc(s.v) + '</td></tr>';
@@ -172,9 +219,9 @@
       return '<span class="tag">' + esc(t) + "</span>";
     }).join("");
 
-    html += '<div class="page">' +
+    html += '<div class="page ' + (isCertificate ? "evidence-page" : "work-page") + '">' +
       '<div class="ghost-num">' + pad(idx + 1) + '</div>' +
-      '<div class="wtype">WORK ' + pad(idx + 1) + ' // ' + esc(w.type || "") + '</div>' +
+      '<div class="wtype">' + (isCertificate ? 'RECORD ' : 'WORK ') + pad(idx + 1) + ' // ' + esc(w.type || "") + '</div>' +
       '<h1>' + esc(w.title) + '</h1>' +
       '<div class="sub">' + esc(w.subtitle || "") + '</div>' +
       '<div class="meta">' +
@@ -189,9 +236,19 @@
       (hls ? '<div class="sec-label">HIGHLIGHTS</div><ul class="hl">' + hls + '</ul>' : "") +
       (specs ? '<div class="sec-label">SPEC</div><table class="specs">' + specs + '</table>' : "") +
       (tags ? '<div style="margin-top:5mm;" class="tags">' + tags + '</div>' : "") +
-      foot(idx + 2) +
+      foot(pageNumber) +
       '</div>';
-  });
+  }
+  works.forEach(function (w,idx) { appendRecord(w,idx,false); });
+
+  /* ---------- 其他凭证 ---------- */
+  html += '<div class="page proof-sheet" id="gsea">' +
+    '<div class="kicker">GSEA  /  2026  /  CHINA</div>' +
+    '<h1>' + esc(gsea.title) + '</h1><p class="result">' + esc(gsea.kind) + '</p>' +
+    '<p class="desc">' + esc(gsea.text) + '</p>' +
+    '<figure><a href="' + esc(gsea.evidence.file) + '"><img src="' + esc(gsea.evidence.preview) + '" alt="' + esc(gsea.title) + '"></a>' +
+    '<figcaption>' + esc(gsea.evidence.label) + '</figcaption></figure>' + foot(works.length+3) + '</div>';
+  certs.forEach(function (w,idx) { appendRecord(w,idx,true); });
 
   /* ---------- 尾页 ---------- */
   var links = (p.links || []).map(function (l) {
@@ -205,7 +262,7 @@
     '<h1>联系方式</h1>' +
     '<div class="end-links">' + links + '</div>' +
     '<p class="desc" style="margin-top:12mm;">以上作品均可提供演示。游戏类作品支持现场试玩或远程演示，硬件设备可实地查看，小说与视频可提供完整稿与成片。</p>' +
-    foot(works.length + 2) +
+    foot(pageCount) +
     '</div>';
 
   document.getElementById("pages").innerHTML = html;
