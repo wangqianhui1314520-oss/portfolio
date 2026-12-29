@@ -199,3 +199,47 @@ test('the published copies of all eight public records stay in sync with the gen
     }
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });
+
+test('canonical pages have distinct titles even after removing punctuation and spaces',()=>{
+  const seen = new Map();
+  for (const u of urls) {
+    const text = read(fileOf(u)).match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(text?.trim(),u);
+    const key = text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+    assert.ok(!seen.has(key),u+' duplicates '+seen.get(key));
+    seen.set(key,u);
+  }
+});
+
+test('each reading links to its visible text and credits the original Chinese poem to the profile',()=>{
+  const source = loadData().poetry.poems;
+  const lists = {};
+  for (const lang of ['zh','en']) {
+    const page = site+lang+'/poetry/', html = read(fileOf(page));
+    const collection = nodes(html).find(x=>x['@type']==='CollectionPage');
+    const parts = collection.hasPart;
+    assert.ok(Array.isArray(parts));
+    assert.equal(parts.length,source.length);
+    assert.equal(new Set(parts.map(p=>p['@id'])).size,source.length);
+    assert.match(collection.name,lang==='zh'?/诗选与原稿/:/Chinese and English/);
+    lists[lang] = parts;
+    for (const [i,p] of parts.entries()) {
+      const poem = source[i];
+      assert.equal(p['@type'],'CreativeWork');
+      assert.equal(p.url,page+'#'+poem.id);
+      assert.equal(p['@id'],p.url);
+      assert.ok(html.includes('<article class="poem-article" id="'+poem.id+'">'));
+      assert.ok(html.includes('<h2>'+p.name+'</h2>'));
+      assert.equal(p.inLanguage,lang==='zh'?'zh-CN':'en');
+      const original = lang==='zh'?p:p.translationOfWork;
+      assert.equal(original.name,poem.title);
+      assert.equal(original.author['@id'],id);
+      assert.ok(html.includes(original.name));
+      if (lang==='en') {
+        assert.ok(html.includes(p.description));
+        assert.equal(p.author,undefined);
+      }
+    }
+  }
+  assert.deepEqual(lists.en.map(p=>p.translationOfWork),lists.zh);
+});

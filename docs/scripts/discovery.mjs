@@ -70,6 +70,20 @@ export function discovery({origin, basePath, data, esc, resource}) {
     if (work) return {...work,creator:author(locale),mainEntityOfPage:canonical};
     const kind = route==='about/'?'AboutPage':route?'CollectionPage':'WebPage';
     const item = page(locale,canonical,title,description,kind);
+    if (route==='poetry/') {
+      // Identify individual originals, not just the portfolio project. The English
+      // readings are translations; the author credit belongs to the Chinese text.
+      item.hasPart = localizedData(data,locale).poetry.poems.map(poem=>{
+        const originalUrl = url('zh/poetry/#'+poem.id);
+        const original = {'@type':'CreativeWork','@id':originalUrl,url:originalUrl,
+          name:poem.originalTitle ?? poem.title,inLanguage:'zh-CN',genre:'诗歌',author:{'@id':id}};
+        if (locale==='zh') return original;
+        const translatedUrl = canonical+'#'+poem.id;
+        return {'@type':'CreativeWork','@id':translatedUrl,url:translatedUrl,
+          name:poem.title,inLanguage:'en',genre:'Poetry',description:'AI-assisted literary translation.',
+          translationOfWork:original};
+      });
+    }
     if (!route || route==='about/') {
       item.about = locale==='en'
         ? {...author(locale),jobTitle:'Game & AI Product Designer',award:localizedData(data,'en').profile.resume.recognition.find(item=>item.id==='saig').title}
