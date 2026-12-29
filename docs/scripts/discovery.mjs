@@ -5,7 +5,11 @@ import {renderTalk} from './talk-record.mjs';
 // Keep print files, duplicate entrypoints and verification files out of both maps.
 export const records = ['wang-qianhui.html', 'talk/coscon26.html', 'sitemap.html'];
 const [profilePath, talkPath, mapPath] = records;
-const updated = '2026-12-29'; // editorial revision, not the build clock
+// Stable publication times of the original profile and its latest editorial revision.
+// ProfilePage requires a DateTime, including the UTC offset. A date alone suits the feeds.
+const profileCreated = '2026-11-21T15:34:41+08:00';
+const revised = '2026-12-29T11:16:48+08:00';
+const updated = revised.slice(0,10);
 const brand = '王乾辉（Tem）';
 const studio = '腾魄斯特软件开发工作室';
 const role = '游戏与 AI 产品策划、独立开发者';
@@ -80,9 +84,12 @@ export function discovery({origin, basePath, data, esc, resource}) {
   function record(pathname, title, description, type, mainEntity, body, image=cover) {
     const canonical = url(pathname);
     const node = page('zh',canonical,title,description,type);
-    node.dateModified = updated;
+    node.dateModified = revised;
     if (mainEntity) node.mainEntity = mainEntity;
-    if (type==='ProfilePage') node.author = {'@id':id};
+    if (type==='ProfilePage') {
+      node.author = {'@id':id};
+      node.dateCreated = profileCreated;
+    }
     const graph = {'@context':'https://schema.org','@graph':[website,node]};
     return `<!doctype html>
 <html lang="zh-CN">

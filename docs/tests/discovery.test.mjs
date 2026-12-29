@@ -69,6 +69,11 @@ test('every language, talk and work credits a single author through accessible a
   assert.equal(main.url,profile);
   assert.equal(main.mainEntity['@id'],id);
   assert.equal(main.mainEntity.name,'王乾辉');
+  for (const date of [main.dateCreated,main.dateModified]) {
+    assert.match(date,/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/);
+    assert.ok(Number.isFinite(Date.parse(date)));
+  }
+  assert.ok(Date.parse(main.dateCreated)<=Date.parse(main.dateModified));
   assert.equal(main.mainEntity.award[0],loadData().profile.resume.recognition.find(e=>e.id==='saig').title);
   const talk = nodes(read('talk/coscon26.html')).find(v=>v['@id']===site+'talk/coscon26.html#presentation');
   assert.equal(talk.author['@id'],id);
