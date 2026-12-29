@@ -16,8 +16,9 @@ function enableProjectPaging(bar) {
   const back = bar.querySelector('[data-case-close]');
   const prev = bar.querySelector('[data-case-step="prev"]');
   const next = bar.querySelector('[data-case-step="next"]');
-  const entry = new URL(back.href);
-  const home = entry.pathname;
+  // Derive the locale from /<locale>/work/<slug>/, not the canonical
+  // close destination: /#works must still return to a filtered /zh/work/.
+  const home = new URL('../../',location.href).pathname;
   const archive = home + 'work/';
   const base = home.replace(/(?:zh|en)\/$/, '');
   const allowed = new Set([base, base+'immersive.html', home, archive]);

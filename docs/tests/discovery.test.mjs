@@ -24,9 +24,9 @@ after(()=>rmSync(out,{recursive:true,force:true}));
 
 test('maps expose only unique, canonical public pages and never private or print assets',()=>{
   const directory = read('sitemap.html');
-  assert.equal(urls.length,40);
+  assert.equal(urls.length,39);
   assert.equal(urls.length,new Set(urls).size);
-  assert.deepEqual(urls.map(fileOf).sort(),files.filter(f=>f.endsWith('.html')&&f!=='immersive.html').sort());
+  assert.deepEqual(urls.map(fileOf).sort(),files.filter(f=>f.endsWith('.html')&&!['zh/index.html','immersive.html'].includes(f)).sort());
   for(const u of urls) {
     assert.ok(u.startsWith(site),u);
     assert.doesNotMatch(u,/[?#]|immersive\.html|print|resume|verify|_archive/);
@@ -40,6 +40,48 @@ test('maps expose only unique, canonical public pages and never private or print
   }
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
   assert.match(read('robots.txt'),/^User-agent: \*\s+Allow: \//);
+});
+
+test('root owns the Chinese landing page, and bookmarks still load the same HTML without a redirect',()=>{
+  const home=read('index.html');
+  for (const filename of ['zh/index.html','immersive.html']) assert.equal(read(filename),home);
+  assert.ok(!urls.includes(site+'zh/'));
+  assert.ok(!urls.includes(site+'immersive.html'));
+  assert.ok(urls.includes(site+'en/'));
+  assert.doesNotMatch(home,/http-equiv="refresh"|location\.replace\(/i);
+  const webpage=nodes(home).find(x=>x['@type']==='WebPage');
+  assert.equal(webpage['@id'],site+'#webpage');
+  assert.equal(webpage.url,site);
+  for (const file of files.filter(fn=>fn.endsWith('.html'))){
+    const html=read(file);
+    for (const [,v] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const url=new URL(v,site+file);
+      if (url.origin===origin) assert.notEqual(url.pathname,basePath+'zh/',file+': '+v);
+    }
+  }
+});
+
+test('sitemap and HTML agree on reciprocal languages, including the canonical home in subdirectories',()=>{
+  const map=read('sitemap.xml');
+  const langs=text=>Object.fromEntries([...text.matchAll(/<(?:xhtml:)?link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(m=>[m[1],m[2]]));
+  const pages=new Map([...map.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/gs)].map(m=>[m[1],m[2]]));
+  assert.equal(pages.size,39);
+  for (const [u,entry] of pages) {
+    const attrs=langs(entry);
+    assert.deepEqual(attrs,langs(read(fileOf(u))),u);
+    if(records.includes(fileOf(u)))continue;
+    assert.deepEqual(Object.keys(attrs).sort(),['en','x-default','zh-CN']);
+    assert.ok([attrs['zh-CN'],attrs.en].includes(u));
+    for(const target of Object.values(attrs)) {
+      assert.ok(pages.has(target),u+' -> '+target);
+      assert.deepEqual(langs(pages.get(target)),attrs);
+    }
+  }
+  const home={'zh-CN':site,en:site+'en/','x-default':site};
+  for (const u of [site,site+'en/'])assert.deepEqual(langs(pages.get(u)),home);
+  for (const p of ['', 'en/', 'zh/about/','en/about/','zh/work/','en/work/']) {
+    assert.match(pages.get(site+p),/<lastmod>2026-12-29<\/lastmod>/);
+  }
 });
 
 test('every language, talk and work credits a single author through accessible anchors and JSON-LD',()=>{
@@ -126,6 +168,25 @@ test('human and machine records agree on the award, authorship, works, sources a
   const rss = read('feed.xml');
   assert.equal((rss.match(/<guid>/g)||[]).length,3);
   for(const path of ['wang-qianhui.html','zh/about/#saig','talk/coscon26.html'])assert.ok(rss.includes('<link>'+site+path+'</link>'));
+});
+
+test('both independent SAIG reports are visible citations, distinct from sameAs and the entrant roster',()=>{
+  const profileHTML=read('wang-qianhui.html');
+  const reports=['https://www.rmzxw.com.cn/c/2026-12-23/4029719.shtml','https://baijiahao.baidu.com/s?id=1885334701115368594'];
+  const main=nodes(profileHTML).find(n=>n['@type']==='ProfilePage');
+  assert.deepEqual(main.citation,reports);
+  assert.deepEqual(main.mainEntity.sameAs,[github]);
+  assert.ok(read('zh/about/index.html').includes('《中国名牌》'));
+  assert.ok(read('en/about/index.html').includes('China Top Brands'));
+  const award=JSON.parse(read('ai-summary.json')).awards[0];
+  assert.deepEqual([award.reference,award.additional_report],reports);
+  for(const link of reports){
+    assert.ok(read('llms.txt').includes(']('+link+')'));
+    for(const file of ['wang-qianhui.html','zh/about/index.html','en/about/index.html']){
+      const page=read(file);
+      assert.ok(page.slice(page.indexOf('<body')).includes('href="'+link+'"'),file);
+    }
+  }
 });
 
 test('the published copies of all eight public records stay in sync with the generator',()=>{

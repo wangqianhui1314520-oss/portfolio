@@ -55,7 +55,8 @@ test('all 14 cases page in both directions in the same order as the home collect
  assert.equal(new Set(order).size,14);
  for(const locale of ['zh','en'])for(const [index,id] of order.entries()){
   const html=read(`${locale}/work/${id}/index.html`);
-  assert.ok(html.includes(`data-case-close href="/${locale}/#works"`));
+  const home=locale==='zh'?'/':'/en/';
+  assert.ok(html.includes(`data-case-close href="${home}#works"`));
   for(const [step,delta] of [['prev',-1],['next',1]]){
    const other=order[(index+delta+order.length)%order.length];
    assert.ok(html.includes(`data-case-step="${step}" rel="${step}" href="/${locale}/work/${other}/"`),id+' '+step);
@@ -63,4 +64,33 @@ test('all 14 cases page in both directions in the same order as the home collect
   assert.match(html,/class="t4-position"><b>\d{2}<\/b> \/ 14<\/span>/);
   assert.ok(html.indexOf('case-exhibition.css')<html.indexOf('tem3-reading.css'),'dark project palette wins the cascade');
  }
+});
+
+test('case close respects the archive, old home aliases and direct visits at root and in subdirectories',()=>{
+  const run=(base,language,source)=>{
+    const origin='https://example.test';
+    const folder=base+language+'/';
+    const canonical=language==='zh'?base:folder;
+    const back={href:origin+canonical+'#works',setAttribute(k,v){this[k]=v;}};
+    const bar={querySelector:q=>q==='[data-case-close]'?back:{}};
+    const loc=new URL(folder+'work/anyao/',origin);
+    const document={querySelector:q=>q==='main'?{addEventListener(){}}:bar,addEventListener(){}};
+    const navigation={currentEntry:{index:1},entries:()=>[{url:new URL(source,origin).href}]};
+    const context={window:{navigation},document,location:loc,URL,matchMedia:()=>({matches:true}),addEventListener(){}};
+    vm.runInNewContext(read('assets/js/tem3-reading.js'),context);
+    return [back.href,Object.hasOwn(back,'data-archive-return')];
+  };
+  for(const prefix of ['/','/staging/author/'])for(const locale of ['zh','en']){
+    const origin='https://example.test';
+    const localized=prefix+locale+'/';
+    const expected=origin+(locale==='zh'?prefix:localized)+'#works';
+    const grid=localized+'work/?category=forge&view=list#projects';
+    assert.deepEqual(run(prefix,locale,grid),[origin+grid,true]);
+    for(const old of [localized+'#works',prefix+'#works',prefix+'immersive.html?work=anyao']){
+      assert.deepEqual(run(prefix,locale,old),[origin+old,false]);
+    }
+    for(const bad of [prefix+'other/','https://unrelated.test'+grid,prefix+'work/']){
+      assert.deepEqual(run(prefix,locale,bad),[expected,false]);
+    }
+  }
 });

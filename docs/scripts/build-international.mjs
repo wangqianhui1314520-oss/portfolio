@@ -26,7 +26,9 @@ export function buildInternational({outDir = workspace, origin = 'https://wqh-te
   if (!/^https?:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(origin)) throw new Error('SITE_ORIGIN must be an HTTP(S) origin without a path.');
   if (!/^\/(?:[\w-]+\/)*$/.test(basePath)) throw new Error('SITE_BASE_PATH must be / or a directory path ending in /.');
   const asset = path => basePath + path;
-  const href = (locale, path = '') => localePath(locale, path, basePath);
+  // /zh/ is a compatibility alias. Only the Chinese home lives at the root;
+  // deep links and the English home keep their language prefix.
+  const href = (locale, path = '') => locale === 'zh' && !path ? basePath : localePath(locale, path, basePath);
   const workHref = (locale, id) => projectPath(locale, id, basePath);
   const files = [];
   const temGlyph = '<svg class="tem-glyph" width="42" height="38" viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M2 5 43 5 36 12H4ZM11 16H22L28 12H34L24 36H19L19 21Z"/><path fill="#ed9e54" d="M41 0 42.6 4.2 47 6 42.6 7.8 41 12 39.3 7.8 35 6 39.3 4.2Z"/></svg>';
@@ -38,8 +40,8 @@ export function buildInternational({outDir = workspace, origin = 'https://wqh-te
   const orbitalReadingStyle = () => `<script type="module" src="${asset('assets/js/aurora-reading.js')}?v=${fingerprint('assets/js/aurora-reading.js')}"></script><link rel="stylesheet" href="${asset('assets/css/orbital-reading.css')}?v=${fingerprint('assets/css/orbital-reading.css')}">`;
   function save(path, contents) {const full = resolve(outDir, path);mkdirSync(dirname(full), {recursive:true});writeFileSync(full, contents);files.push(path);}
   const publicInfo = discovery({origin, basePath, data, esc, resource});
-  function metadata(locale, route, title, description, cover = publicInfo.cover, work = null, root = false) {
-    const canonical = origin + (root ? basePath : href(locale, route));
+  function metadata(locale, route, title, description, cover = publicInfo.cover, work = null) {
+    const canonical = origin + href(locale, route);
     const schema = publicInfo.schema(locale, route, canonical, title, description, work);
     return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="${route.startsWith('work/') ? '#060b13' : '#080e18'}"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="zh-CN" href="${origin + href('zh',route)}"><link rel="alternate" hreflang="en" href="${origin + href('en',route)}"><link rel="alternate" hreflang="x-default" href="${origin + (route ? href('en',route) : basePath)}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(canonical)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${origin + asset(cover)}"><meta property="og:locale" content="${locale === 'en' ? 'en_US' : 'zh_CN'}"><meta property="og:site_name" content="${publicInfo.brand}">${publicInfo.headLinks}<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${asset('assets/covers/tem-mark.svg')}" type="image/svg+xml"><script type="application/ld+json">${json(schema)}</script>`;
   }
@@ -256,7 +258,7 @@ export function buildInternational({outDir = workspace, origin = 'https://wqh-te
     function resultRecord(e) {
       const {file,preview,sources}=e.evidence;
       const link = (key,label) => `<a href="${esc(sources[key])}" hreflang="zh-CN" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
-      const links = ['results','event','entries'].map(key=>link(key,e.labels[key])).join('');
+      const links = ['results','brandReport','event','entries'].map(key=>link(key,e.labels[key])).join('');
       const totals = Object.entries(e.totals).map(([key,value])=>`<div><dt>${esc(e.statLabels[key])}</dt><dd>${value.toLocaleString(locale==='en'?'en-US':'zh-CN',{useGrouping:locale==='en'})}</dd></div>`).join('');
       return `<article class="recognition-item" data-featured id="saig" tabindex="-1" aria-labelledby="saig-heading">
         <header class="saig-header"><div class="saig-meta">${choose(locale,'王乾辉','Wang Qianhui')} · <time datetime="${e.date}">${esc(e.period)}</time></div>
@@ -367,11 +369,10 @@ export function buildInternational({outDir = workspace, origin = 'https://wqh-te
     const description=choose(locale,
       `王乾辉（Tem），游戏与 AI 产品策划、独立开发者，主理腾魄斯特软件开发工作室。以 ${saig.scoreLabel}获${saig.title}。代表作有《元末逐鹿》、安药智能药盒和《大肥鱼 · 本地伴侣》。`,
       `Wang Qianhui (Tem), game and AI product designer. ${saig.title} with ${saig.scoreLabel}. Explore games, AI products, hardware and writing.`);
-    const renderUniverse=(root=false)=>translateMarkup(renderShell(locale,d).replace('{{ORBITAL_DECK}}',orbitalMarkup(locale)).replaceAll('{{ASSET_VERSION}}',assetVersion).replaceAll('{{LANG}}',locale==='en'?'en':'zh-CN').replaceAll('{{BASE}}',basePath).replaceAll('{{META}}',metadata(locale,'',title,description,undefined,null,root)).replaceAll('{{WORK}}',href(locale,'work/')).replaceAll('{{ABOUT}}',href(locale,'about/')).replaceAll('{{POETRY}}',href(locale,'poetry/')).replaceAll('{{OTHER}}',href(locale==='en'?'zh':'en')).replaceAll('{{OTHER_LABEL}}',locale==='en'?'中文':'English').replaceAll('{{OTHER_LANG}}',locale==='en'?'zh-CN':'en'),locale);
-    save(locale+'/index.html',renderUniverse());
-    // The main site IS the root document. immersive.html stays as an alias for
-    // links already shared; both canonicalise to the domain root.
-    if(locale==='zh'){save('index.html',renderUniverse(true));save('immersive.html',renderUniverse(true));}
+    const home=translateMarkup(renderShell(locale,d).replace('{{ORBITAL_DECK}}',orbitalMarkup(locale)).replaceAll('{{ASSET_VERSION}}',assetVersion).replaceAll('{{LANG}}',locale==='en'?'en':'zh-CN').replaceAll('{{BASE}}',basePath).replaceAll('{{META}}',metadata(locale,'',title,description)).replaceAll('{{WORK}}',href(locale,'work/')).replaceAll('{{ABOUT}}',href(locale,'about/')).replaceAll('{{POETRY}}',href(locale,'poetry/')).replaceAll('{{OTHER}}',href(locale==='en'?'zh':'en')).replaceAll('{{OTHER_LABEL}}',locale==='en'?'中文':'English').replaceAll('{{OTHER_LANG}}',locale==='en'?'zh-CN':'en'),locale);
+    // Keep old launch links, query strings and hashes functional, without redirects.
+    save(locale+'/index.html',home);
+    if(locale==='zh'){save('index.html',home);save('immersive.html',home);}
     save(locale+'/work/index.html',workIndex(locale,d));save(locale+'/about/index.html',aboutPage(locale,d));save(locale+'/poetry/index.html',poetryPage(locale,d));
     for(const work of d.works.filter(w=>categories[w.sector]))save(locale+'/work/'+work.id+'/index.html',casePage(locale,d,work));
   }
@@ -386,10 +387,12 @@ export function buildInternational({outDir = workspace, origin = 'https://wqh-te
     const target = language==='zh-CN' ? href('zh',route) : language==='en'||route ? href('en',route) : basePath;
     return `<xhtml:link rel="alternate" hreflang="${language}" href="${origin+target}"/>`;
   }).join('');
+  // Major editorial changes only. Never advance dates just because the site was built.
+  const revisedPages = new Map([['','2026-12-29'],['about/','2026-12-29'],['work/','2026-12-29']]);
   const sitemap=[
-    mapEntry(origin+basePath, variants('')),
-    ...records.map(record=>mapEntry(origin+asset(record),'',publicInfo.updated)),
-    ...routes.flatMap(route=>['zh','en'].map(locale=>mapEntry(origin+href(locale,route),variants(route))))
+    ...routes.flatMap(route=>['zh','en'].map(locale=>
+      mapEntry(origin+href(locale,route),variants(route),revisedPages.get(route)))),
+    ...records.map(record=>mapEntry(origin+asset(record),'',publicInfo.updated))
   ].join('\n');
   save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+sitemap+'</urlset>');
   save('robots.txt','User-agent: *\nAllow: /\nDisallow: '+basePath+'_archive/\nSitemap: '+origin+basePath+'sitemap.xml\n');

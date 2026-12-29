@@ -8,7 +8,7 @@ const [profilePath, talkPath, mapPath] = records;
 // Stable publication times of the original profile and its latest editorial revision.
 // ProfilePage requires a DateTime, including the UTC offset. A date alone suits the feeds.
 const profileCreated = '2026-11-21T15:34:41+08:00';
-const revised = '2026-12-29T11:16:48+08:00';
+const revised = '2026-12-29T17:26:45+08:00';
 const updated = revised.slice(0,10);
 const brand = '王乾辉（Tem）';
 const studio = '腾魄斯特软件开发工作室';
@@ -89,6 +89,8 @@ export function discovery({origin, basePath, data, esc, resource}) {
     if (type==='ProfilePage') {
       node.author = {'@id':id};
       node.dateCreated = profileCreated;
+      // The two reports corroborate the score. They are citations, not identity profiles.
+      node.citation = [sources.results, sources.brandReport];
     }
     const graph = {'@context':'https://schema.org','@graph':[website,node]};
     return `<!doctype html>
@@ -156,7 +158,7 @@ ${headLinks}
       <div><h2 id="saig-title">${saig.short}</h2>
         <p>${result}</p>
         <p>两天共 16 小时，我从真实订单中自主选题，独立完成开发和交付。比赛按订单累计积分排名，我登记的作品是《${saig.listedWork}》（选手编号 ${saig.entrant}）。</p>
-        <div class="links"><a href="${sources.results}">人民政协网赛果 ↗</a><a href="${sources.players}">官网选手名单 ↗</a><a href="${path('zh/about/#saig')}">参赛记录 →</a><a href="${path(saig.evidence.file)}">证书电子转录件（PDF）↗</a></div>
+        <div class="links"><a href="${sources.results}">人民政协网赛果 ↗</a><a href="${sources.brandReport}">《中国名牌》报道 ↗</a><a href="${sources.players}">官网选手名单 ↗</a><a href="${path('zh/about/#saig')}">参赛记录 →</a><a href="${path(saig.evidence.file)}">证书电子转录件（PDF）↗</a></div>
       </div>
     </section>
     <section class="entry" id="coscon" aria-labelledby="talk-title">
@@ -190,7 +192,7 @@ ${headLinks}
       <h1>${brand}的站点地图</h1>
       <p class="lead">${esc(summary)}</p>
       ${group('个人资料', [['王乾辉简介',path(profilePath)],['个人网站首页',path('')],['经历与荣誉',path('zh/about/')],[saig.short,path('zh/about/#saig')],[talkTitle,path(talkPath)],['GitHub',github]])}
-      ${group('中文作品', [['中文首页',path('zh/')],['全部作品',path('zh/work/')],['诗集阅读',path('zh/poetry/')],...list('zh')])}
+      ${group('中文作品', [['全部作品',path('zh/work/')],['诗集阅读',path('zh/poetry/')],...list('zh')])}
       ${group('English portfolio', [['Home',path('en/')],['About Wang Qianhui',path('en/about/')],['All work',path('en/work/')],['Read poetry',path('en/poetry/')],...list('en')],'en')}
       ${group('订阅与数据', [['RSS',path('feed.xml')],['人物摘要（JSON）',path('ai-summary.json')],['常见问题（JSON）',path('ai/faq.json')],['资料索引（文本）',path('llms.txt')],['XML 站点地图',path('sitemap.xml')]])}
     </div>`;
@@ -207,7 +209,7 @@ ${headLinks}
     const files = {person:profile,talk,works:url('zh/work/'),llms:url('llms.txt'),github,saig:url('zh/about/#saig')};
     const proof = {event:saig.competition,date:saig.date,location:'中国武汉',category:'线下赛积分',rank:saig.place,
       points:saig.score,certificate_id:saig.certificate,entrant_id:saig.entrant,listed_work:saig.listedWork,
-      certificate_transcription:url(saig.evidence.file),reference:sources.results,roster:sources.players};
+      certificate_transcription:url(saig.evidence.file),reference:sources.results,additional_report:sources.brandReport,roster:sources.players};
     const info = {
       site:origin+basePath.replace(/\/$/,''),brand:person.name,description:summary,
       entity:{id,name:person.name,alternateName:person.alternateName,type:'Person',description:summary,
@@ -237,6 +239,7 @@ ${result}${roster}
 
 - [${saig.short}](${files.saig})：[证书电子转录件](${proof.certificate_transcription})。
 - [人民政协网赛果报道](${sources.results})：线下赛排名与积分。
+- [《中国名牌》：武汉企业出题，108 名选手用 AI 现场接单](${sources.brandReport})：线下赛前三名及得分。
 - [赛事选手名单](${sources.players})：参赛登记信息。
 - [武汉市赛事简报](${sources.event})：赛程与地点。
 

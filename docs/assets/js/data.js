@@ -1018,6 +1018,7 @@ window.PORTFOLIO_DATA.locales = {en:{
       sources: {
         players: 'https://www.dlife.love/players/',
         results: 'https://www.rmzxw.com.cn/c/2026-12-23/4029719.shtml',
+        brandReport: 'https://baijiahao.baidu.com/s?id=1885334701115368594',
         event: 'https://tc.wuhan.gov.cn/sy/gzdt/202612/t20261221_2899392.shtml',
         entries: 'https://www.cnfin.com/hg-lb/detail/20261222/4512315_1.html'
       }
@@ -1034,7 +1035,7 @@ window.PORTFOLIO_DATA.locales = {en:{
     registration: `官网登记作品《${result.listedWork}》 · 选手编号 ${result.entrant}`,
     detail: '证书为个人电子转录件，按纸质原件整理。',
     label: '查看证书 PDF', alt: '王乾辉的 SAIG 线下赛积分第三名荣誉证书，个人电子转录件',
-    labels: {players:'官网选手名单',results:'赛果报道',event:'武汉市赛事简报',entries:'新华财经'}
+    labels: {players:'官网选手名单',results:'人民政协网',brandReport:'《中国名牌》',event:'武汉市赛事简报',entries:'新华财经'}
   };
   const en = {
     kind: 'Award', short: 'SAIG · 3rd Place (On-site)',
@@ -1047,7 +1048,7 @@ window.PORTFOLIO_DATA.locales = {en:{
     registration: `Roster entry: ${result.listedWork} · Competitor ${result.entrant}`,
     detail: 'Personal transcription of the original paper certificate.',
     label: 'View certificate PDF', alt: 'Personal transcription of Wang Qianhui’s SAIG certificate for third place in the on-site round',
-    labels: {players:'Official roster',results:'Results report',event:'Wuhan city brief',entries:'Xinhua Finance'}
+    labels: {players:'Official roster',results:'Results report',brandReport:'China Top Brands',event:'Wuhan city brief',entries:'Xinhua Finance'}
   };
   for (const [locale,profile,copy] of [['zh',data.profile,zh],['en',data.locales.en.profile,en]]) {
     const title = locale==='zh' ? copy.competition+copy.rank : 'SAIG 2026 · 3rd place in the on-site points standings';

@@ -204,7 +204,8 @@ test('every generated page has reciprocal language metadata and existing local d
    assert.ok(nav,'The gallery must keep the shared main navigation.');
    assert.match(nav,/<button\b[^>]*\bdata-menu-toggle\b[^>]*\baria-expanded="false"[^>]*\baria-controls="ribbonMenu"/);
    assert.match(nav,new RegExp(`<a aria-current="page" href="/portfolio/${locale}/work/">`));
-   for(const destination of [`/portfolio/${locale}/#about"`,`/portfolio/${locale}/#lab"`,`/portfolio/${locale}/#contact"`])assert.ok(nav.includes(destination),'Main navigation must reach '+destination);
+   const launch = locale==='zh'?'/portfolio/':'/portfolio/en/';
+   for(const destination of ['about','lab','contact'].map(id=>launch+'#'+id+'"'))assert.ok(nav.includes(destination),'Main navigation must reach '+destination);
    assert.match(nav,/<a\b[^>]*class="contact-nav"[^>]*\bdata-about-open\b/,'Contact opens the in-page contact panel.');
    const footer=directory.match(/<footer\b[^>]*class="ribbon-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
    assert.ok(footer.includes('mailto:')&&footer.includes('douyin.com'),'The footer keeps direct contact links.');
@@ -270,7 +271,7 @@ test('every generated page has reciprocal language metadata and existing local d
    const durations={growth:48.018,yuanmo:163.933,zhihu:190};
    let end=0;for(const cue of original.international.guides[id]){assert.ok(cue.start>=end);assert.ok(cue.end>cue.start);assert.ok(cue.end<=durations[id]);end=cue.end;}
   }
-  const sitemap=readFileSync(resolve(output,'sitemap.xml'),'utf8');assert.equal((sitemap.match(/<url>/g)||[]).length,40);
+  const sitemap=readFileSync(resolve(output,'sitemap.xml'),'utf8');assert.equal((sitemap.match(/<url>/g)||[]).length,39);
   assert.match(sitemap,/<loc>https:\/\/example.test\/portfolio\/<\/loc>/);
   // The root document is the main site itself: no redirect, canonical points at the root.
   const rootEntry=readFileSync(resolve(output,'index.html'),'utf8');
@@ -281,6 +282,10 @@ test('every generated page has reciprocal language metadata and existing local d
   const alias=readFileSync(resolve(output,'immersive.html'),'utf8');
   assert.match(alias,/<link rel="canonical" href="https:\/\/example.test\/portfolio\/">/);
   assert.match(alias,/id="space"/);
+  assert.equal(readFileSync(resolve(output,'zh/index.html'),'utf8'),rootEntry);
+  assert.equal(alias,rootEntry);
+  assert.ok(!sitemap.includes('https://example.test/portfolio/zh/"'));
+  assert.ok(!sitemap.includes('<loc>https://example.test/portfolio/zh/</loc>'));
   assert.match(readFileSync(resolve(output,'robots.txt'),'utf8'),/Sitemap: https:\/\/example.test\/portfolio\/sitemap.xml/);
  }finally{rmSync(output,{recursive:true,force:true});}
 });
