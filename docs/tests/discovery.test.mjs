@@ -78,6 +78,11 @@ test('every language, talk and work credits a single author through accessible a
   const talk = nodes(read('talk/coscon26.html')).find(v=>v['@id']===site+'talk/coscon26.html#presentation');
   assert.equal(talk.author['@id'],id);
   assert.equal(talk.recordedAt.startDate,'2026-11-14T15:00:00+08:00');
+  assert.equal(talk.recordedAt.performer['@id'],id);
+  assert.equal(talk.recordedAt.location.address.addressLocality,'杭州市');
+  assert.equal(talk.recordedAt.image,site+'assets/certificates/coscon26-agenda.jpg');
+  assert.deepEqual(talk.recordedAt.organizer.map(o=>o.name),['开源社','Datawhale']);
+  assert.equal(talk.recordedAt.offers,undefined);
 });
 
 test('single-language pages have working resources and fragment targets in subdirectory builds',()=>{

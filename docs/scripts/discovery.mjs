@@ -84,7 +84,7 @@ export function discovery({origin, basePath, data, esc, resource}) {
   function record(pathname, title, description, type, mainEntity, body, image=cover) {
     const canonical = url(pathname);
     const node = page('zh',canonical,title,description,type);
-    node.dateModified = revised;
+    node.dateModified = pathname===talkPath ? '2026-12-29T11:52:46+08:00' : revised;
     if (mainEntity) node.mainEntity = mainEntity;
     if (type==='ProfilePage') {
       node.author = {'@id':id};
@@ -279,9 +279,15 @@ ${items.map(([title,link,date,desc])=>`<item><title>${esc(title)}</title><link>$
     const talkBody = renderTalk({basePath, github, agenda, speech, presentation, esc});
     const presentationRecord = {'@type':'CreativeWork','@id':talk+'#presentation',name:'安药智能药盒',inLanguage:'zh-CN',
       author:{'@id':id},description:presentation,dateCreated:'2026-11-14',url:talk,
-      recordedAt:{'@type':'Event',name:conference+' · AI for Healthcare',
+      // This is a past talk, not a ticket offer. Credit the speaker separately from the organizers.
+      recordedAt:{'@type':'Event',name:"COSCon'26 · AI for Healthcare：《安药智能药盒》",
         startDate:'2026-11-14T15:00:00+08:00',endDate:'2026-11-14T15:30:00+08:00',
-        location:{'@type':'Place',name:'杭州云谷之芯 -1F 咖啡厅'},url:agenda},
+        eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+        description:speech+presentation,performer:{'@id':id},image:url('assets/certificates/coscon26-agenda.jpg'),
+        organizer:[{'@type':'Organization',name:'开源社',url:'https://kaiyuanshe.cn/'},
+          {'@type':'Organization',name:'Datawhale',url:'https://datawhale.cn/'}],
+        location:{'@type':'Place',name:'云谷之芯 -1F 咖啡厅',address:{'@type':'PostalAddress',
+          streetAddress:'云谷中心 · 云谷之芯 -1F 咖啡厅',addressLocality:'杭州市',addressRegion:'浙江省',addressCountry:'CN'}},url:agenda},
       about:{'@type':'CreativeWork',name:'安药智能药盒',url:origin+workPath('anyao')}};
     save(talkPath,record(talkPath,talkTitle,speech+'演讲记录、项目设计与官方议程。','WebPage',presentationRecord,talkBody,'assets/covers/anyao-cover.jpg'));
     save(mapPath,record(mapPath,brand+'的站点地图','王乾辉的个人简介、竞赛记录、公开演讲和中英文作品目录。','CollectionPage',null,mapBody()));

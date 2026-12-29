@@ -13,9 +13,11 @@ export function renderTalk({basePath, github, agenda, speech, presentation, esc}
       <dt>会议</dt><dd>第十一届中国开源年会（COSCon'26）</dd>
       <dt>论坛</dt><dd>AI for Healthcare · Khub 智能药盒项目组社区开源共建伙伴</dd>
       <dt>时间</dt><dd><time datetime="2026-11-14T15:00:00+08:00">2026 年 11 月 14 日 15:00–15:30</time></dd>
-      <dt>地点</dt><dd>杭州 · 云谷之芯 -1F 咖啡厅</dd>
-      <dt>出品社区</dt><dd>KHub 罕见病开源社区、CHANGE Foundation、开源社、Datawhale</dd>
+      <dt>地点</dt><dd>浙江省杭州市 · 云谷中心 · 云谷之芯 -1F 咖啡厅</dd>
+      <dt>大会主办</dt><dd><a href="https://kaiyuanshe.cn/">开源社</a>、<a href="https://datawhale.cn/">Datawhale</a></dd>
+      <dt>出品社区</dt><dd>CHANGE Foundation、小 X 宝社区、K-Hub 罕见病开源社区</dd>
     </dl>
+    <div class="links"><a href="${basePath}assets/certificates/coscon26-agenda.jpg">论坛议程海报（节选）↗</a><a href="${basePath}assets/certificates/coscon26-lecturer-cert.jpg">王乾辉讲师证书 ↗</a></div>
   </section>
   <section class="copy">
     <h2>药盒打开了，然后呢？</h2>
