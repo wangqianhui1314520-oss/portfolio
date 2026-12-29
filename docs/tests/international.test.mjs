@@ -90,8 +90,8 @@ test('every generated page has reciprocal language metadata and existing local d
  const output=mkdtempSync(resolve(tmpdir(),'tem-international-test-'));
  try{
   const files=buildInternational({outDir:output,origin:'https://example.test',basePath:'/portfolio/'});
-  assert.equal(files.length,44);
-  const pages=files.filter(f=>f.endsWith('.html'));
+  assert.equal(files.length,52);
+  const pages=files.filter(f=>f.endsWith('.html')&&!['wang-qianhui.html','talk/coscon26.html','sitemap.html'].includes(f));
   assert.equal(pages.length,38);
   for(const path of pages){
    const html=readFileSync(resolve(output,path),'utf8');
@@ -270,7 +270,7 @@ test('every generated page has reciprocal language metadata and existing local d
    const durations={growth:48.018,yuanmo:163.933,zhihu:190};
    let end=0;for(const cue of original.international.guides[id]){assert.ok(cue.start>=end);assert.ok(cue.end>cue.start);assert.ok(cue.end<=durations[id]);end=cue.end;}
   }
-  const sitemap=readFileSync(resolve(output,'sitemap.xml'),'utf8');assert.equal((sitemap.match(/<url>/g)||[]).length,37);
+  const sitemap=readFileSync(resolve(output,'sitemap.xml'),'utf8');assert.equal((sitemap.match(/<url>/g)||[]).length,40);
   assert.match(sitemap,/<loc>https:\/\/example.test\/portfolio\/<\/loc>/);
   // The root document is the main site itself: no redirect, canonical points at the root.
   const rootEntry=readFileSync(resolve(output,'index.html'),'utf8');

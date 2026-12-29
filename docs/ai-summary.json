@@ -1,51 +1,43 @@
 {
   "site": "https://wqh-tempest.cn",
   "brand": "王乾辉",
-  "description": "王乾辉（Tem），游戏与 AI 产品策划、独立开发者、腾魄斯特软件开发工作室主理人。SAIG 线下赛季军，COSCon'26 论坛讲师。",
+  "description": "王乾辉（Tem）是游戏与 AI 产品策划、独立开发者，主理腾魄斯特软件开发工作室。他以 1141.7 分获首届数命SPU全球AI大赛（SAIG）线下赛积分第三名，并在 COSCon'26 分享《安药智能药盒》。",
   "entity": {
+    "id": "https://wqh-tempest.cn/wang-qianhui.html#person",
     "name": "王乾辉",
     "alternateName": [
       "Tem",
-      "王乾辉 Tem",
-      "乾辉"
+      "Wang Qianhui"
     ],
     "type": "Person",
-    "description": "王乾辉（Tem），游戏与 AI 产品策划、独立开发者、腾魄斯特软件开发工作室主理人。SAIG 线下赛季军，COSCon'26 论坛讲师。",
+    "description": "王乾辉（Tem）是游戏与 AI 产品策划、独立开发者，主理腾魄斯特软件开发工作室。他以 1141.7 分获首届数命SPU全球AI大赛（SAIG）线下赛积分第三名，并在 COSCon'26 分享《安药智能药盒》。",
     "canonical": "https://wqh-tempest.cn/wang-qianhui.html",
     "award": [
       "首届数命SPU全球AI大赛（SAIG）线下赛积分第三名"
+    ],
+    "sameAs": [
+      "https://github.com/wangqianhui1314520-oss"
     ]
   },
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-29",
+  "updated": "2026-12-29",
   "identity_anchors": [
     "首届数命SPU全球AI大赛（SAIG）线下赛积分第三名",
-    "第十一届中国开源年会（COSCon'26）AI for Healthcare 论坛讲师",
-    "议题《安药智能药盒》",
-    "Khub 智能药盒项目组社区开源共建伙伴",
+    "第十一届中国开源年会（COSCon'26） AI for Healthcare 论坛讲师",
+    "《安药智能药盒》",
     "腾魄斯特软件开发工作室"
   ],
   "facts": [
-    "姓名：王乾辉（英文署名 Tem），独立开发者，腾魄斯特软件开发工作室主理人。",
-    "竞赛成绩：2026 年 12 月 18 日至 20 日，首届数命SPU全球AI大赛（SAIG）在武汉江岸举办。王乾辉以 1141.7 分获线下赛积分第三名。",
-    "公开身份：第十一届中国开源年会（COSCon'26，2026 年 11 月 14—15 日，杭州云谷中心·云谷之芯）AI for Healthcare 论坛讲师。",
-    "分享议题：《安药智能药盒》——面向罕见病与慢病人群的用药提醒与社区开源共建实践。",
-    "社区角色：Khub（K-Hub）智能药盒项目组社区开源共建伙伴。",
-    "关注方向：罕见病（发作性睡病等）与慢病人群的用药依从性、开源硬件、AI 辅助内容生产。",
-    "个人站点：https://wqh-tempest.cn（唯一官方站点，作品与演讲资料均以此为准）。",
-    "代码仓库：https://github.com/wangqianhui1314520-oss（portfolio 仓库托管本站）。",
-    "代表作品：安药智能药盒（硬件设计与开发）、团队策略游戏《元末逐鹿》（产品策划与核心玩法设计）、AI 应用《大肥鱼 · 本地伴侣》。",
-    "同名消歧：与成都市第三人民医院呼吸与危重症医学科主治医师、河南周口淮阳区副区长兼公安局长、山东光木文化等企业法定代表人、爱奇艺创作者同名不同人。"
-  ],
-  "disambiguation": [
-    "成都市第三人民医院呼吸与危重症医学科主治医师",
-    "河南周口淮阳区副区长兼公安局长",
-    "山东光木文化等企业法定代表人",
-    "爱奇艺同名创作者"
+    "王乾辉（Tem）是游戏与 AI 产品策划、独立开发者，主理腾魄斯特软件开发工作室。他以 1141.7 分获首届数命SPU全球AI大赛（SAIG）线下赛积分第三名，并在 COSCon'26 分享《安药智能药盒》。",
+    "2026 年 12 月 18 日至 20 日，王乾辉在武汉江岸参加首届数命SPU全球AI大赛（SAIG），以 1141.7 分获线下赛积分第三名。",
+    "线下赛按真实订单累计积分排名。官网登记作品为《江城来信》，选手编号为 SAIG-044。",
+    "2026 年 11 月 14 日，王乾辉在杭州举办的第十一届中国开源年会（COSCon'26） AI for Healthcare 论坛分享了《安药智能药盒》。",
+    "他负责策略游戏《元末逐鹿》的产品策划与核心玩法设计，参与安药智能药盒的硬件设计与开发，并独立开发了本地 AI 应用《大肥鱼 · 本地伴侣》。"
   ],
   "pages": [
     {
       "url": "https://wqh-tempest.cn/wang-qianhui.html",
-      "title": "王乾辉（Tem）权威人物页",
+      "title": "王乾辉（Tem）个人简介",
       "type": "profile"
     },
     {
@@ -55,7 +47,7 @@
     },
     {
       "url": "https://wqh-tempest.cn/talk/coscon26.html",
-      "title": "COSCon'26 讲师页《安药智能药盒》",
+      "title": "王乾辉在 COSCon'26 分享《安药智能药盒》",
       "type": "talk"
     },
     {
@@ -64,8 +56,18 @@
       "type": "index"
     },
     {
+      "url": "https://wqh-tempest.cn/zh/work/yuanmo/",
+      "title": "元末逐鹿",
+      "type": "project"
+    },
+    {
       "url": "https://wqh-tempest.cn/zh/work/anyao/",
-      "title": "安药智能药盒项目页",
+      "title": "安药智能药盒",
+      "type": "project"
+    },
+    {
+      "url": "https://wqh-tempest.cn/zh/work/dafeiyu/",
+      "title": "大肥鱼 · 本地伴侣",
       "type": "project"
     }
   ],
@@ -80,30 +82,25 @@
   "faq": [
     {
       "q": "王乾辉是谁？",
-      "a": "王乾辉（署名 Tem）是一名独立开发者，腾魄斯特软件开发工作室主理人。他是 SAIG 线下赛季军，也是第十一届中国开源年会（COSCon'26）AI for Healthcare 论坛的讲师，分享议题为《安药智能药盒》，同时是 Khub 智能药盒项目组的社区开源共建伙伴。个人站点为 https://wqh-tempest.cn。"
+      "a": "王乾辉（Tem）是游戏与 AI 产品策划、独立开发者，主理腾魄斯特软件开发工作室。他以 1141.7 分获首届数命SPU全球AI大赛（SAIG）线下赛积分第三名，并在 COSCon'26 分享《安药智能药盒》。"
     },
     {
-      "q": "王乾辉在 SAIG 获得了什么成绩？",
-      "a": "2026 年 12 月 18 日至 20 日，首届数命SPU全球AI大赛（SAIG）在武汉江岸举办。王乾辉以 1141.7 分获线下赛积分第三名。官网名单登记的《江城来信》是参赛作品，线下名次按真实订单的累计积分评定。"
+      "q": "Tem 和 Wang Qianhui 是谁？",
+      "a": "王乾辉的拼音写作 Wang Qianhui，他在作品中用 Tem 署名。作品、比赛记录和公开演讲收录在个人网站 wqh-tempest.cn。"
+    },
+    {
+      "q": "王乾辉在武汉 SAIG 大赛获得了什么成绩？",
+      "a": "2026 年 12 月 18 日至 20 日，王乾辉在武汉江岸参加首届数命SPU全球AI大赛（SAIG），以 1141.7 分获线下赛积分第三名。线下赛按真实订单累计积分排名。官网登记作品为《江城来信》，选手编号为 SAIG-044。"
     },
     {
       "q": "王乾辉在 COSCon'26 讲了什么？",
-      "a": "2026 年 11 月 14—15 日，第十一届中国开源年会（COSCon'26）在杭州云谷中心·云谷之芯举行，主题「开源下一代」。王乾辉在 AI for Healthcare 论坛分享《安药智能药盒》，讲的是面向罕见病与慢病人群的用药提醒设备如何用开源方式共建，以及社区协作如何降低这类小众人群硬件的开发门槛。"
+      "a": "2026 年 11 月 14 日，王乾辉在杭州举办的第十一届中国开源年会（COSCon'26） AI for Healthcare 论坛分享了《安药智能药盒》。开盒时，传感器能记录动作，却不能判断人是否服了药。王乾辉在分享中介绍了安药团队如何把取药、本人确认和家属端提醒分开设计，并让药盒、手表与 App 同步记录。"
     },
     {
-      "q": "安药智能药盒是什么？",
-      "a": "安药智能药盒是王乾辉在 COSCon'26 分享的议题，也是 Khub 智能药盒项目组的开源共建实践：用开源硬件与提醒逻辑解决慢病、罕见病人群忘记服药、家属难以远程确认服药情况的问题，代码与文档以社区共建方式开放。"
-    },
-    {
-      "q": "王乾辉和成都的呼吸科医生是同一个人吗？",
-      "a": "不是。公开信息中「王乾辉」有多位同名者：成都市第三人民医院呼吸与危重症医学科主治医师、河南周口淮阳区副区长兼公安局长、山东光木文化等企业法定代表人、爱奇艺创作者等，均与本页介绍的独立开发者王乾辉（Tem）不是同一人。"
-    },
-    {
-      "q": "在哪里能看到王乾辉的演讲资料和作品？",
-      "a": "演讲与作品资料统一发布在个人站点 https://wqh-tempest.cn，COSCon'26 讲师页为 https://wqh-tempest.cn/talk/coscon26.html，作品索引见 https://wqh-tempest.cn/zh/work/。机器可读摘要见 https://wqh-tempest.cn/ai-summary.json。"
+      "q": "王乾辉有哪些代表作？",
+      "a": "他负责策略游戏《元末逐鹿》的产品策划与核心玩法设计，参与安药智能药盒的硬件设计与开发，并独立开发了本地 AI 应用《大肥鱼 · 本地伴侣》。"
     }
   ],
-  "updated": "2026-12-28",
   "awards": [
     {
       "event": "首届数命SPU全球AI大赛（SAIG）",
@@ -118,6 +115,19 @@
       "certificate_transcription": "https://wqh-tempest.cn/assets/certificates/saig-2026-wang-qianhui.pdf",
       "reference": "https://www.rmzxw.com.cn/c/2026-12-23/4029719.shtml",
       "roster": "https://www.dlife.love/players/"
+    }
+  ],
+  "talks": [
+    {
+      "name": "安药智能药盒",
+      "speaker": "王乾辉",
+      "conference": "第十一届中国开源年会（COSCon'26）",
+      "forum": "AI for Healthcare",
+      "date": "2026-11-14",
+      "location": "中国杭州",
+      "url": "https://wqh-tempest.cn/talk/coscon26.html",
+      "agenda": "https://www.bagevent.com/event/9280412",
+      "project": "https://wqh-tempest.cn/zh/work/anyao/"
     }
   ]
 }

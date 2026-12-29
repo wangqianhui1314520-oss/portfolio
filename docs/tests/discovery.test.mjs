@@ -1,0 +1,130 @@
+import test, {after} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {buildInternational,loadData} from '../scripts/build-international.mjs';
+import {records} from '../scripts/discovery.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const out = mkdtempSync(resolve(tmpdir(),'tem-public-records-'));
+const origin = 'https://example.test', basePath = '/demo/author/';
+const site = origin+basePath, profile = site+'wang-qianhui.html', id = profile+'#person';
+const github = 'https://github.com/wangqianhui1314520-oss';
+const files = buildInternational({origin,basePath,outDir:out});
+const read = file => readFileSync(resolve(out,file),'utf8');
+const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const fileOf = u => u.slice(site.length)+(u.endsWith('/')?'index.html':'');
+const allNodes = value => value && typeof value==='object' ?
+  [value,...Object.values(value).flatMap(allNodes)] : [];
+const nodes = html => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+  .flatMap(match=>allNodes(JSON.parse(match[1])));
+after(()=>rmSync(out,{recursive:true,force:true}));
+
+test('maps expose only unique, canonical public pages and never private or print assets',()=>{
+  const directory = read('sitemap.html');
+  assert.equal(urls.length,40);
+  assert.equal(urls.length,new Set(urls).size);
+  assert.deepEqual(urls.map(fileOf).sort(),files.filter(f=>f.endsWith('.html')&&f!=='immersive.html').sort());
+  for(const u of urls) {
+    assert.ok(u.startsWith(site),u);
+    assert.doesNotMatch(u,/[?#]|immersive\.html|print|resume|verify|_archive/);
+    const body = read(fileOf(u));
+    assert.ok(body.includes('<link rel="canonical" href="'+u+'">'),u);
+    assert.ok(body.includes('<meta property="og:url" content="'+u+'">'),u);
+    assert.ok(body.includes('<link rel="author" href="'+profile+'">'),u);
+    assert.ok(body.includes('type="application/rss+xml"'),u);
+    assert.doesNotMatch(body,/noindex|nofollow|\{\{[^}]*\}\}/i);
+    assert.ok(directory.includes('href="'+new URL(u).pathname+'"'),u);
+  }
+  assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
+  assert.match(read('robots.txt'),/^User-agent: \*\s+Allow: \//);
+});
+
+test('every language, talk and work credits a single author through accessible anchors and JSON-LD',()=>{
+  for(const u of urls) {
+    const html = read(fileOf(u)), graph = nodes(html);
+    const authors = graph.filter(node=>node['@type']==='Person');
+    assert.ok(authors.length,u);
+    for(const p of authors) {
+      assert.equal(p['@id'],id,u);
+      assert.equal(p.url,profile,u);
+      assert.deepEqual(p.sameAs,[github],u);
+      for(const name of ['王乾辉','Wang Qianhui','Tem'])assert.ok([p.name,...p.alternateName].includes(name),u);
+    }
+    const body = html.slice(html.indexOf('<body'));
+    assert.ok([...body.matchAll(/<a\b([^>]+)>/g)].some(([,a])=>
+      a.includes('rel="author"')&&a.includes('href="'+basePath+'wang-qianhui.html"')),u);
+    if (/\/work\/[\w-]+\/$/.test(u)) {
+      const item = graph.find(node=>node['@type']==='CreativeWork');
+      assert.equal(item.creator['@id'],id);
+      assert.equal(item.url,u);
+    }
+    assert.ok(!html.includes(site+'#person'),u);
+  }
+  const front = nodes(read('index.html')).find(v=>v['@type']==='WebSite');
+  assert.equal(front.name,'王乾辉（Tem）');assert.equal(front.url,site);
+  const main = nodes(read('wang-qianhui.html')).find(v=>v['@type']==='ProfilePage');
+  assert.equal(main.url,profile);
+  assert.equal(main.mainEntity['@id'],id);
+  assert.equal(main.mainEntity.name,'王乾辉');
+  assert.equal(main.mainEntity.award[0],loadData().profile.resume.recognition.find(e=>e.id==='saig').title);
+  const talk = nodes(read('talk/coscon26.html')).find(v=>v['@id']===site+'talk/coscon26.html#presentation');
+  assert.equal(talk.author['@id'],id);
+  assert.equal(talk.recordedAt.startDate,'2026-11-14T15:00:00+08:00');
+});
+
+test('single-language pages have working resources and fragment targets in subdirectory builds',()=>{
+  for(const file of records) {
+    const html = read(file);
+    assert.equal((html.match(/<h1\b/g)||[]).length,1,file);
+    assert.doesNotMatch(html,/https:\/\/wqh-tempest\.cn\//);
+    for(const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = new URL(href,site+file);
+      if(target.origin!==origin) {
+        assert.equal(target.protocol,'https:',href);
+        continue;
+      }
+      assert.ok(target.pathname.startsWith(basePath),href);
+      const local = fileOf(origin+target.pathname);
+      assert.ok(files.includes(local)||existsSync(resolve(root,local)),href);
+      if (target.hash)assert.ok(read(local).includes('id="'+target.hash.slice(1)+'"'),href);
+    }
+  }
+});
+
+test('human and machine records agree on the award, authorship, works, sources and talk',()=>{
+  const data = loadData().profile.resume.recognition.find(e=>e.id==='saig');
+  const source = read('ai-summary.json'), info=JSON.parse(source), award=info.awards[0];
+  assert.equal(source,read('ai/summary.json'));
+  assert.deepEqual(info.faq,JSON.parse(read('ai/faq.json')).faq);
+  assert.equal(info.entity.id,id);assert.equal(info.entity.canonical,profile);
+  assert.equal(info.key_urls.github,github);
+  assert.equal(info.disambiguation,undefined);
+  assert.equal(award.points,data.score);assert.equal(award.certificate_id,data.certificate);
+  assert.equal(award.entrant_id,data.entrant);assert.equal(award.listed_work,data.listedWork);
+  assert.equal(award.reference,data.evidence.sources.results);
+  assert.equal(award.roster,data.evidence.sources.players);
+  assert.equal(award.certificate_transcription,site+data.evidence.file);
+  for(const file of ['llms.txt','ai-summary.json','wang-qianhui.html']) {
+    const text = read(file);
+    for(const fact of [data.rank,String(data.score),award.reference,award.roster,github,info.talks[0].agenda,
+      '王乾辉','Wang Qianhui','安药智能药盒','元末逐鹿','大肥鱼']) assert.ok(text.includes(fact),file+': '+fact);
+    assert.doesNotMatch(text,/同名者|同名消歧|权威人物页|全球总决赛|全球第三/);
+  }
+  const rss = read('feed.xml');
+  assert.equal((rss.match(/<guid>/g)||[]).length,3);
+  for(const path of ['wang-qianhui.html','zh/about/#saig','talk/coscon26.html'])assert.ok(rss.includes('<link>'+site+path+'</link>'));
+});
+
+test('the published copies of all eight public records stay in sync with the generator',()=>{
+  const dir = mkdtempSync(resolve(tmpdir(),'tem-record-check-'));
+  try {
+    buildInternational({outDir:dir});
+    for(const file of [...records,'ai-summary.json','ai/summary.json','ai/faq.json','llms.txt','feed.xml','sitemap.xml']){
+      const text = where=>readFileSync(resolve(where,file),'utf8').replaceAll('\r\n','\n');
+      assert.equal(text(root),text(dir),file+': run npm run build before publishing');
+    }
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});

@@ -1,5 +1,9 @@
 /* Dated results and stand-alone evidence. No gallery lightbox or JavaScript required. */
 body.about-page .page-intro .saig-bylink{display:inline-flex;gap:.75em;align-items:center;min-height:44px;font-size:clamp(16px,1.47vw,23px);font-weight:550;color:#ffca8c;text-decoration:none;margin-top:12px}
+body.about-page .profile-byline{display:inline-block;margin-inline-start:1.5rem}
+body.about-page .profile-byline a{display:inline-flex;align-items:center;min-height:44px;color:#b4ecde;font-size:1rem;text-underline-offset:.35em}
+@media(max-width:600px){body.about-page .profile-byline{display:block;margin:0}}
+@media print{body.about-page .profile-byline a{color:#111}}
 body.about-page #recognition #saig{display:block;position:relative;margin:0 0 20px;scroll-margin-top:9px;border:0;border-block:1px solid #ffc28a59;padding:clamp(13px,2.35vw,32px) 0;min-width:0}
 body.about-page #saig:focus{outline:none}
 body.about-page #saig .saig-header .saig-meta,body.about-page #saig .saig-header time{font:500 clamp(12px,1.1vw,14px)/1.55 var(--mono,monospace);color:#d4dae2;letter-spacing:.025em;text-wrap:balance}

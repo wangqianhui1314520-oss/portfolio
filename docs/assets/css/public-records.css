@@ -1,15 +1,126 @@
-/* Public profile and speaking notes: share an editorial layout without loading the 3D shell. */
-:root{color-scheme:light;--paper:#f6f5ef;--ink:#172421;--muted:#475750;--rule:#b6c0b4;--mark:#186047}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--mark);text-underline-offset:.22em;overflow-wrap:anywhere} a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px} .skip{position:absolute;left:8px;top:-100px;background:white;padding:8px} .skip:focus{top:5px}
-header{border-bottom:1px solid var(--rule)} .bar,main,footer{width:min(100% - 40px,900px);margin:auto}.bar{display:flex;justify-content:space-between;align-items:center}.bar nav,.actions{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap}.bar a,.actions a,summary{display:inline-flex;align-items:center;min-height:44px}.bar a{text-decoration:none;color:var(--ink);font-size:14px}.bar .word{font-weight:800;font-size:25px;letter-spacing:-.05em}.bar a:hover{text-decoration:underline}
-main{padding:clamp(38px,7vw,96px) 0 54px}.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--mark);margin:0 0 14px}
-h1{font-size:clamp(40px,6vw,78px);line-height:1.12;letter-spacing:-.055em;margin:0 0 16px} h2{margin:42px 0 12px;font-size:clamp(21px,3vw,32px);line-height:1.35;letter-spacing:-.03em}h3{font-size:18px}
-p,ul{max-width:72ch;margin:10px 0}.lead{font-size:clamp(17px,2.2vw,23px);line-height:1.65;max-width:38em}.actions{margin:18px 0 32px}.actions a{font-weight:650}.actions a:first-child{background:var(--ink);color:white;padding:4px 17px;text-decoration:none;border-radius:2px}
-ul{padding-left:1.4em} li{margin:5px 0} .project-list{list-style:none;padding:0;max-width:none}.project-list li{padding:12px 0;margin:0;border-bottom:1px solid var(--rule)}.project-list a{font-size:18px;font-weight:650}.work-note{color:var(--muted);margin-left:12px}
-details{border-bottom:1px solid var(--rule);padding:6px 0} summary{display:list-item;align-content:center;cursor:pointer;font-weight:650}details p{padding:0 0 12px}table{width:100%;border-collapse:collapse;margin:12px 0 24px}td,th{border-bottom:1px solid var(--rule);padding:11px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{color:var(--muted);width:7.2em;font-size:14px}caption{text-align:left;font-weight:600}
-footer{border-top:1px solid var(--rule);padding:22px 0 38px;color:var(--muted);font-size:14px}.foot,.note{font-size:14px;color:var(--muted)}
-@media(max-width:520px){.bar,main,footer{width:calc(100% - 36px)}.bar nav{gap:12px}.work-note{display:block;margin:0}.actions{gap:4px 16px}th{width:6em}li,p{line-height:1.75}}
-@media print{header,footer,.actions,.skip{display:none}body{background:white}main{width:100%;padding:0}details{break-inside:avoid}}
+/* Static, readable companion to the TEM interactive portfolio. */
+:root {
+  --paper: #f7f7f2;
+  --ink: #142c2a;
+  --dim: #405953;
+  --link: #006355;
+  --rule: #cfdad4;
+  --night: #050809;
+  --gold: #f2bb83;
+  color-scheme: light;
+  font: 100%/1.85 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, dl, dd, ul {margin: 0}
+a {color: var(--link); font-weight: 600; text-decoration: none; text-underline-offset: .3em}
+a:hover {text-decoration: underline}
+a:focus-visible, summary:focus-visible {outline: 3px solid currentColor; outline-offset: 5px; border-radius: 2px}
+p {color: var(--dim); text-wrap: pretty}
+p+p {margin-top: .65em}
+h1, h2, h3 {line-height: 1.34; font-weight: 680; text-wrap: balance}
+h1 {font-size: clamp(2rem, 4.2vw, 3.55rem); letter-spacing: -.04em}
+h2 {font-size: clamp(1.4rem, 2.45vw, 1.95rem); letter-spacing: -.04em}
+h3 {font-size: clamp(1.18rem, 2vw, 1.45rem)}
+h2+p {margin-top: .9em}
+a, p, td, dd {overflow-wrap: anywhere}
+.wrap {width: min(1080px, 87%); margin-inline: auto}
+.skip {position: absolute; left: 2%; top: -10rem; padding: 8px 20px; color: var(--ink); background: white; z-index: 2}
+.skip:focus {top: 5px}
+header, .hero {background: var(--night); color: white}
+nav, footer, .links, .actions, .section-title {display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap}
+nav {min-height: 76px; border-bottom: 1px solid #ffffff26}
+nav a {color: #e7efec; font-size: .9rem; padding: 9px 0}
+.logo {font: 900 italic 1.45rem/1 system-ui,sans-serif; letter-spacing: -.06em; color: white; margin-right: auto}
+.logo i {display: inline-block; width: 6px; height: 6px; background: var(--gold); margin: 0 0 12px 5px; transform: rotate(45deg)}
+.hero .wrap {position: relative; isolation: isolate; overflow: hidden}
+.intro {position: relative; z-index: 1; width: 55%; padding: clamp(48px, 5.3vw, 74px) 0}
+.emblem {position: absolute; inset: 0 0 auto auto; width: 46%; height: 100%; object-fit: cover; object-position: 50% 47%; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 85%, transparent), linear-gradient(transparent, #000 14%, #000 88%, transparent); mask-composite: intersect}
+.overline, .label, .stamp {font: 600 .8rem/1.6 "Cascadia Mono", Consolas, monospace; letter-spacing: .105em; color: var(--link)}
+.overline {display: flex; align-items: center; gap: 12px; margin-bottom: 22px}
+.overline::before {content: ""; width: 28px; height: 2px; background: currentColor}
+.hero .overline, .hero em {color: var(--gold)}
+.hero h1 {font-size: clamp(3rem, 5.7vw, 5rem); line-height: 1.1; letter-spacing: -.055em}
+.hero em {font: italic .58em Georgia,serif; letter-spacing: -.04em}
+.hero p {max-width: 31em; color: #c7d5d0}
+.hero .role {font-size: clamp(1.08rem, 1.75vw, 1.33rem); margin-top: 22px; color: white; font-weight: 600}
+.milestones {display: flex; gap: 4px 11px; flex-wrap: wrap; margin-top: 17px; font-size: clamp(.82rem, 1.3vw, 1rem)}
+.milestones a {color: var(--gold)}
+.milestones span {color: var(--gold)}
+.actions {margin-top: 28px; font-size: .93rem}
+.actions a {color: white}
+.actions .solid {color: #08251f; border-radius: 100px; padding: 10px 21px; background: #adf1db}
+.actions .solid:hover {text-decoration: none; background: white}
+.actions .solid:focus-visible {outline-color: white}
+.entry, .projects, .copy {padding-block: clamp(34px, 4.1vw, 62px); border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem}
+.entry {display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3.3fr); gap: 6%}
+.entry p, .copy p {max-width: 46em}
+.stamp {display: flex; flex-direction: column; gap: 8px; padding-top: 4px}
+.stamp span {font: 700 1.05rem/1.5 system-ui,sans-serif; letter-spacing: .06em}
+.stamp time {color: var(--dim); letter-spacing: .025em}
+.links {margin-top: 20px; gap: 9px 24px; font-size: .91rem}
+.links a {text-decoration: underline; text-decoration-color: #93bcb1; text-decoration-thickness: 1px}
+.links a:hover {text-decoration-color: currentColor}
+.section-title {justify-content: space-between; margin-bottom: 34px}
+.section-title a {font-size: .9rem}
+.columns {display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%}
+.columns article {position: relative}
+.columns h3 {margin: 14px 0 10px}
+.columns h3 a {color: var(--ink)}
+.columns h3 span {font-size: .8em; color: var(--link)}
+.columns p {font-size: .96rem}
+details {padding-block: 13px; border-bottom: 1px solid var(--rule)}
+details:first-child {padding-top: 0}
+details:last-child {border: 0; padding-bottom: 0}
+summary {cursor: pointer; color: var(--link); font-weight: 600}
+details p {margin: 8px 0}
+footer {font-size: .85rem; padding: 30px 0 46px; gap: 12px 22px}
+footer span {margin-right: auto}
+.paper {width: min(835px,87%); padding-top: clamp(40px,6vw,84px)}
+.lead {font-size: clamp(1.05rem,1.5vw,1.15rem); margin: 24px 0}
+.copy:first-of-type {margin-top: 42px; border-top: 1px solid var(--rule)}
+.specs {display: grid; grid-template-columns: 5.5em 1fr; gap: .8em; margin-top: 20px}
+dt {color: var(--link); font-weight: 650}
+table {border-collapse: collapse; margin-top: 18px; text-align: left; font-size: .95rem; width: 100%}
+td, th {border-top: 1px solid var(--rule); padding: 10px 0; vertical-align: top}
+td:first-child, th:first-child {white-space: nowrap; padding-right: 16px; font-variant-numeric: tabular-nums}
+.map {display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; padding: 0; margin-top: 22px; list-style: none}
+@media (max-width: 760px) {
+  .wrap {width: 89%}
+  nav {min-height: 65px; gap: 5px 17px}
+  nav a {font-size: .84rem}
+  .intro {width: 100%; padding: 48px 0 40px}
+  .emblem {width: 31%; height: 150px; top: 20px}
+  .hero .role {margin-top: 34px}
+  .entry, .columns {grid-template-columns: minmax(0, 1fr); gap: 18px}
+  .stamp {flex-direction: row; align-items: baseline; gap: 14px}
+  .section-title {margin-bottom: 25px}
+  .columns {gap: 25px}
+  .columns h3 {margin: 6px 0}
+  .links {gap: 12px 22px}
+  .map {grid-template-columns: 1fr}
+  footer span {width: 100%}
+}
+@media (max-width: 420px) {
+  nav {gap: 6px 13px}
+  .hero h1 {font-size: 2.65rem}
+  .emblem {width: 27%; height: 120px; top: 40px}
+  .logo {font-size: 1.25rem}
+  .actions {gap: 16px}
+  .specs {grid-template-columns: 4.5em 1fr}
+  td:first-child {font-size: .83rem}
+}
+@media (max-width: 350px) {
+  .emblem {display: none}
+  .milestones {gap: 4px 7px; font-size: .8rem}
+  nav a {font-size: .75rem}
+  footer {gap: 10px}
+}
+@media print {
+  header, footer, .emblem, .actions {display: none}
+  .hero, .hero p, .hero .role, .hero .overline, .hero em {color: black; background: none}
+  .intro, .wrap {width: 100%; padding: 0}
+  .entry, .copy, .projects {padding-block: 15px; break-inside: avoid}
+}
